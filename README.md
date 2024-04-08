@@ -5,4 +5,4 @@ Up202205501 - Antônio Queiros
 Up201606507 - João Nogueira
 
 Mockups:
-![alt text](Site/image-1.png)
+![alt text](Mockups/image-1.png)
