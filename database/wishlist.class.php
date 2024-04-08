@@ -4,12 +4,12 @@
   class WishList {
 
     public int $_WishlistID;
-    public int $_ItemID;
+    public int $_UserID;
 
-    public function __construct(int $_WishlistID, int $_ItemID)
+    public function __construct(int $_WishlistID, int $_UserID)
     {
       $this->_WishlistID = $_WishlistID;
-      $this->_ItemID= $_ItemID;
+      $this->_UserID= $_UserID;
     }
   }
 ?>
