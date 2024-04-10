@@ -96,6 +96,7 @@ CREATE TABLE Inquiries (
     FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
+
 -- Criação da tabela de ShippingForms
 CREATE TABLE ShippingForms (
     _TransactionID INTEGER NOT NULL,
@@ -106,7 +107,7 @@ CREATE TABLE ShippingForms (
 
 
 ----------------------------------------------------
---                 Populate tables                --
+--                 Populate tables (for tests)    --
 ----------------------------------------------------
 
 
