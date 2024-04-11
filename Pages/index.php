@@ -18,7 +18,6 @@
             window.location.href = "Pages/login.php";
           }
         </script>
-        <button type="submit">Register</button>
       </form>
     </header>
   
@@ -32,14 +31,14 @@
           <button type="submit">Add to cart</button>
         </div>
         <div class="item">
-          <img src="images/item2.jpg" alt="Item 2">
-          <p>Item 2</p>
+          <img src="images/item2.png" alt="Item 2">
+          <p>Addidas Sweater</p>
           <p>Price: 20$</p>
           <button type="submit">Add to cart</button>
         </div>
         <div class="item">
-          <img src="images/item3.jpg" alt="Item 3">
-          <p>Item 3</p>
+          <img src="images/item3.png" alt="Item 3">
+          <p>Tênis New Balance</p>
           <p>Price: 30$</p>
           <button type="submit">Add to cart</button>
         </div>

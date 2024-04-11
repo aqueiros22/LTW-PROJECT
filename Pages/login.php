@@ -19,7 +19,12 @@
         <input type="password" placeholder="Password">
         <button type="submit">Login</button>
         <h3>Don't have an account?</h3>
-        <button type="submit">Register</button>
+        <button onclick="RedirectToRegister()">Register</button>
+        <script>
+          function RedirectToRegister(){
+            window.location.href = "register.php";
+          }
+        </script>
 </main>
 
   <footer>
