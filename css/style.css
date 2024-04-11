@@ -1,0 +1,81 @@
+/* This file contains the styles for the item component */
+.item-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item-image {
+    width: 200px;
+    height: 200px;
+}
+
+.item-details {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.item-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+
+
+header {
+    font-family: 'Bungee Spice', cursive;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #f8f8f8;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+#logo {
+    height: 140px;
+}
+
+header p {
+    font-family: Arial, sans-serif;
+    flex-grow: 1;
+    text-align: center;
+    color: #333;
+    font-size: 20px;
+}
+
+header button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+header button:hover {
+    background-color: #555;
+}
+
+#lemma{
+        font-family: 'Bungee Spice', cursive;
+}
+
+.grid-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 20px;
+    padding: 20px;
+    img{
+        width: 80%;
+    }   
+}
+
+.item{
+    border: 5px solid #5b5454;
+    padding: 20px;
+    text-align: center;
+}
