@@ -20,8 +20,8 @@
          <header>
            <h1><a href="/">Hyper Style</a></h1>
            <?php 
-             if ($session->isLoggedIn()) drawLogoutForm($session);
-             else drawLoginForm($session);
+            if(!session->isLoggedIn()) {
+              drawLoginForm($session);}
            ?>
          </header>
         <main>
@@ -29,15 +29,11 @@
                 <?php
                     $query = $db->query("SELECT * FROM Items");
                     $items = $query->fetchAll(PDO::FETCH_ASSOC);
-
-                    foreach ($items as $item) { ?>
-                        <div class="grid-item">
-                            <img src="<?=$item['_ImageURL']?>" alt=">">
-                            <p><?=$item['_Description']?></p>
-                            <p><?=$item['_price']?></p>
-                            <button onclick="addToCart(<?=$item['id']?>)">Add to Cart</button>
-                        </div>
-                <?php } ?>
+                    include 'item.tpl.php';
+                    foreach ($items as $item) {
+                          echo drawItem($item);
+                   } 
+                   ?>
             </div>
         </main>       
      <?php } ?>
@@ -52,9 +48,3 @@
        </form>
      <?php } ?>
      
-     <?php function drawLogoutForm(Session $session) { ?>
-       <form action="../actions/action_logout.php" method="post" class="logout">
-         <a href="../pages/profile.php"><?=$session->getName()?></a>
-         <button type="submit">Logout</button>
-       </form>
-     <?php } ?>

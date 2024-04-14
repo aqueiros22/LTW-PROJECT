@@ -1,18 +1,28 @@
-<?php
-  declare(strict_types = 1);
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Music Shop</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css"> 
+  </head>
+  <body>
+    <header>
+      <img id="logo" src="/images/logo.png">
+      <p id ="lemma">Your style is in our products</p>
+    </header>
 
-  require_once(__DIR__ . '/../utils/session.php');
-  $session = new Session(); //cria uma nova sessão para o utilizador
+    <main>
+    <?php
+    $id = $_GET['id'];
+    $imagePath = "images/item" . $id . ".png";
+    ?>
+  
+    <img src="<?php echo $imagePath; ?>" alt="Item">
+    </main>
 
-  require_once(__DIR__ . '/../database/connection.db.php');
-
-  require_once(__DIR__ . '/../templates/common.tpl.php');
-
-
-  $db = getDatabaseConnection();
-
-  $artists = Artist::getArtists($db, 8);
-
-  drawItem($session);
-  drawFooter();
-?>
+    <footer>
+      LTW Music Example &copy; 2022
+    </footer>
+  </body>
+</html>
