@@ -25,7 +25,7 @@
       <h3>Featured Products</h3>
       <div class="grid-container">
         <div class="item">
-          <img src="images/item1.jpg" alt="Item 1">
+          <a href="Pages/item.php?id=1"><img src="images/item1.png" alt="Item 1"></a>
           <p>Nike T-shirt</p>
           <p>Price: 10$</p>
           <button type="submit">Add to cart</button>
