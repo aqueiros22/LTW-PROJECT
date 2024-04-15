@@ -9,8 +9,7 @@
   
   $db = getDatabaseConnection();
 
-  resetDatabase($db);
-  $items = getItems($db, 5);
+  $items = getItems($db, 6);
 
   drawHeader();
   drawItems($items);

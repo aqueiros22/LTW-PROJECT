@@ -8,7 +8,7 @@
     <?php foreach($items as $item) { ?> 
       <article>
         <img src="https://picsum.photos/200?<?=$item['id']?>">
-        <a href="item.php?id=<?=$item['id']?>"><?=$item['description']?></a>
+        <a href="item.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['model']?></a>
       </article>
     <?php } ?>
   </section>
@@ -26,4 +26,3 @@
         <?php } ?>
     </section>
 <?php } ?>
-
