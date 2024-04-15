@@ -1,10 +1,15 @@
-header {
+body {
+    background-color: #d5afd9;
+    color: #333;
+}
+
+    header {
     font-family: 'Bungee Spice', cursive;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px;
-    background-color: #f8f8f8;
+    background-color: #56a08b35;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
 }
 
@@ -21,13 +26,14 @@ header p {
 }
 
 header button {
-    background-color: #333;
-    color: #fff;
-    border: none;
+    background-color: #d18aeb;
+    border: 1px solid black; /* Adiciona uma borda preta de 1px */
     padding: 10px 20px;
     margin-left: 10px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    border-radius: 1em;
+
 }
 
 header button:hover {
@@ -61,10 +67,9 @@ header button:hover {
     text-align: center;
     margin-bottom: 20px;
 }
-
 .login-container input[type="text"],
 .login-container input[type="password"] {
-    width: 100%;
+    width: 93%;
     padding: 10px;
     margin-bottom: 10px;
     border: 1px solid #ddd;
@@ -88,9 +93,10 @@ header button:hover {
   #items article, #item article {
     flex-basis: calc(25% - 20px); /* 4 items per row */
     margin-bottom: 20px;
-    background-color: #f8f8f8;
+    background-color: #d18aeb;
     padding: 20px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 2em;
   }
   
   #items article img, #item article img {
@@ -104,4 +110,9 @@ header button:hover {
     text-align: center;
     color: #333;
     text-decoration: none;
+    padding: 10px;
+    background-color: #56a08b35;
+    color: #000000;
+    border-radius: 1em;
+
   }
