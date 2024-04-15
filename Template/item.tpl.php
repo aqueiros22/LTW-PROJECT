@@ -1,15 +1,29 @@
-<?php 
-function drawItem($item) { ?>
-    <form class="item-form">
-        <img class="item-image" src="../images/<?=$item['_ImageURL']?>" alt="<?=$item['_Description']?>">
-        <div class="item-details">
-            <h2 class="item-description"><?=$item['_Description']?></h2>
-            <p class="item-size"><?=$item['_Size']?></p>
-            <p class="item-price"><?=$item['_Price']?>€</p>
-        </div>
-        <div class="item-buttons">
-            <button type="submit" class="message-seller-button">Message to Seller</button>
-            <button type="submit" class="add-to-cart-button">Add to cart</button>
-        </div>
-    </form>
+<?php declare(strict_types = 1); ?>
+
+<?php function drawItems(array $items) { ?>
+  <h2>Items</h2>
+  <section id="items">
+  <link rel="stylesheet" href="/css/style.css">
+
+    <?php foreach($items as $item) { ?> 
+      <article>
+        <img src="https://picsum.photos/200?<?=$item['id']?>">
+        <a href="item.php?id=<?=$item['id']?>"><?=$item['description']?></a>
+      </article>
+    <?php } ?>
+  </section>
 <?php } ?>
+
+<?php function drawItem(string $id, array $items) { ?>
+    <h2><?=$id?></h2>
+    <section id="item">
+    <link rel="stylesheet" href="/css/style.css">
+        <?php foreach ($items as $item) { ?>
+            <article>
+            <img src="https://picsum.photos/200?<?=$item['id']?>">
+                <a href="item.php?id=<?=$item['id']?>"><?=$item['description']?></a>
+                </article>
+        <?php } ?>
+    </section>
+<?php } ?>
+

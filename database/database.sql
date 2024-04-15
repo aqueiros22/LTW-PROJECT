@@ -117,9 +117,9 @@ VALUES ('user1', 'user1password1', 'user1@example.com', 'User One', 0), /*vai te
        ('user2', 'user2password', 'user2@example.com', 'User Two', 0), /*vai ter userID 2*/
        ('admin', 'adminpassword', 'admin@example.com', 'Admin User', 1);
 
+
 INSERT INTO Items (_SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description)
-VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'Description of item 1'),
-       (2, 'Pants', 'Brand B', 'Model Y', 'L', 'New', 30.50, 1, 'Description of item 2');
+VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'Description of item 1');
 
 INSERT INTO Transactions (_BuyerID, _ItemID,  _TransactionDate, _TransactionAmount)
 VALUES (1, 2, '08-04-2024', 30.50),

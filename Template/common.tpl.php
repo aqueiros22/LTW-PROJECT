@@ -1,50 +1,25 @@
-<?php 
-  declare(strict_types = 1); 
 
-  require_once(__DIR__ . '/../utils/session.php');
-?>
+<?php function drawHeader() {     ?>
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Music Shop</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
 
-<?php function drawHeader(Session $session) {
-     ?>
-     <!DOCTYPE html>
-     <html lang="en">
-       <head>
-         <title>Hyper Style</title>
-         <meta charset="utf-8">
-         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-         <link rel="stylesheet" href="../css/style.css"> //fazer o style.css
-         <script src="../javascript/script.js" defer></script> 
-       </head>
-       <body>
-
-         <header>
-           <h1><a href="/">Hyper Style</a></h1>
-           <?php 
-            if(!session->isLoggedIn()) {
-              drawLoginForm($session);}
-           ?>
-         </header>
-        <main>
-            <div class="grid-container">
-                <?php
-                    $query = $db->query("SELECT * FROM Items");
-                    $items = $query->fetchAll(PDO::FETCH_ASSOC);
-                    include 'item.tpl.php';
-                    foreach ($items as $item) {
-                          echo drawItem($item);
-                   } 
-                   ?>
-            </div>
-        </main>       
-     <?php } ?>
-     
-          
-     <?php function drawLoginForm() { ?>
-       <form action="../actions/action_login.php" method="post" class="login">
-         <input type="_Email" name="email" placeholder="email">
-         <input type="_PasswordHash" name="password" placeholder="password">
-         <a href="../pages/register.php">Register</a>
-         <button type="submit">Login</button>
-       </form>
-     <?php } ?>
-     
+    <header>
+        <img id="logo" src="/images/logo.png">
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit">Shopping cart</button>
+        <button onclick="RedirectToLogin()">Login</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "Pages/login.php";
+          }
+        </script>
+      </form>
+    </header>  
+<?php } ?>

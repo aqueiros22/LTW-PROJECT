@@ -1,3 +1,15 @@
 <?php
-  header('Location: Pages');
-?>
+  declare(strict_types = 1);
+
+  require_once('database/connection.db.php');
+  require_once('database/items.class.php');
+  require_once('Template/common.tpl.php');
+  require_once('Template/item.tpl.php');
+
+
+  $db = getDatabaseConnection();
+  $items = getItems($db, 3);
+
+  drawHeader();
+  drawItems($items);
+  ?>
