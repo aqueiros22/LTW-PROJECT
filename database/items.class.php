@@ -32,10 +32,8 @@
 ?>
 
 <?php
-  declare(strict_types = 1);
-
   function getItems(PDO $db, int $count) {
-    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items LIMIT ?');
+    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items LIMIT ?');
     $stmt->bindValue(1, $count, PDO::PARAM_INT);
     $stmt->execute();
 
@@ -59,7 +57,7 @@
   }
 
   function getItem(PDO $db, int $id) : array {
-    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items WHERE _ItemID = ?');
+    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _ItemID = ?');
     $stmt->execute(array($id));
 
     $item = $stmt->fetch();

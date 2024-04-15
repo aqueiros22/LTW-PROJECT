@@ -117,9 +117,15 @@ VALUES ('user1', 'user1password1', 'user1@example.com', 'User One', 0), /*vai te
        ('user2', 'user2password', 'user2@example.com', 'User Two', 0), /*vai ter userID 2*/
        ('admin', 'adminpassword', 'admin@example.com', 'Admin User', 1);
 
-
 INSERT INTO Items (_SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description)
-VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'Description of item 1');
+VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'q213 of item 1'),
+       (2, 'Pants', 'Brand B', 'Model Y', 'L', 'New', 30.50, 1, 'Description of item 2'),
+       (3, 'Shirts', 'UrbanSport', 'FlexFit', 'S', 'New', 25.99, 3, 'UrbanSport FlexFit Shirt, perfect for everyday wear.'),
+       (4, 'Pants', 'SwiftStyle', 'DuraFlex', 'M', 'Used', 35.00, 2, 'SwiftStyle DuraFlex Pants, built to withstand any adventure.'),
+       (5, 'Shoes', 'TrekTech', 'TrailBlazer', '9', 'New', 45.75, 1, 'TrekTech TrailBlazer Shoes, designed for rugged terrain and ultimate comfort.'),
+       (6, 'Jackets', 'FrostGear', 'ArcticShield', 'L', 'New', 89.99, 1, 'FrostGear ArcticShield Jacket, keeping you warm in the coldest conditions.'),
+       (7, 'Dresses', 'EleganceEmporium', 'RoyalGlow', 'S', 'New', 65.50, 2, 'EleganceEmporium RoyalGlow Dress, making every occasion special.');
+
 
 INSERT INTO Transactions (_BuyerID, _ItemID,  _TransactionDate, _TransactionAmount)
 VALUES (1, 2, '08-04-2024', 30.50),
