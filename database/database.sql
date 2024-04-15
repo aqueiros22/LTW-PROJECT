@@ -7,8 +7,9 @@ DROP TABLE IF EXISTS ShoppingCart;
 DROP TABLE IF EXISTS CartItems;
 DROP TABLE IF EXISTS Inquiries;
 DROP TABLE IF EXISTS ShippingForms;
-
-
+DROP DATABASE IF EXISTS database;
+CREATE DATABASE database;
+USE database;
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------

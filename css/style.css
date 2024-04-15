@@ -78,3 +78,30 @@ header button:hover {
     border: none;
     cursor: pointer;
 }
+
+#items, #item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  
+  #items article, #item article {
+    flex-basis: calc(25% - 20px); /* 4 items per row */
+    margin-bottom: 20px;
+    background-color: #f8f8f8;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  
+  #items article img, #item article img {
+    width: 100%;
+    height: auto;
+  }
+  
+  #items article a, #item article a {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #333;
+    text-decoration: none;
+  }

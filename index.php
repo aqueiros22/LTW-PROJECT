@@ -6,10 +6,12 @@
   require_once('Template/common.tpl.php');
   require_once('Template/item.tpl.php');
 
-
+  
   $db = getDatabaseConnection();
-  $items = getItems($db, 3);
+
+  resetDatabase($db);
+  $items = getItems($db, 5);
 
   drawHeader();
   drawItems($items);
-  ?>
+?>
