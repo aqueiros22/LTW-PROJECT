@@ -16,9 +16,9 @@
 
 <?php 
 function drawItem(array $item) { ?>
-    <h2><?=$item['id']?></h2>
+    
     <section id="item">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
         <article>
         <img src="https://picsum.photos/200?<?=$item['id']?>">
         <p><strong>Category:</strong> <?=$item['category']?></p>
@@ -29,6 +29,7 @@ function drawItem(array $item) { ?>
         <p><strong>Price:</strong> <?=$item['price']?></p>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
+        <button type="submit">Add to cart</button>
         </article>
     </section>
 <?php } ?>
