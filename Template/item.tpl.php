@@ -29,7 +29,10 @@ function drawItem(array $item) { ?>
         <p><strong>Price:</strong> <?=$item['price']?></p>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
-        <button type="submit">Add to cart</button>
+        <form action="../actions/action_addtocart.php" method="POST">
+            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
+            <button type="submit">Add to cart</button>
+        </form>
         </article>
     </section>
 <?php } ?>

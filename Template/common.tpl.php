@@ -13,7 +13,7 @@
     <header>
         <img id="logo" src="/images/logo.png">
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit">Shopping cart</button>
+        
         <button onclick="RedirectToLogin()">Login</button>
         <script>
           function RedirectToLogin(){
@@ -68,7 +68,12 @@
     <header>
         <img id="logo" src="/images/logo.png">
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit">Shopping cart</button>
+        <button type="submit" oneclick="RedirectToCart()">Shopping cart</button>
+        <script>
+          function RedirectToCart(){
+            window.location.href = "../pages/cart.php";
+          }
+        </script>
 <button type="submit" onclick="RedirectToLogin()">Logout</button>
         <script>
           function RedirectToLogin(){

@@ -1,15 +1,65 @@
 <?php
-  declare(strict_types = 1);
+function add_item_to_cart(PDO $dbh, int $cartID, int $itemID, int $quantity): void
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('INSERT INTO CartItems (_CartID, _ItemID, _Quantity) VALUES (?, ?, ?)');
 
-  class ShoppingCart {
+    // Execute a declaração com os valores fornecidos
+    $stmt->execute([$cartID, $itemID, $quantity]);
+}
 
-    public int $_CartID;
-    public int $_UserID;
+function create_cart(PDO $dbh, int $userID): int
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('INSERT INTO ShoppingCart (_UserID) VALUES (?)');
 
-    public function __construct(int $_CartID, int $_UserID)
-    {
-      $this->_CartID = $_CartID;
-      $this->_UserID= $_UserID;
-    }
-  }
+    // Execute a declaração com o valor fornecido
+    $stmt->execute([$userID]);
+
+    // Retorne o ID do carrinho de compras recém-criado
+    return $dbh->lastInsertId();
+}
+
+function verify_if_item_exists_in_cart(PDO $dbh, int $cartID, int $itemID): bool
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('SELECT * FROM CartItems WHERE _CartID = ? AND _ItemID = ?');
+
+    // Execute a declaração com os valores fornecidos
+    $stmt->execute([$cartID, $itemID]);
+
+    // Obtenha a linha correspondente
+    $row = $stmt->fetch();
+
+    // Verifique se a linha existe
+    return $row !== false;
+}
+
+function verify_if_cart_exists(PDO $dbh, int $cartID): bool
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('SELECT * FROM ShoppingCart WHERE _CartID = ?');
+
+    // Execute a declaração com o valor fornecido
+    $stmt->execute([$cartID]);
+
+    // Obtenha a linha correspondente
+    $row = $stmt->fetch();
+
+    // Verifique se a linha existe
+    return $row !== false;
+}
+
+
+function getCartItems(PDO $dbh, int $cartID): array
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('SELECT * FROM CartItems WHERE _CartID = ?');
+
+    // Execute a declaração com o valor fornecido
+    $stmt->execute([$cartID]);
+
+    // Obtenha todas as linhas correspondentes
+    return $stmt->fetchAll();
+}
 ?>
