@@ -69,7 +69,13 @@
         <img id="logo" src="/images/logo.png">
         <p id ="lemma">Your style is in our products</p>
         <button type="submit">Shopping cart</button>
-      </form>
+<button type="submit" onclick="RedirectToLogin()">Logout</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../actions/action_logout.php";
+          }
+        </script>
+</form>
     </header>  
 <?php } ?>
 
