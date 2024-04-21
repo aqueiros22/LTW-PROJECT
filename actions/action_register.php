@@ -11,6 +11,6 @@ $dbh = getDatabaseConnection();
 
 register_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'], $_POST['_Email'], $_POST['_Fullname']);
 
-header('Location: ../index.php');
+header('Location: ../pages/logedindex.php');
 
 ?>

@@ -29,11 +29,11 @@
   <section id="login">
     <h1>Login</h1>
     <form action="../actions/action_login.php" method="POST">
-      <input type="text" name="username" placeholder="Username" required>
-      <input type="password" name="password" placeholder="Password" required>
+      <input type="text" name="_Username" placeholder="Username" required>
+      <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Login</button>
-      <a> Don't have an account? <a href="../pages/register.php">Register</a> </a>
     </form>
+    <a> Don't have an account? <a href="../pages/register.php">Register</a> </a>
   </section>
 <?php } ?>
 
@@ -54,7 +54,7 @@
 <?php } ?>
 
 
-<?php function drawHeaderwithoutLogin() {     ?>
+<?php function drawHeaderwithoutLogin() { ?>
   <!DOCTYPE html>
 <html lang="en-US">
   <head>
