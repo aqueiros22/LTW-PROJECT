@@ -1,22 +1,18 @@
 <?php
-  declare(strict_types = 1);
 
-  class User {
-    public int $_UserID;
-    public string $_Username;
-    public string $_PasswordHash;
-    public string $_Email;
-    public string $_FullName;
-    public boolean $_IsAdmin;
+declare(strict_types=1);
+require_once('../database/connection.db.php');
 
-    public function __construct(int $_UserID, string $_Username, string $_PasswordHash, string $_Email, string $_FullName,  $_)
-    {
-      $this->_UserID = $_UserID;
-      $this->_Username = $_Username;
-      $this->_PasswordHash= $_PasswordHash;
-      $this->_Email = $_Email;
-      $this->_FullName = $_FullName;
-      $this->_isAdmin = $_isAdmin;
+function register_user(PDO $dbh, string $_Username, string $_Password, string $_Email, string $_Fullname): void
+{
+    $_PasswordHash = password_hash($_Password, PASSWORD_DEFAULT);
+
+    if ($_PasswordHash === false) {
+        throw new Exception('Password hashing failed');
     }
-  }
+
+    $stmt = $dbh->prepare('INSERT INTO Users (_Username, _PasswordHash, _Email, _Fullname) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$_Username, $_PasswordHash, $_Email, $_Fullname]);
+}
+
 ?>

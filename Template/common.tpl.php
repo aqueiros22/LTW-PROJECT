@@ -28,7 +28,7 @@
 <?php function drawLoginForm() { ?>
   <section id="login">
     <h1>Login</h1>
-    <form action="../actions/action_login.php" method="post">
+    <form action="../actions/action_login.php" method="POST">
       <input type="text" name="username" placeholder="Username" required>
       <input type="password" name="password" placeholder="Password" required>
       <button type="submit">Login</button>
@@ -41,16 +41,15 @@
 <?php function drawRegisterForm() { ?>
   <section id="register">
     <h1>Register</h1>
-    <form action="../actions/action_register.php" method="post">
-      <input type="text" name="username" placeholder="Username" required>
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="text" name="fullname" placeholder="Full Name" required>
-      <input type="password" name="password" placeholder="Password" required>
-      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+    <form action="../actions/action_register.php" method="POST">
+      <input type="text" name="_Username" placeholder="Username" required>
+      <input type="email" name="_Email" placeholder="Email" required>
+      <input type="text" name="_Fullname" placeholder="Full Name" required>
+      <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Register</button>
-      <p> Already have an account? <a href="../pages/login.php">Login</a> </p>
-      <p> Change your mind? <a href="../index.php">Home page </a> </p>
     </form>
+    <p> Already have an account? <a href="../pages/login.php">Login</a> </p>
+    <p> Change your mind? <a href="../index.php">Home page </a> </p>
   </section>
 <?php } ?>
 
