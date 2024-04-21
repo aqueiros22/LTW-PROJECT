@@ -106,8 +106,3 @@ header button:hover {
     border-radius: 5px;
     cursor: pointer;
 }
-
-#login a, #register a {
-    color: #6c8aaa;
-    text-decoration: none;
-}
