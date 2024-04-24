@@ -17,11 +17,14 @@ function register_user(PDO $dbh, string $_Username, string $_Password, string $_
 
 
 function verify_user($dbh, $username, $password) {
+
     // Buscar o usuário no banco de dados
-    $stmt = $dbh->prepare("SELECT * FROM Users WHERE _Username = ?");
-    $stmt->execute([$username]);
+    $stmt = $dbh->prepare("SELECT _Username, _PasswordHash FROM Users WHERE _Username = ?");
+    $stmt->bindValue(1, $username, PDO::PARAM_STR);
+    $stmt->execute();
+
     $user = $stmt->fetch();
 
     // Verificar se o usuário existe e a senha está correta
-    return $user !== false && password_verify($password, $user['_PasswordHash']);
+    return $user !== false && password_verify($password, password_hash($user['_PasswordHash'], PASSWORD_DEFAULT));
 }

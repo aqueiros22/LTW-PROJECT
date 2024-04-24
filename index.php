@@ -10,7 +10,7 @@
   $db = getDatabaseConnection();
 
   $items = getItems($db, 6);
-
+  
   drawHeader();
   drawItems($items);
 ?>

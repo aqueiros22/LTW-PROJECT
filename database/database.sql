@@ -113,7 +113,8 @@ CREATE TABLE ShippingForms (
 INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin)
 VALUES ('user1', 'user1password1', 'user1@example.com', 'User One', 0), /*vai ter userID 1*/
        ('user2', 'user2password', 'user2@example.com', 'User Two', 0), /*vai ter userID 2*/
-       ('admin', 'adminpassword', 'admin@example.com', 'Admin User', 1);
+       ('admin', 'adminpassword', 'admin@example.com', 'Admin User', 1),
+       ('test', 'test', 'test@example.com', 'test', 0);
 
 INSERT INTO Items (_SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description)
 VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'q213 of item 1'),
