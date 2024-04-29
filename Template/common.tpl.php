@@ -98,7 +98,7 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit" oneclick="RedirectToCart()">Shopping cart</button>
+        <button type="submit" onclick="RedirectToCart()">Shopping Cart</button>
         <script>
           function RedirectToCart(){
             window.location.href = "../pages/cart.php";

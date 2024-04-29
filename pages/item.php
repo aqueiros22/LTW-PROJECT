@@ -29,4 +29,5 @@
 
 
   drawItem($item);
+  drawFooter();
 ?>

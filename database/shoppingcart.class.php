@@ -1,11 +1,11 @@
 <?php
 function add_item_to_cart(PDO $dbh, int $cartID, int $itemID, int $quantity): void
-{
-    // Prepare a declaração SQL
-    $stmt = $dbh->prepare('INSERT INTO CartItems (_CartID, _ItemID, _Quantity) VALUES (?, ?, ?)');
+{   
+        // Prepare a declaração SQL
+        $stmt = $dbh->prepare('INSERT INTO CartItems (_CartID, _ItemID, _Quantity) VALUES (?, ?, ?)');
+        // Execute a declaração com os valores fornecidos
+        $stmt->execute([$cartID, $itemID, $quantity]);
 
-    // Execute a declaração com os valores fornecidos
-    $stmt->execute([$cartID, $itemID, $quantity]);
 }
 
 function create_cart(PDO $dbh, int $userID): int

@@ -6,14 +6,11 @@
   require_once('../Template/common.tpl.php');
   require_once('../Template/item.tpl.php');
 
-  
+  session_start();
+
   $db = getDatabaseConnection();
+  echo $_GET['Cart_ID'];
 
-  $items = getCartItems($db, $_SESSION['_CartID']);
-
-  if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-  }
 
   if (isset($_SESSION['_Username'])) {
     drawHeaderwithoutLogin();
