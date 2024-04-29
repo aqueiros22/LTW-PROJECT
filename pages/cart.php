@@ -11,6 +11,15 @@
 
   $items = getCartItems($db, $_SESSION['_CartID']);
 
-  drawHeaderwithoutLogin();
+  if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+  }
+
+  if (isset($_SESSION['_Username'])) {
+    drawHeaderwithoutLogin();
+
+  } else {
+    drawHeader();
+  }
   drawItems($items);
 ?>

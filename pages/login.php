@@ -13,7 +13,7 @@
 
 
 
-  drawHeaderwithoutLogin();
+  drawHeaderForLogin();
   drawLoginForm();
   drawFooter();
 ?>

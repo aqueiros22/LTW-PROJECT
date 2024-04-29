@@ -11,7 +11,9 @@
   <body>
 
     <header>
+        <a href="../index.php">
         <img id="logo" src="/images/logo.png">
+        </a>
         <p id ="lemma">Your style is in our products</p>
         
         <button onclick="RedirectToLogin()">Login</button>
@@ -20,6 +22,35 @@
             window.location.href = "../pages/login.php";
           }
         </script>
+      </form>
+    </header>  
+<?php } ?>
+
+<?php function drawHeaderForLogin() {     ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        
+        <p id ="lemma">Your style is in our products</p>
+
+        <button onclick="RedirectToLogin()">Register</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../pages/register.php";
+          }
+        </script>
+        
       </form>
     </header>  
 <?php } ?>
@@ -33,7 +64,6 @@
       <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Login</button>
     </form>
-    <a> Don't have an account? <a href="../pages/register.php">Register</a> </a>
   </section>
 <?php } ?>
 
@@ -48,8 +78,6 @@
       <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Register</button>
     </form>
-    <p> Already have an account? <a href="../pages/login.php">Login</a> </p>
-    <p> Change your mind? <a href="../index.php">Home page </a> </p>
   </section>
 <?php } ?>
 
@@ -66,7 +94,9 @@
   <body>
 
     <header>
+        <a href="../index.php">
         <img id="logo" src="/images/logo.png">
+        </a>
         <p id ="lemma">Your style is in our products</p>
         <button type="submit" oneclick="RedirectToCart()">Shopping cart</button>
         <script>
