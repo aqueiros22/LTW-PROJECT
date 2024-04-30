@@ -50,7 +50,7 @@
             window.location.href = "../pages/register.php";
           }
         </script>
-        
+      
       </form>
     </header>  
 <?php } ?>
@@ -108,6 +108,12 @@
         <script>
           function RedirectToLogin(){
             window.location.href = "../actions/action_logout.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
+        <script>
+          function RedirectToAddItem(){
+            window.location.href = "../pages/add_item.php";
           }
         </script>
 </form>

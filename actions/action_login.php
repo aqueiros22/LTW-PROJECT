@@ -10,7 +10,8 @@ require_once('../database/users.class.php');
 $dbh = getDatabaseConnection();
 
 if (verify_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'])) {
-    $_SESSION['_Username'] = $_POST['_Username'];
+    $id = get_userid($dbh, $_POST['_Username']);
+    $_SESSION['_Username'] = $id ;
     header('Location: ../pages/logedindex.php');
 }
 else {
