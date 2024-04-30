@@ -9,7 +9,7 @@
   
   $db = getDatabaseConnection();
 
-  $items = getItems($db, 6);
+  $items = getItems($db, -1);
   if (session_status() == PHP_SESSION_NONE) {
     session_start();
   }
