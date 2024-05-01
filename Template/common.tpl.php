@@ -81,6 +81,30 @@
   </section>
 <?php } ?>
 
+<?php function drawEditProfileForm(PDO $dbh, int $UserID) { 
+    // Fetch user data
+    $stmt = $dbh->prepare('SELECT _Email, _FullName , _Username FROM Users WHERE _UserID = ?');
+    $stmt->execute([$UserID]);
+    $user = $stmt->fetch();
+
+    if ($user === false) {
+        throw new Exception('User not found');
+    }
+?>
+  <section id="editProfile">
+    <h1>Edit Profile</h1>
+    <form action="../actions/action_edit_profile.php" method="POST">
+      <input type="text" name="_Username" placeholder="Username" value="<?php echo $user["_Username"]; ?>" required>
+      <input type="email" name="_Email" placeholder="Email" value="<?php echo $user['_Email']; ?>" required>
+      <input type="text" name="_Fullname" placeholder="Full Name" value="<?php echo $user['_FullName']; ?>" required>
+      <input type="password" name="_PasswordHash" placeholder="New Password" required>
+      <button type="submit">Save Changes</button>
+    </form>
+  </section>
+<?php 
+} 
+?>
+
 
 <?php function drawHeaderwithoutLogin() { ?>
   <!DOCTYPE html>
@@ -104,16 +128,23 @@
             window.location.href = "../pages/cart.php";
           }
         </script>
-<button type="submit" onclick="RedirectToLogin()">Logout</button>
+        <button type="submit" onclick="RedirectToLogin()">Logout</button>
         <script>
           function RedirectToLogin(){
             window.location.href = "../actions/action_logout.php";
           }
         </script>
+        
         <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
         <script>
           function RedirectToAddItem(){
             window.location.href = "../pages/add_item.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToProfile()">Profile</button>
+        <script>
+          function RedirectToProfile(){
+            window.location.href = "../pages/profile.php";
           }
         </script>
 </form>

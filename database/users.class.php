@@ -38,3 +38,18 @@ function get_userid(PDO $dbh, string $_Username): int
 
     return (int) $user['_UserID'];
 }
+
+function update_user_profile(PDO $dbh, int $_UserID, string $_Username, string $_Email, string $_Fullname, string $_Password ): void
+{
+    // If a new password is provided, hash it
+    $_PasswordHash = password_hash($_Password, PASSWORD_DEFAULT);
+
+    if ($_Password && $_PasswordHash === false) {
+        throw new Exception('Password hashing failed');
+    }
+    $stmt = $dbh->prepare('UPDATE Users SET _Email = ?, _Fullname = ?, _PasswordHash = ?, _Username = ? WHERE _UserID = ?');
+    
+    $stmt->execute([$_Email, $_Fullname, $_PasswordHash, $_Username, $_UserID]);
+
+    
+}
