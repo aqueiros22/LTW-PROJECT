@@ -22,3 +22,11 @@
   }
   drawItems($items);
 ?>
+
+<script>
+window.onload = function() {
+    <?php if ($_SESSION['itemExists']): ?>
+        alert("The item is already in the cart.");
+    <?php endif; ?>
+}
+</script>

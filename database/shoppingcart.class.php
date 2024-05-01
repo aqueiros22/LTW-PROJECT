@@ -38,7 +38,7 @@ function verify_if_item_exists_in_cart(PDO $dbh, int $cartID, int $itemID): bool
 function verify_if_cart_exists(PDO $dbh, int $cartID): bool
 {
     // Prepare a declaração SQL
-    $stmt = $dbh->prepare('SELECT * FROM ShoppingCart WHERE _CartID = ?');
+    $stmt = $dbh->prepare('SELECT * FROM ShoppingCart WHERE _UserID = ?');
 
     // Execute a declaração com o valor fornecido
     $stmt->execute([$cartID]);
@@ -54,7 +54,7 @@ function verify_if_cart_exists(PDO $dbh, int $cartID): bool
 function getCartItems(PDO $dbh, int $cartID): array
 {
     // Prepare a declaração SQL
-    $stmt = $dbh->prepare('SELECT * FROM CartItems WHERE _CartID = ?');
+    $stmt = $dbh->prepare('SELECT * FROM CartItems WHERE _UserID = ?');
 
     // Execute a declaração com o valor fornecido
     $stmt->execute([$cartID]);

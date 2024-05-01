@@ -98,13 +98,13 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit" oneclick="RedirectToCart()">Shopping cart</button>
+        <button type="submit" onclick="RedirectToCart()">Logout</button>
         <script>
           function RedirectToCart(){
             window.location.href = "../pages/cart.php";
           }
         </script>
-<button type="submit" onclick="RedirectToLogin()">Logout</button>
+<button type="submit" onclick="RedirectToLogin()">Shopping Cart</button>
         <script>
           function RedirectToLogin(){
             window.location.href = "../actions/action_logout.php";

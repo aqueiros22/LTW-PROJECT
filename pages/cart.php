@@ -8,8 +8,8 @@
 
   
   $db = getDatabaseConnection();
-
-  $items = getCartItems($db, $_SESSION['_CartID']);
+  $cartID = $_SESSION['_Username'];
+  $items = getCartItems($db, $cartID);
 
   if (session_status() == PHP_SESSION_NONE) {
     session_start();

@@ -77,7 +77,7 @@ CREATE TABLE CartItems (
    _CartID INTEGER NOT NULL,
    _ItemID INTEGER NOT NULL,
    _Quantity INTEGER NOT NULL DEFAULT 1,
-   FOREIGN KEY (_CartID) REFERENCES ShoppingCart(_CartID),
+   FOREIGN KEY (_CartID) REFERENCES ShoppingCart(_UserID),
    FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
