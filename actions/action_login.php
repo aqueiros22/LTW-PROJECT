@@ -20,9 +20,12 @@ if (verify_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'])) {
         create_wishlist($dbh, $id);
     }
     header('Location: ../pages/logedindex.php');
+    exit();
 }
 else {
-    header('Location: ../index.php');
+    $_SESSION['errorl'] = true;
+    header('Location: ../pages/login.php');
+    exit();
 }
 
 ?>
