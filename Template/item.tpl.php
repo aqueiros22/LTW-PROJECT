@@ -33,6 +33,10 @@ function drawItem(array $item) { ?>
             <input type="hidden" name="itemID" value=<?=$item['id']?>> 
             <button type="submit">Add to cart</button>
         </form>
+        <form action="../actions/action_addtowishlist.php" method="POST">
+            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
+            <button type="submit">Add to wishlist</button>
+        </form>
         </article>
     </section>
 <?php } ?>

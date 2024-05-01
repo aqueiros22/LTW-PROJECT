@@ -29,4 +29,10 @@ window.onload = function() {
         alert("The item is already in the cart.");
     <?php endif; ?>
 }
+window.onload = function() {
+    <?php if ($_SESSION['itemExistsW']): ?>
+        alert("The item is already in the wishlist.");
+    <?php endif; ?>
+}
 </script>
+
