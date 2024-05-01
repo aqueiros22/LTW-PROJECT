@@ -25,6 +25,15 @@ function verify_user($dbh, $username, $password) {
     // Verificar se o usuário existe e a senha está correta
     return $user !== false && password_verify($password, $user['_PasswordHash']);
 }
+function verify_user_byID($dbh, $userID, $password) {
+    // Buscar o usuário no banco de dados
+    $stmt = $dbh->prepare("SELECT * FROM Users WHERE _UserID = ?");
+    $stmt->execute([$userID]);
+    $user = $stmt->fetch();
+
+    // Verificar se o usuário existe e a senha está correta
+    return $user !== false && password_verify($password, $user['_PasswordHash']);
+}
 
 function get_userid(PDO $dbh, string $_Username): int
 {

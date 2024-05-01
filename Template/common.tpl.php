@@ -98,6 +98,7 @@
       <input type="email" name="_Email" placeholder="Email" value="<?php echo $user['_Email']; ?>" required>
       <input type="text" name="_Fullname" placeholder="Full Name" value="<?php echo $user['_FullName']; ?>" required>
       <input type="password" name="_PasswordHash" placeholder="New Password" required>
+      <input type="password" name="_CurrentPassword" placeholder="Current Password" required>
       <button type="submit">Save Changes</button>
     </form>
   </section>

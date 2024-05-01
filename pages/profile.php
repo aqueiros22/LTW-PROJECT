@@ -15,3 +15,13 @@
   drawEditProfileForm($dbh, $_UserID);
   drawFooter();
 ?>
+
+<script>
+window.onload = function() {
+    <?php if ($_SESSION['error']): ?>
+        alert("Password incorrect.");
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
+}
+
+</script>
