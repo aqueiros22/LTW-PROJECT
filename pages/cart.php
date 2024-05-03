@@ -5,11 +5,8 @@
   require_once('../database/items.class.php');
   require_once('../Template/common.tpl.php');
   require_once('../Template/item.tpl.php');
+  require_once('../database/shoppingcart.class.php');
 
-  
-  $db = getDatabaseConnection();
-  $cartID = $_SESSION['_Username'];
-  $items = getCartItems($db, $cartID);
 
   if (session_status() == PHP_SESSION_NONE) {
     session_start();
@@ -21,5 +18,10 @@
   } else {
     drawHeader();
   }
-  drawItems($items);
+  
+  $db = getDatabaseConnection();
+  $cartID = $_SESSION['_Username'];
+  $items = getCartItems($db, $cartID);
+
+  drawItemsinCart($items);
 ?>

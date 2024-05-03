@@ -153,6 +153,21 @@
 <?php } ?>
 
 
+<?php function drawItemsinCart(array $items) { ?>
+  <h2>Shopping Cart</h2>
+  <section id="items">
+  <link rel="stylesheet" href="/css/style.css">
+    
+    <?php foreach($items as $item) { ?> 
+      <article>
+        <img src="https://picsum.photos/200?<?=$item['id']?>">
+        <a href="../pages/item.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['']?></a>
+      </article>
+    <?php } ?>
+  </section>
+<?php } ?>
+
+
 
 <?php function drawFooter() { ?>
   <footer>

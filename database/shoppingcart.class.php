@@ -54,12 +54,23 @@ function verify_if_cart_exists(PDO $dbh, int $cartID): bool
 function getCartItems(PDO $dbh, int $cartID): array
 {
     // Prepare a declaração SQL
-    $stmt = $dbh->prepare('SELECT * FROM CartItems WHERE _UserID = ?');
+    $stmt = $dbh->prepare('SELECT _ItemID FROM CartItems WHERE _CartID = ?');
 
     // Execute a declaração com o valor fornecido
     $stmt->execute([$cartID]);
 
     // Obtenha todas as linhas correspondentes
-    return $stmt->fetchAll();
+    $cartItems = $stmt->fetchAll();
+
+    $items = array();
+    foreach ($cartItems as $cartItem) {
+        $item = getItem($dbh, $cartItem['_ItemID']);
+        if ($item !== null) {
+            $items[] = $item;
+        }
+    }
+
+    return $items;
 }
+
 ?>
