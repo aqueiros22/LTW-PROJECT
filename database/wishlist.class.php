@@ -79,4 +79,20 @@ function remove_item_from_wishlist(PDO $dbh, int $wishlistID, int $itemID): void
     // Execute the statement with the provided values
     $stmt->execute([$wishlistID, $itemID]);
 }
+
+
+function verify_if_buyer_its_owner_of_the_item(PDO $dbh, int $userID, int $itemID): bool
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('SELECT * FROM Items WHERE _ItemID = ? AND _SellerID = ?');
+
+    // Execute a declaração com os valores fornecidos
+    $stmt->execute([$itemID, $userID]);
+
+    // Obtenha a linha correspondente
+    $row = $stmt->fetch();
+
+    // Verifique se a linha existe
+    return $row !== false;
+}
 ?>

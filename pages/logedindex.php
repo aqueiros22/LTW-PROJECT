@@ -35,5 +35,15 @@ window.onload = function() {
         alert("The item is already in the wishlist.");
     <?php endif; ?>
 }
+window.onload = function() {
+    <?php if ($_SESSION['buyerIsOwner']): ?>
+        alert("You can't buy your own item.");
+    <?php endif; ?>
+}
+window.onload = function() {
+    <?php if ($_SESSION['buyerIsOwnerW']): ?>
+        alert("You can't add your own item to the wishlist.");
+    <?php endif; ?>
+}
 </script>
 
