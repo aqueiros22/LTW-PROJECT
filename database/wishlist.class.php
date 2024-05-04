@@ -38,13 +38,23 @@ function verify_if_item_exists_in_wishlist(PDO $dbh, int $wishlistID, int $itemI
 function getWishlistItems(PDO $dbh, int $wishlistID): array
 {
     // Prepare the SQL statement
-    $stmt = $dbh->prepare('SELECT * FROM WishlistItems WHERE _WishlistID = ?');
+    $stmt = $dbh->prepare('SELECT _ItemID FROM WishlistItems WHERE _WishlistID = ?');
 
     // Execute the statement with the provided value
     $stmt->execute([$wishlistID]);
 
     // Get all the corresponding rows
-    return $stmt->fetchAll();
+    $wishItems = $stmt->fetchAll();
+
+    $items = array();
+    
+    foreach ($wishItems as $wishItem){
+        $item = getItem($dbh, $wishItem['_ItemID']);
+        if($item != null){
+            $items[] = $item;
+        }
+    }
+    return $items;
 }
 function verify_if_wishlist_exists(PDO $dbh, int $userID): bool
 {
@@ -59,5 +69,14 @@ function verify_if_wishlist_exists(PDO $dbh, int $userID): bool
 
     // Check if the row exists
     return $row !== false;
+}
+
+function remove_item_from_wishlist(PDO $dbh, int $wishlistID, int $itemID): void
+{
+    // Prepare the SQL statement
+    $stmt = $dbh->prepare('DELETE FROM WishlistItems WHERE _WishlistID = ? AND _ItemID = ?');
+
+    // Execute the statement with the provided values
+    $stmt->execute([$wishlistID, $itemID]);
 }
 ?>

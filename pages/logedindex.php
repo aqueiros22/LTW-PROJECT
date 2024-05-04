@@ -6,6 +6,7 @@
   require_once('../Template/common.tpl.php');
   require_once('../Template/item.tpl.php');
 
+
   
   $db = getDatabaseConnection();
 

@@ -158,3 +158,47 @@ header button:hover {
     outline: none;
     border-color: #007BFF;
 }
+
+#editProfile {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+#editProfile h1 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+#editProfile form {
+    display: flex;
+    flex-direction: column;
+}
+
+#editProfile form input {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#editProfile form button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007BFF;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#editProfile form button:hover {
+    background-color: #0056b3;
+}
+
+

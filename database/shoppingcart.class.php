@@ -73,4 +73,13 @@ function getCartItems(PDO $dbh, int $cartID): array
     return $items;
 }
 
+
+function remove_item_from_cart(PDO $dbh, int $cartID, int $itemID): void
+{
+    // Prepare a declaração SQL
+    $stmt = $dbh->prepare('DELETE FROM CartItems WHERE _CartID = ? AND _ItemID = ?');
+
+    // Execute a declaração com os valores fornecidos
+    $stmt->execute([$cartID, $itemID]);
+}
 ?>

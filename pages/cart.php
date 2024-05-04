@@ -4,6 +4,7 @@
   require_once('../database/connection.db.php');
   require_once('../database/items.class.php');
   require_once('../Template/common.tpl.php');
+  require_once('../Template/drawItemsinCart.php');
   require_once('../Template/item.tpl.php');
   require_once('../database/shoppingcart.class.php');
 

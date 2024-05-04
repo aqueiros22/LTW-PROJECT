@@ -123,7 +123,7 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit" onclick="RedirectToCart()">Shopping Cart</button>
+        <button type="submit" onclick="RedirectToCart()">  Shopping Cart </button>
         <script>
           function RedirectToCart(){
             window.location.href = "../pages/cart.php";
@@ -148,23 +148,14 @@
             window.location.href = "../pages/profile.php";
           }
         </script>
+        <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
+        <script>
+          function RedirectToWishlist(){
+            window.location.href = "../pages/wishlist.php";
+          }
+        </script>
 </form>
     </header>  
-<?php } ?>
-
-
-<?php function drawItemsinCart(array $items) { ?>
-  <h2>Shopping Cart</h2>
-  <section id="items">
-  <link rel="stylesheet" href="/css/style.css">
-    
-    <?php foreach($items as $item) { ?> 
-      <article>
-        <img src="https://picsum.photos/200?<?=$item['id']?>">
-        <a href="../pages/item.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['']?></a>
-      </article>
-    <?php } ?>
-  </section>
 <?php } ?>
 
 
