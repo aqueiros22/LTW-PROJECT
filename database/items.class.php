@@ -56,3 +56,34 @@ function getItems(PDO $db, int $count) {
     $stmt = $db->prepare('INSERT INTO Items (_Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description]);
   }
+
+
+  function getMyItems(PDO $db, int $seller) {
+    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _SellerID = ?');
+    $stmt->execute([$seller]);
+  
+    $items = array();
+    while ($item = $stmt->fetch()) {
+      $items[] = array(
+      'id' => $item['_ItemID'], 
+      'seller' => $item['_SellerID'],
+      'category' => $item['_Category'],
+      'brand' => $item['_Brand'],
+      'model' => $item['_Model'],
+      'size' => $item['_Size'],
+      'condition' => $item['_Condition'],
+      'price' => $item['_Price'],
+      'quantity' => $item['_Quantity'],
+      'description' => $item['_Description'],
+      );
+    }
+  
+    return $items;
+  }
+
+
+  function removeItem(PDO $db, int $id): bool {
+    $stmt = $db->prepare('DELETE FROM Items WHERE _ItemID = ?');
+    $stmt->execute([$id]);
+    return $stmt->rowCount() > 0;
+  }

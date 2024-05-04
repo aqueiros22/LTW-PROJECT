@@ -123,6 +123,18 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToMyItems()">My Items</button>
+        <script>
+          function RedirectToMyItems(){
+            window.location.href = "../pages/my_items.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
+        <script>
+          function RedirectToWishlist(){
+            window.location.href = "../pages/wishlist.php";
+          }
+        </script>
         <button type="submit" onclick="RedirectToCart()">  Shopping Cart </button>
         <script>
           function RedirectToCart(){
@@ -146,12 +158,6 @@
         <script>
           function RedirectToProfile(){
             window.location.href = "../pages/profile.php";
-          }
-        </script>
-        <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
-        <script>
-          function RedirectToWishlist(){
-            window.location.href = "../pages/wishlist.php";
           }
         </script>
 </form>

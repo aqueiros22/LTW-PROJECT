@@ -1,5 +1,7 @@
 <?php declare(strict_types = 1); ?>
 
+
+
 <?php function drawItems(array $items) { ?>
   <h2>Items</h2>
   <section id="items">
