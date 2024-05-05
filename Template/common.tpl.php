@@ -123,12 +123,7 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit" onclick="RedirectToMyItems()">My Items</button>
-        <script>
-          function RedirectToMyItems(){
-            window.location.href = "../pages/my_items.php";
-          }
-        </script>
+
         <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
         <script>
           function RedirectToWishlist(){
@@ -148,16 +143,44 @@
           }
         </script>
         
-        <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
-        <script>
-          function RedirectToAddItem(){
-            window.location.href = "../pages/add_item.php";
-          }
-        </script>
         <button type="submit" onclick="RedirectToProfile()">Profile</button>
         <script>
           function RedirectToProfile(){
             window.location.href = "../pages/profile.php";
+          }
+        </script>
+</form>
+    </header>  
+<?php } ?>
+
+
+
+<?php function profile_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToMyItems()">My Items</button>
+        <script>
+          function RedirectToMyItems(){
+            window.location.href = "../pages/my_items.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
+        <script>
+          function RedirectToAddItem(){
+            window.location.href = "../pages/add_item.php";
           }
         </script>
 </form>

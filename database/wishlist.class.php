@@ -81,7 +81,7 @@ function remove_item_from_wishlist(PDO $dbh, int $wishlistID, int $itemID): void
 }
 
 
-function verify_if_buyer_its_owner_of_the_item(PDO $dbh, int $userID, int $itemID): bool
+function verify_if_buyer_its_owner_of_the_item_W(PDO $dbh, int $userID, int $itemID): bool
 {
     // Prepare a declaração SQL
     $stmt = $dbh->prepare('SELECT * FROM Items WHERE _ItemID = ? AND _SellerID = ?');

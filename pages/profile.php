@@ -11,7 +11,7 @@
   $dbh = getDatabaseConnection();
   $_UserID = $_SESSION['_Username'];
   
-  drawHeaderwithoutLogin();
+  profile_Header();
   drawEditProfileForm($dbh, $_UserID);
   drawFooter();
 ?>
