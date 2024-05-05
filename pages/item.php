@@ -16,7 +16,16 @@
   $id = intval($id);
   $item = getItem($db, $id);
 
-  drawHeader();
+  if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+  }
+
+  if (isset($_SESSION['_Username'])) {
+    drawHeaderwithoutLogin();
+
+  } else {
+    drawHeader();
+  }
 
 
   drawItem($item);

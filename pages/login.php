@@ -1,10 +1,7 @@
 <?php
   declare(strict_types = 1);
 
-  ini_set('display_errors', 1);
-  ini_set('display_startup_errors', 1);
-  error_reporting(E_ALL);
-
+  session_start();
   
   require_once('../database/connection.db.php');
   require_once('../database/items.class.php');
@@ -13,7 +10,17 @@
 
 
 
-  drawHeaderwithoutLogin();
+  drawHeaderForLogin();
   drawLoginForm();
   drawFooter();
 ?>
+
+<script>
+window.onload = function() {
+    <?php if ($_SESSION['errorl']): ?>
+        alert("Username or password incorrect.");
+        <?php unset($_SESSION['errorl']); ?>
+    <?php endif; ?>
+}
+
+</script>

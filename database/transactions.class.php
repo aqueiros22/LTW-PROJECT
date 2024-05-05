@@ -18,4 +18,10 @@
       $this->_TransactionAmount = $_TransactionAmount;
     }
   }
+  
+  function create_transaction(PDO $db, int $_BuyerID, int $_ItemID, float $_TransactionAmount): void {
+      $stmt = $db->prepare('INSERT INTO Transactions (_BuyerID, _ItemID, _TransactionAmount) VALUES (?, ?, ?)');
+      $stmt->execute([$_BuyerID, $_ItemID, $_TransactionAmount]);
+  }
+  
 ?>

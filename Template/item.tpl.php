@@ -1,5 +1,7 @@
 <?php declare(strict_types = 1); ?>
 
+
+
 <?php function drawItems(array $items) { ?>
   <h2>Items</h2>
   <section id="items">
@@ -32,6 +34,10 @@ function drawItem(array $item) { ?>
         <form action="../actions/action_addtocart.php" method="POST">
             <input type="hidden" name="itemID" value=<?=$item['id']?>> 
             <button type="submit">Add to cart</button>
+        </form>
+        <form action="../actions/action_addtowishlist.php" method="POST">
+            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
+            <button type="submit">Add to wishlist</button>
         </form>
         </article>
     </section>

@@ -9,8 +9,18 @@
   
   $db = getDatabaseConnection();
 
-  $items = getItems($db, 6);
-  
-  drawHeader();
+
+  $items = getItems($db, -1);
+  if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+  }
+
+  if (isset($_SESSION['_Username'])) {
+    drawHeaderwithoutLogin();
+
+  } else {
+    drawHeader();
+  }
+
   drawItems($items);
 ?>

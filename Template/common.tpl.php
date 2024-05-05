@@ -11,7 +11,9 @@
   <body>
 
     <header>
+        <a href="../index.php">
         <img id="logo" src="/images/logo.png">
+        </a>
         <p id ="lemma">Your style is in our products</p>
         
         <button onclick="RedirectToLogin()">Login</button>
@@ -20,6 +22,35 @@
             window.location.href = "../pages/login.php";
           }
         </script>
+      </form>
+    </header>  
+<?php } ?>
+
+<?php function drawHeaderForLogin() {     ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        
+        <p id ="lemma">Your style is in our products</p>
+
+        <button onclick="RedirectToLogin()">Register</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../pages/register.php";
+          }
+        </script>
+      
       </form>
     </header>  
 <?php } ?>
@@ -33,7 +64,6 @@
       <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Login</button>
     </form>
-    <a> Don't have an account? <a href="../pages/register.php">Register</a> </a>
   </section>
 <?php } ?>
 
@@ -48,10 +78,33 @@
       <input type="password" name="_PasswordHash" placeholder="Password" required>
       <button type="submit">Register</button>
     </form>
-    <p> Already have an account? <a href="../pages/login.php">Login</a> </p>
-    <p> Change your mind? <a href="../index.php">Home page </a> </p>
   </section>
 <?php } ?>
+
+<?php function drawEditProfileForm(PDO $dbh, int $UserID) { 
+    // Fetch user data
+    $stmt = $dbh->prepare('SELECT _Email, _FullName , _Username FROM Users WHERE _UserID = ?');
+    $stmt->execute([$UserID]);
+    $user = $stmt->fetch();
+
+    if ($user === false) {
+        throw new Exception('User not found');
+    }
+?>
+  <section id="editProfile">
+    <h1>Edit Profile</h1>
+    <form action="../actions/action_edit_profile.php" method="POST">
+      <input type="text" name="_Username" placeholder="Username" value="<?php echo $user["_Username"]; ?>" required>
+      <input type="email" name="_Email" placeholder="Email" value="<?php echo $user['_Email']; ?>" required>
+      <input type="text" name="_Fullname" placeholder="Full Name" value="<?php echo $user['_FullName']; ?>" required>
+      <input type="password" name="_PasswordHash" placeholder="New Password" required>
+      <input type="password" name="_CurrentPassword" placeholder="Current Password" required>
+      <button type="submit">Save Changes</button>
+    </form>
+  </section>
+<?php 
+} 
+?>
 
 
 <?php function drawHeaderwithoutLogin() { ?>
@@ -66,15 +119,88 @@
   <body>
 
     <header>
+        <a href="../index.php">
         <img id="logo" src="/images/logo.png">
+        </a>
         <p id ="lemma">Your style is in our products</p>
-        <button type="submit" oneclick="RedirectToCart()">Shopping cart</button>
+
+        <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
+        <script>
+          function RedirectToWishlist(){
+            window.location.href = "../pages/wishlist.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToCart()">  Shopping Cart </button>
         <script>
           function RedirectToCart(){
             window.location.href = "../pages/cart.php";
           }
+        </script>        
+        <button type="submit" onclick="RedirectToProfile()">Profile</button>
+        <script>
+          function RedirectToProfile(){
+            window.location.href = "../pages/profile.php";
+          }
         </script>
-<button type="submit" onclick="RedirectToLogin()">Logout</button>
+</form>
+    </header>  
+<?php } ?>
+
+<?php function shoppingCart_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToCheckout()">Checkout</button>
+        <script>
+          function RedirectToCheckout(){
+            window.location.href = "../pages/checkout.php";
+          }
+        </script>
+</form>
+    </header>  
+<?php } ?>
+
+<?php function profile_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToMyItems()">My Items</button>
+        <script>
+          function RedirectToMyItems(){
+            window.location.href = "../pages/my_items.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
+        <script>
+          function RedirectToAddItem(){
+            window.location.href = "../pages/add_item.php";
+          }
+        </script>
+         <button type="submit" onclick="RedirectToLogin()">Logout</button>
         <script>
           function RedirectToLogin(){
             window.location.href = "../actions/action_logout.php";
@@ -82,6 +208,34 @@
         </script>
 </form>
     </header>  
+<?php } ?>
+
+
+
+<?php function Checkout_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToCart()">  Shopping Cart </button>
+        <script>
+          function RedirectToCart(){
+            window.location.href = "../pages/cart.php";
+          }
+        </script>    
+    </header>
+  </body>
+
 <?php } ?>
 
 

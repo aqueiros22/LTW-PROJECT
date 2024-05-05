@@ -10,7 +10,7 @@
 
 
 
-  drawHeaderwithoutLogin();
+  drawHeader();
   drawRegisterForm();
   drawFooter();
 ?>

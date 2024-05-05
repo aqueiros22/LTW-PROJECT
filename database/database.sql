@@ -61,7 +61,7 @@ CREATE TABLE Wishlist (
 CREATE TABLE WishlistItems (
    _WishlistID INTEGER NOT NULL,
    _ItemID INTEGER NOT NULL,
-   FOREIGN KEY (_WishlistID) REFERENCES Wishlist(_WishlistID),
+   FOREIGN KEY (_WishlistID) REFERENCES Wishlist(_UserID),
    FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
@@ -77,7 +77,7 @@ CREATE TABLE CartItems (
    _CartID INTEGER NOT NULL,
    _ItemID INTEGER NOT NULL,
    _Quantity INTEGER NOT NULL DEFAULT 1,
-   FOREIGN KEY (_CartID) REFERENCES ShoppingCart(_CartID),
+   FOREIGN KEY (_CartID) REFERENCES ShoppingCart(_UserID),
    FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
@@ -130,21 +130,6 @@ INSERT INTO Transactions (_BuyerID, _ItemID,  _TransactionDate, _TransactionAmou
 VALUES (1, 2, '08-04-2024', 30.50),
        (2, 1, '08-04-2024', 20.99);
 
-INSERT INTO Wishlist (_UserID)
-VALUES (1),
-       (2);
-
-INSERT INTO WishlistItems (_WishlistID, _ItemID)
-VALUES (1, 2),  -- User 1's wishlist has item 2
-       (2, 1);  -- User 2's wishlist has item 1
-
-INSERT INTO ShoppingCart (_UserID)
-VALUES (1),
-       (2);
-
-INSERT INTO CartItems (_CartID, _ItemID, _Quantity)
-VALUES (1, 1, 2),  -- User 1's cart has 2 of item 1
-       (2, 2, 1);  -- User 2's cart has 1 of item 2
 
 INSERT INTO Inquiries (_SellerID, _BuyerID, _ItemID, _Message)
 VALUES (1, 2, 1, 'I am interested in this item. Can you provide more details?'),
