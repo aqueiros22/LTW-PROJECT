@@ -23,13 +23,10 @@ if(isset($_POST["submit"])){
     // Execute a consulta com os valores dos campos do formulário
     $result = $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description , $_SellerID]);
 
-    if($result){
-        echo "<script>alert('Item added successfully')</script>";
+    $_SESSION['itemAdded'] = true;
+    header('Location: ../pages/add_item.php');
     }
-    else{
-        echo "<script>alert('Item not added')</script>";
-    }
-}
+
 ?>
 
 
@@ -38,7 +35,19 @@ if(isset($_POST["submit"])){
     <section id ="additem">
         <h1>Add Item</h1>
         <form method="POST">
-            <input type = "text" name = "_Category" placeholder = "Category" required>
+            <select name = "_Category" require>
+                    <option value="">Select Category</option>
+                    <option value="Men's Clothing">Men's Clothing</option>
+                    <option value="Women's Clothing"> Women's Clothing</option>
+                    <option value="Kid's Clothing">Kid's Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Sportswear">Sportswear</option>
+                    <option value="Summer Wear">Summer Wear</option>
+                    <option value="Winter Wear">Winter Wear</option>
+                    <option value="Formal Wear">Formal Wear</option>
+                    <option value="Casual Wear">Casual Wear</option>
+            </select>
             <input type = "text" name = "_Brand" placeholder = "Brand" required>
             <input type = "text" name = "_Model" placeholder = "Model" required>
             <input type = "text" name = "_Size" placeholder = "Size" required>

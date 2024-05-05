@@ -87,3 +87,9 @@ function getItems(PDO $db, int $count) {
     $stmt->execute([$id]);
     return $stmt->rowCount() > 0;
   }
+
+  function get_item_price(PDO $db, int $id): float {
+    $stmt = $db->prepare('SELECT _Price FROM Items WHERE _ItemID = ?');
+    $stmt->execute([$id]);
+    return $stmt->fetchColumn();
+  }

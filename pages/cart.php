@@ -14,8 +14,7 @@
   }
 
   if (isset($_SESSION['_Username'])) {
-    drawHeaderwithoutLogin();
-
+    shoppingCart_Header();
   } else {
     drawHeader();
   }

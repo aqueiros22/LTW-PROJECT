@@ -135,14 +135,7 @@
           function RedirectToCart(){
             window.location.href = "../pages/cart.php";
           }
-        </script>
-        <button type="submit" onclick="RedirectToLogin()">Logout</button>
-        <script>
-          function RedirectToLogin(){
-            window.location.href = "../actions/action_logout.php";
-          }
-        </script>
-        
+        </script>        
         <button type="submit" onclick="RedirectToProfile()">Profile</button>
         <script>
           function RedirectToProfile(){
@@ -153,7 +146,31 @@
     </header>  
 <?php } ?>
 
+<?php function shoppingCart_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
 
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToCheckout()">Checkout</button>
+        <script>
+          function RedirectToCheckout(){
+            window.location.href = "../pages/checkout.php";
+          }
+        </script>
+</form>
+    </header>  
+<?php } ?>
 
 <?php function profile_Header(){ ?>
   <!DOCTYPE html>
@@ -183,8 +200,42 @@
             window.location.href = "../pages/add_item.php";
           }
         </script>
+         <button type="submit" onclick="RedirectToLogin()">Logout</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../actions/action_logout.php";
+          }
+        </script>
 </form>
     </header>  
+<?php } ?>
+
+
+
+<?php function Checkout_Header(){ ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToCart()">  Shopping Cart </button>
+        <script>
+          function RedirectToCart(){
+            window.location.href = "../pages/cart.php";
+          }
+        </script>    
+    </header>
+  </body>
+
 <?php } ?>
 
 

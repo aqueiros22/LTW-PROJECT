@@ -201,4 +201,60 @@ header button:hover {
     background-color: #0056b3;
 }
 
+/* Adicione este estilo ao seu arquivo style.css */
+
+.checkout-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.checkout-title {
+    text-align: center;
+}
+
+.checkout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.checkout-table th, .checkout-table td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-total-label {
+    text-align: right;
+    font-weight: bold;
+}
+
+.checkout-total-price {
+    font-weight: bold;
+}
+
+.checkout-input {
+    padding: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.checkout-button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.checkout-button:hover {
+    background-color: #45a049;
+}
+
+.checkout-button:active {
+    background-color: #3e8e41;
+}
+
+
 
