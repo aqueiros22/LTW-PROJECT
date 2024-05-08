@@ -206,6 +206,12 @@
             window.location.href = "../actions/action_logout.php";
           }
         </script>
+        <button type="submit" onclick="RedirectToMyInquiries()">My Inquiries</button>
+        <script>
+          function RedirectToMyInquiries(){
+            window.location.href = "../pages/inquiries.php";
+          }
+        </script>
 </form>
     </header>  
 <?php } ?>
@@ -242,7 +248,7 @@
 
 <?php function drawFooter() { ?>
   <footer>
-    <p>&copy; Hyper Style 2020</p>
+    <p>&copy; Hyper Style 2024</p>
   </footer>
   </body>
 </html>

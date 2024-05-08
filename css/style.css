@@ -256,5 +256,9 @@ header button:hover {
     background-color: #3e8e41;
 }
 
+#messageBox {
+    width: 200px;
+    height: 100px;
+}
 
 

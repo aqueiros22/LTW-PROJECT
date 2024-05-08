@@ -39,6 +39,14 @@ function drawItem(array $item) { ?>
             <input type="hidden" name="itemID" value=<?=$item['id']?>> 
             <button type="submit">Add to wishlist</button>
         </form>
+        <form action="../actions/action_inquiries.php" method="POST">
+            <input type="hidden" name="sellerID" value=<?=$item['seller']?>> 
+            <input type="hidden" name="itemID" value=<?=$item['id']?>>
+            <input type="hidden" name="buyerID" value=<?=$_SESSION['_Username']?>>
+            <textarea id="messageBox" name="message" placeholder="Any question?" required></textarea>
+            <button type="submit">Send seller a message</button>
+        </form>
         </article>
     </section>
 <?php } ?>
+

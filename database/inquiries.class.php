@@ -1,23 +1,57 @@
 <?php
   declare(strict_types = 1);
 
-  class Inquiry {
-
-    public int $_InquiryID;
-    public int $_SellerID;
-    public int $_BuyerID;
-    public int $_ItemID;
-    public string $_Message;
-    public date $_InquiryDate;
-
-    public function __construct(int $_InquiryID, int $_SellerID, int $_BuyerID, int $_ItemID, string $_Message, date $_InquiryDate)
-    {
-      $this->_InquiryID = $_InquiryID;
-      $this->_SellerID= $_SellerID;
-      $this->_BuyerID= $_BuyerID;
-      $this->_ItemID= $_ItemID;
-      $this->_Message= $_Message;
-      $this->_InquiryDate= $_InquiryDate;
-    }
+  function add_inquiry(PDO $db, int $_SellerID, int $_BuyerID, int $_ItemID, string $_Message): void {
+    $stmt = $db->prepare('INSERT INTO Inquiries (_SellerID, _BuyerID, _ItemID, _Message) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$_SellerID, $_BuyerID, $_ItemID, $_Message]);
   }
+  
+  function verify_message_to_yourself(PDO $db, int $_SellerID, int $_BuyerID): bool {
+    $stmt = $db->prepare('SELECT _SellerID, _BuyerID FROM Inquiries WHERE _SellerID = ? AND _BuyerID = ?');
+    $stmt->execute([$_SellerID, $_BuyerID]);
+    return $stmt->fetch() !== false;
+  }
+  
+
+function getMyInquiries(PDO $db, int $userID){
+    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _Message, _InquiryDate FROM Inquiries WHERE _BuyerID = ?');
+    $stmt->execute([$userID]);
+
+    $inquiries = array();
+    while ($inquiry = $stmt->fetch()) {
+        $inquiries[] = array(
+        '_InquiryID' => $inquiry['_InquiryID'],
+        '_SellerID' => $inquiry['_SellerID'],
+        '_BuyerID' => $inquiry['_BuyerID'],
+        '_ItemID' => $inquiry['_ItemID'],
+        '_Message' => $inquiry['_Message'],
+        '_InquiryDate' => $inquiry['_InquiryDate']
+        );
+    }
+
+    return $inquiries;
+}
+
+function get_requirie(PDO $db, int $_InquiryID) {
+    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _Message, _InquiryDate FROM Inquiries WHERE _InquiryID = ?');
+    $stmt->execute([$_InquiryID]);
+
+    $inquiry = $stmt->fetch();
+    if ($inquiry){
+      return array(
+        '_InquiryID' => $inquiry['_InquiryID'],
+        '_SellerID' => $inquiry['_SellerID'],
+        '_BuyerID' => $inquiry['_BuyerID'],
+        '_ItemID' => $inquiry['_ItemID'],
+        '_Message' => $inquiry['_Message'],
+        '_InquiryDate' => $inquiry['_InquiryDate']
+      );
+    }
+    else {
+      return null;
+    }
+}
+
+  
 ?>
+
