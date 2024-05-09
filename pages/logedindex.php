@@ -24,26 +24,25 @@
   drawItems($items);
 ?>
 
+
+// consertarrrrrrrrrrrrr
 <script>
-window.onload = function() {
-    <?php if ($_SESSION['itemExists']): ?>
-        alert("The item is already in the cart.");
-    <?php endif; ?>
-}
 window.onload = function() {
     <?php if ($_SESSION['itemExistsW']): ?>
         alert("The item is already in the wishlist.");
-    <?php endif; ?>
-}
-window.onload = function() {
-    <?php if ($_SESSION['buyerIsOwner']): ?>
-        alert("You can't buy your own item.");
-    <?php endif; ?>
-}
-window.onload = function() {
-    <?php if ($_SESSION['buyerIsOwnerW']): ?>
+        unset($_SESSION['itemExistsW']);
+    <?php elseif ($_SESSION['itemExists']): ?>
+        alert("The item is already in the cart.");
+        unset($_SESSION['itemExists']);
+    <?php elseif ($_SESSION['buyerIsOwnerW']): ?>
         alert("You can't add your own item to the wishlist.");
+        unset($_SESSION['buyerIsOwnerW']);
+    <?php elseif ($_SESSION['buyerIsOwner']): ?>
+        alert("You can't buy your own item.");
+        unset($_SESSION['buyerIsOwner']);
+    <?php elseif ($_SESSION['messageToYourself']): ?>
+        alert("You can't send a message to yourself.");
+        unset($_SESSION['messageToYourself']);
     <?php endif; ?>
 }
 </script>
-

@@ -101,7 +101,13 @@
       <input type="password" name="_CurrentPassword" placeholder="Current Password" required>
       <button type="submit">Save Changes</button>
     </form>
-  </section>
+      <button id="logotbutton" type="submit" onclick="RedirectToLogin()">Logout</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../actions/action_logout.php";
+          }
+        </script>
+     </section>
 <?php 
 } 
 ?>
@@ -123,7 +129,6 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-
         <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
         <script>
           function RedirectToWishlist(){
@@ -200,12 +205,19 @@
             window.location.href = "../pages/add_item.php";
           }
         </script>
-         <button type="submit" onclick="RedirectToLogin()">Logout</button>
+        <button type="submit" onclick="RedirectToMyInquiries()">My messages</button>
         <script>
-          function RedirectToLogin(){
-            window.location.href = "../actions/action_logout.php";
+          function RedirectToMyInquiries(){
+            window.location.href = "../pages/inquiries.php";
           }
         </script>
+        <button type="submit" onclick="RedirectToSoldItems()">Sold Items</button>
+        <script>
+          function RedirectToSoldItems(){
+            window.location.href = "../pages/sold_items.php";
+          }
+        </script>
+
 </form>
     </header>  
 <?php } ?>
@@ -242,7 +254,7 @@
 
 <?php function drawFooter() { ?>
   <footer>
-    <p>&copy; Hyper Style 2020</p>
+    <p>&copy; Hyper Style 2024</p>
   </footer>
   </body>
 </html>
