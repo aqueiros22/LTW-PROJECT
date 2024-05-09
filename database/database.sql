@@ -28,7 +28,8 @@ CREATE TABLE Sold_Items(
     _Description TEXT,
     _ImageURL TEXT,
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
-    FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID)
+    FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID),
+    FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)
 );
 
 -- Criação da tabela de Usuários
@@ -115,7 +116,7 @@ CREATE TABLE Inquiries (
 
 -- Criação da tabela de ShippingForms
 CREATE TABLE ShippingForms (
-    _TransactionID INTEGER NOT NULL,
+    _TransactionID INTEGER PRIMARY KEY NOT NULL,
     _ShippingAddress TEXT NOT NULL,
     _ShippingDate DATE,
     FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)

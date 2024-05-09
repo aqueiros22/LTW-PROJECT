@@ -17,17 +17,17 @@
 
     $db = getDatabaseConnection();
 
+    $items = getItems($db, -1);
     if (session_status() == PHP_SESSION_NONE) {
-        session_start();
-      }
-    
-      if (isset($_SESSION['_Username'])) {
-        drawHeaderwithoutLogin();
-    
-      } else {
-        drawHeader();
-      }
+      session_start();
+    }
+  
+    if (isset($_SESSION['_Username'])) {
+      drawHeaderwithoutLogin();
+  
+    } else {
+      drawHeader();
+    }
 
       $MysoldItems = get_my_sold_items($db, $_SESSION['_Username']);
-
-drawSoldItems($MysoldItems);
+      drawSoldItems($MysoldItems);

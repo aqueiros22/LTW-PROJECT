@@ -1,20 +1,30 @@
 <?php function drawSoldItems($Items) { ?>
-  <h1>My Sold Items</h1>
-  <table>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Inquiries</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+  <h2>My Sold Items</h2>
+  <table class="inquiries-table">
     <tr>
-      <th>Transaction ID</th>
-      <th>Shipping Address</th>
-      <th>Shipping Date</th>
-      <th>Item ID</th>
-      <th>Seller ID</th>
-      <th>Category</th>
-      <th>Brand</th>
-      <th>Model</th>
-      <th>Size</th>
-      <th>Condition</th>
-      <th>Price</th>
-      <th>Buyer Username</th>
-      <th>Seller Username</th>
+      <th class="header">Transaction ID</th>
+      <th class="header">Shipping Address</th>
+      <th class="header">Shipping Date</th>
+      <th class="header">Item ID</th>
+      <th class="header">Seller ID</th>
+      <th class="header">Category</th>
+      <th class="header">Brand</th>
+      <th class="header">Model</th>
+      <th class="header">Size</th>
+      <th class="header">Condition</th>
+      <th class="header">Price</th>
+      <th class="header">Buyer Username</th>
+      <th class="header">Seller Username</th>
     </tr>
     <?php foreach ($Items as $Item) { ?>
       <tr>
@@ -35,3 +45,6 @@
     <?php } ?>
   </table>
 <?php } ?>
+    </div>
+</body>
+</html>
