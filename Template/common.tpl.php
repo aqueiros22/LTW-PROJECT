@@ -211,6 +211,13 @@
             window.location.href = "../pages/inquiries.php";
           }
         </script>
+        <button type="submit" onclick="RedirectToSoldItems()">Sold Items</button>
+        <script>
+          function RedirectToSoldItems(){
+            window.location.href = "../pages/sold_items.php";
+          }
+        </script>
+
 </form>
     </header>  
 <?php } ?>

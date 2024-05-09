@@ -7,11 +7,29 @@ DROP TABLE IF EXISTS ShoppingCart;
 DROP TABLE IF EXISTS CartItems;
 DROP TABLE IF EXISTS Inquiries;
 DROP TABLE IF EXISTS ShippingForms;
+DROP TABLE IF EXISTS Sold_Items;
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
 
 
+
+CREATE TABLE Sold_Items(
+    _ItemID INTEGER PRIMARY KEY,
+    _SellerID INTEGER NOT NULL,
+    _BuyerID INTEGER NOT NULL,
+    _Category TEXT NOT NULL,
+    _Brand TEXT NOT NULL,
+    _Model TEXT,
+    _Size TEXT NOT NULL,
+    _Condition TEXT NOT NULL,
+    _Price REAL NOT NULL,
+    _Quantity INTEGER NOT NULL DEFAULT 1,
+    _Description TEXT,
+    _ImageURL TEXT,
+    FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
+    FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID)
+);
 
 -- Criação da tabela de Usuários
 CREATE TABLE Users (
@@ -104,36 +122,3 @@ CREATE TABLE ShippingForms (
 );
 
 
-----------------------------------------------------
---                 Populate tables (for tests)    --
-----------------------------------------------------
-
-
-
-INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin)
-VALUES ('user1', 'user1password1', 'user1@example.com', 'User One', 0), /*vai ter userID 1*/
-       ('user2', 'user2password', 'user2@example.com', 'User Two', 0), /*vai ter userID 2*/
-       ('admin', 'adminpassword', 'admin@example.com', 'Admin User', 1);
-
-INSERT INTO Items (_SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description)
-VALUES (1, 'Shirts', 'Brand A', 'Model X', 'M', 'Used', 20.99, 2, 'q213 of item 1'),
-       (2, 'Pants', 'Brand B', 'Model Y', 'L', 'New', 30.50, 1, 'Description of item 2'),
-       (3, 'Shirts', 'UrbanSport', 'FlexFit', 'S', 'New', 25.99, 3, 'UrbanSport FlexFit Shirt, perfect for everyday wear.'),
-       (4, 'Pants', 'SwiftStyle', 'DuraFlex', 'M', 'Used', 35.00, 2, 'SwiftStyle DuraFlex Pants, built to withstand any adventure.'),
-       (5, 'Shoes', 'TrekTech', 'TrailBlazer', '9', 'New', 45.75, 1, 'TrekTech TrailBlazer Shoes, designed for rugged terrain and ultimate comfort.'),
-       (6, 'Jackets', 'FrostGear', 'ArcticShield', 'L', 'New', 89.99, 1, 'FrostGear ArcticShield Jacket, keeping you warm in the coldest conditions.'),
-       (7, 'Dresses', 'EleganceEmporium', 'RoyalGlow', 'S', 'New', 65.50, 2, 'EleganceEmporium RoyalGlow Dress, making every occasion special.');
-
-
-INSERT INTO Transactions (_BuyerID, _ItemID,  _TransactionDate, _TransactionAmount)
-VALUES (1, 2, '08-04-2024', 30.50),
-       (2, 1, '08-04-2024', 20.99);
-
-
-INSERT INTO Inquiries (_SellerID, _BuyerID, _ItemID, _Message)
-VALUES (1, 2, 1, 'I am interested in this item. Can you provide more details?'),
-       (2, 1, 2, 'Is this item still available?');
-
-INSERT INTO ShippingForms (_TransactionID, _ShippingAddress, _ShippingDate)
-VALUES (1, '123 Main St, City, Country', '2024-03-20'),
-       (2, '456 Elm St, City, Country', '2024-03-21');

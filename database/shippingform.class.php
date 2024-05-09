@@ -27,4 +27,5 @@
       $stmt = $db->prepare('DELETE FROM ShippingForms');
       $stmt->execute();
   }
+
 ?>
