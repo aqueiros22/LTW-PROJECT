@@ -206,7 +206,7 @@
             window.location.href = "../actions/action_logout.php";
           }
         </script>
-        <button type="submit" onclick="RedirectToMyInquiries()">My Inquiries</button>
+        <button type="submit" onclick="RedirectToMyInquiries()">My messages</button>
         <script>
           function RedirectToMyInquiries(){
             window.location.href = "../pages/inquiries.php";

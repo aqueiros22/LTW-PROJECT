@@ -13,17 +13,25 @@
   }
   
 
+
+// Inquiries são mensagens para o vendedor, ou seja, o userID tem que ser o vendedor
 function getMyInquiries(PDO $db, int $userID){
-    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _Message, _InquiryDate FROM Inquiries WHERE _BuyerID = ?');
+    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _Message, _InquiryDate 
+                          FROM Inquiries 
+                          INNER JOIN Users as Seller ON Inquiries._SellerID = Seller._UserID 
+                          INNER JOIN Users as Buyer ON Inquiries._BuyerID = Buyer._UserID 
+                          INNER JOIN Items as Item ON Inquiries._ItemID = Item._ItemID
+                          WHERE Inquiries._SellerID = ?');
     $stmt->execute([$userID]);
 
     $inquiries = array();
     while ($inquiry = $stmt->fetch()) {
         $inquiries[] = array(
+
         '_InquiryID' => $inquiry['_InquiryID'],
-        '_SellerID' => $inquiry['_SellerID'],
-        '_BuyerID' => $inquiry['_BuyerID'],
-        '_ItemID' => $inquiry['_ItemID'],
+        '_SellerUsername' => $inquiry['SellerUsername'],
+        '_BuyerUsername' => $inquiry['BuyerUsername'],
+        '_ItemBrand' => $inquiry['ItemBrand'],
         '_Message' => $inquiry['_Message'],
         '_InquiryDate' => $inquiry['_InquiryDate']
         );
@@ -52,6 +60,40 @@ function get_requirie(PDO $db, int $_InquiryID) {
     }
 }
 
+
+
+function respond_inquiry(PDO $db, int $_InquiryID, string $_Response) {
+    $stmt = $db->prepare('UPDATE Inquiries SET _Message = ? WHERE _InquiryID = ?');
+    $stmt->execute([$_Response, $_InquiryID]);
+}
+
+
+
+function getRespondedInquiries(PDO $db, int $userID){
+
+    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _Message, _InquiryDate 
+                          FROM Inquiries 
+                          INNER JOIN Users as Seller ON Inquiries._SellerID = Seller._UserID 
+                          INNER JOIN Users as Buyer ON Inquiries._BuyerID = Buyer._UserID 
+                          INNER JOIN Items as Item ON Inquiries._ItemID = Item._ItemID
+                          WHERE Inquiries._BuyerID = ?');
+    $stmt->execute([$userID]);
+
+    $inquiries = array();
+    while ($inquiry = $stmt->fetch()) {
+        $inquiries[] = array(
+
+        '_InquiryID' => $inquiry['_InquiryID'],
+        '_SellerUsername' => $inquiry['SellerUsername'],
+        '_BuyerUsername' => $inquiry['BuyerUsername'],
+        '_ItemBrand' => $inquiry['ItemBrand'],
+        '_Message' => $inquiry['_Message'],
+        '_InquiryDate' => $inquiry['_InquiryDate']
+        );
+    }
+
+    return $inquiries;
+}
   
 ?>
 

@@ -262,3 +262,75 @@ header button:hover {
 }
 
 
+.container {
+    margin: 20px;
+}
+
+.inquiries-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inquiries-table th,
+.inquiries-table td {
+    border: 1px solid  #555;
+    padding: 8px;
+    text-align: left;
+}
+
+.inquiries-table th {
+    background-color: #f2f2f2;
+}
+
+.inquiries-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.inquiries-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.inquiries-form {
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.inquiries-form {
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.inquiries-input,
+.inquiries-textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.inquiries-textarea {
+    height: 100px; /* Ajuste conforme necessário */
+}
+
+.inquiries-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+.inquiries-button:hover {
+    background-color: #45a049;
+}
