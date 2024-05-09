@@ -24,4 +24,15 @@
       $stmt->execute([$_BuyerID, $_ItemID, $_TransactionAmount]);
   }
   
+  function get_transaction_id(PDO $db, int $_BuyerID, int $_ItemID): int {
+      $stmt = $db->prepare('SELECT _TransactionID FROM Transactions WHERE _BuyerID = ? AND _ItemID = ?');
+      $stmt->execute([$_BuyerID, $_ItemID]);
+      return $stmt->fetch()['_TransactionID'];
+  }
+
+  function clean_all_transactions(PDO $db): void {
+      $stmt = $db->prepare('DELETE FROM Transactions');
+      $stmt->execute();
+  }
+  
 ?>

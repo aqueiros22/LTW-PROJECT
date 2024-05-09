@@ -45,6 +45,8 @@ function checkout($items) {
         </table>
         <form action="../actions/action_buy_item.php" method="POST" class="checkout-form">
             <input type="number" name="itemID" class="checkout-input" placeholder="Item ID" required>
+            <input type="card" name="card" class="checkout-input" placeholder="Card Number">
+            <input type="text" name="address" class="checkout-input" placeholder="Address">
             <button type="submit" class="checkout-button">Buy Item</button>
         </form>
     </div>

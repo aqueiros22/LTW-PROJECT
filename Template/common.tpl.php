@@ -101,7 +101,13 @@
       <input type="password" name="_CurrentPassword" placeholder="Current Password" required>
       <button type="submit">Save Changes</button>
     </form>
-  </section>
+      <button id="logotbutton" type="submit" onclick="RedirectToLogin()">Logout</button>
+        <script>
+          function RedirectToLogin(){
+            window.location.href = "../actions/action_logout.php";
+          }
+        </script>
+     </section>
 <?php 
 } 
 ?>
@@ -123,7 +129,6 @@
         <img id="logo" src="/images/logo.png">
         </a>
         <p id ="lemma">Your style is in our products</p>
-
         <button type="submit" onclick="RedirectToWishlist()">Wishlist</button>
         <script>
           function RedirectToWishlist(){
@@ -198,12 +203,6 @@
         <script>
           function RedirectToAddItem(){
             window.location.href = "../pages/add_item.php";
-          }
-        </script>
-         <button type="submit" onclick="RedirectToLogin()">Logout</button>
-        <script>
-          function RedirectToLogin(){
-            window.location.href = "../actions/action_logout.php";
           }
         </script>
         <button type="submit" onclick="RedirectToMyInquiries()">My messages</button>

@@ -14,4 +14,17 @@
       $this->_ShippingDate= $_ShippingDate;
     }
   }
+
+  
+  function create_shipping_form(PDO $db, int $_TransactionID, string $_ShippingAddress): void {
+      $currentDate = date('Y-m-d');
+      $stmt = $db->prepare('INSERT INTO ShippingForms (_TransactionID, _ShippingAddress, _ShippingDate) VALUES (?, ?, ?)');
+      $stmt->execute([$_TransactionID, $_ShippingAddress, $currentDate]);
+  }
+  
+  
+  function clean_all_shipping_form(PDO $db): void {
+      $stmt = $db->prepare('DELETE FROM ShippingForms');
+      $stmt->execute();
+  }
 ?>
