@@ -8,10 +8,22 @@ DROP TABLE IF EXISTS CartItems;
 DROP TABLE IF EXISTS Inquiries;
 DROP TABLE IF EXISTS ShippingForms;
 DROP TABLE IF EXISTS Sold_Items;
+
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
 
+CREATE TABLE Categories (
+    _CategoryName TEXT NOT NULL
+);
+
+CREATE TABLE Sizes (
+    _SizeName TEXT NOT NULL
+);
+
+CREATE TABLE Conditions (
+    _ConditionName TEXT NOT NULL
+);
 
 
 CREATE TABLE Sold_Items(
@@ -27,6 +39,9 @@ CREATE TABLE Sold_Items(
     _Quantity INTEGER NOT NULL DEFAULT 1,
     _Description TEXT,
     _ImageURL TEXT,
+    FOREIGN KEY (_Category) REFERENCES Categories(_CategoryName),
+    FOREIGN KEY (_Size) REFERENCES Sizes(_SizeName),
+    FOREIGN KEY (_Condition) REFERENCES Conditions(_ConditionName),
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
     FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID),
     FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)
@@ -55,6 +70,9 @@ CREATE TABLE Items (
     _Quantity INTEGER NOT NULL DEFAULT 1,
     _Description TEXT,
     _ImageURL TEXT,
+    FOREIGN KEY (_Category) REFERENCES Categories(_CategoryName),
+    FOREIGN KEY (_Size) REFERENCES Sizes(_SizeName),
+    FOREIGN KEY (_Condition) REFERENCES Conditions(_ConditionName),
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID)
 );
 
