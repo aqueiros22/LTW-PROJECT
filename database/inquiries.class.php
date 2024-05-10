@@ -7,12 +7,8 @@
   }
   
   function verify_message_to_yourself(PDO $db, int $_SellerID, int $_BuyerID): bool {
-    $stmt = $db->prepare('SELECT _SellerID, _BuyerID FROM Inquiries WHERE _SellerID = ? AND _BuyerID = ?');
-    $stmt->execute([$_SellerID, $_BuyerID]);
-    return $stmt->fetch() !== false;
-  }
-  
-
+    return $_SellerID === $_BuyerID;
+}
 
 // Inquiries são mensagens para o vendedor, ou seja, o userID tem que ser o vendedor
 function getMyInquiries(PDO $db, int $userID){

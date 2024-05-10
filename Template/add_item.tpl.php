@@ -13,15 +13,16 @@ if(isset($_POST["submit"])){
     $_Quantity = 1;
     $_Description = $_POST["_Description"];
     $_SellerID = $_SESSION['_Username']; // Obtenha o ID do usuário da sessão
+    $_ImgURL = $_POST["_Image"];
 
     // Obtenha a conexão com o banco de dados
     $db = getDatabaseConnection();
 
     // Prepare a consulta SQL
-    $stmt = $db->prepare('INSERT INTO items ( _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _SellerID) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt = $db->prepare('INSERT INTO items ( _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _SellerID, _ImageURL) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 
     // Execute a consulta com os valores dos campos do formulário
-    $result = $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description , $_SellerID]);
+    $result = $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description , $_SellerID, $_ImgURL]);
 
     $_SESSION['itemAdded'] = true;
     header('Location: ../pages/add_item.php');
@@ -60,6 +61,7 @@ function drawAddItem(PDO $db){
                     <option value="<?= $condition['_ConditionName'] ?>"><?= $condition['_ConditionName'] ?></option>
                 <?php endforeach; ?>
             </select>
+            <input type = "text" name = "_Image" placeholder = "Image URL" required>
             <button type = "submit" name = "submit">Add Item</button>
         </form>
     </section>

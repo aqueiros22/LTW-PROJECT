@@ -45,7 +45,7 @@ function drawfilter(PDO $db){
   <link rel="stylesheet" href="/css/style.css">
     <?php foreach($items as $item) { ?> 
       <article>
-        <img src="https://picsum.photos/200?<?=$item['id']?>">
+      <img src="<?=$item['image']?>">
         <a href="../pages/item.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['']?></a>
       </article>
     <?php } ?>
@@ -58,7 +58,7 @@ function drawItem(array $item) { ?>
     <section id="item">
     <link rel="stylesheet" href="../css/style.css">
         <article>
-        <img src="https://picsum.photos/200?<?=$item['id']?>">
+        <img src="<?=$item['image']?>">
         <p><strong>Category:</strong> <?=$item['category']?></p>
         <p><strong>Brand:</strong> <?=$item['brand']?></p>
         <p><strong>Model:</strong> <?=$item['model']?></p>

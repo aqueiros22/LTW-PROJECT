@@ -1,16 +1,7 @@
-DROP TABLE IF EXISTS Users;
-DROP TABLE IF EXISTS Items;
-DROP TABLE IF EXISTS Transactions;
-DROP TABLE IF EXISTS WishList;
-DROP TABLE IF EXISTS WishListItems;
-DROP TABLE IF EXISTS ShoppingCart;
-DROP TABLE IF EXISTS CartItems;
-DROP TABLE IF EXISTS Inquiries;
-DROP TABLE IF EXISTS ShippingForms;
-DROP TABLE IF EXISTS Sold_Items;
-DROP TABLE IF EXISTS Category;
-DROP TABLE IF EXISTS Size;
-DROP TABLE IF EXISTS Condition;
+DROP TABLE IF EXISTS Categories;
+DROP TABLE IF EXISTS Conditions;
+DROP TABLE IF EXISTS Sizes;
+
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
@@ -139,10 +130,3 @@ CREATE TABLE ShippingForms (
     _ShippingDate DATE,
     FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)
 );
-
-
-INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin) 
-VALUES ('admin', '123', 'emaildoadmin@gmail.com', 'Admin', 1);
-
-INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin) 
-VALUES ('user', '123', 'emaildonaoadimin@.com', 'User', 0);

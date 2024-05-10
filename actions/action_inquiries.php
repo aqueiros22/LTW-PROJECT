@@ -15,13 +15,10 @@ $message = $_POST['message'];
 
 
 if(verify_message_to_yourself($dbh, $sellerID, $buyerID)) {
-    $_SESSION['messageToYourself'] = true;
+    header('Location: ../pages/logedindex.php');
 } else {
-    $_SESSION['messageToYourself'] = false;
     add_inquiry($dbh, $sellerID, $buyerID, $itemID, $message);
 }
-
-
 
 header('Location: ../pages/logedindex.php');
 

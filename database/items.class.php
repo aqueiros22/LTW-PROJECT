@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 
 function getItems(PDO $db, string $price, string $condition, string $category) {
-    $query = 'SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE 1=1';
+    $query = 'SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items WHERE 1=1';
     $params = [];
 
     if ($price != "-1") {
@@ -40,6 +40,7 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
       'price' => $item['_Price'],
       'quantity' => $item['_Quantity'],
       'description' => $item['_Description'],
+      'image' => $item['_ImageURL'],
       );
     }
 
@@ -47,7 +48,7 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
 }
 
   function getItem(PDO $db, int $id) {
-      $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _ItemID = ?');
+      $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items WHERE _ItemID = ?');
       $stmt->execute(array($id));
   
       $item = $stmt->fetch();
@@ -64,6 +65,7 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
               'price' => $item['_Price'],
               'quantity' => $item['_Quantity'],
               'description' => $item['_Description'],
+              'image' => $item['_ImageURL'],
           );
       } else {
           return null;
@@ -75,9 +77,13 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
     $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description]);
   }
 
+  function add_item_with_image(PDO $db, string $_Category, string $_Brand, string $_Model, string $_Size, string $_Condition, float $_Price, int $_Quantity, string $_Description, string $_Image): void {
+    $stmt = $db->prepare('INSERT INTO Items (_Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _Image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+    $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description, $_Image]);
+  }
 
   function getMyItems(PDO $db, int $seller) {
-    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _SellerID = ?');
+    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items WHERE _SellerID = ?');
     $stmt->execute([$seller]);
   
     $items = array();
@@ -93,6 +99,7 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
       'price' => $item['_Price'],
       'quantity' => $item['_Quantity'],
       'description' => $item['_Description'],
+      'image' => $item['_ImageURL'],
       );
     }
   

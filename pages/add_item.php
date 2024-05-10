@@ -15,11 +15,3 @@
   drawAddItem($db);
   drawFooter();
 ?>
-
-<script>
-window.onload = function() {
-    <?php if ($_SESSION['itemAdded']): ?>
-        alert("Item added successfully.");
-    <?php endif; ?>
-}
-</script>

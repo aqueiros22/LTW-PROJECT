@@ -11,7 +11,7 @@ function register_user(PDO $dbh, string $_Username, string $_Password, string $_
         throw new Exception('Password hashing failed');
     }
     
-    $stmt = $dbh->prepare('INSERT INTO Users (_Username, _PasswordHash, _Email, _Fullname, _IsAdmin) VALUES (?, ?, ?, ?, 1)');
+    $stmt = $dbh->prepare('INSERT INTO Users (_Username, _PasswordHash, _Email, _Fullname) VALUES (?, ?, ?, ?)');
     $stmt->execute([$_Username, $_PasswordHash, $_Email, $_Fullname]);
 }
 
