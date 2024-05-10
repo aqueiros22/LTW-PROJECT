@@ -13,7 +13,6 @@ ini_set('display_errors', 1);
     require_once('../database/Items.class.php');
     require_once('../database/Size.class.php');
     require_once('../Template/admin.tpl.php');
-    require_once('../database/Condition.class.php');
 
     $db = getDatabaseConnection();
 

@@ -305,14 +305,6 @@
 
 
 
-
-
-
-
-
-
-
-
 <?php function drawFooter() { ?>
   <footer>
     <p>&copy; Hyper Style 2024</p>

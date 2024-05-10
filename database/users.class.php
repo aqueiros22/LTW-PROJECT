@@ -16,6 +16,13 @@ function register_user(PDO $dbh, string $_Username, string $_Password, string $_
 }
 
 
+function promoteToAdmin(PDO $dbh, int $_UserID): void
+{
+    $stmt = $dbh->prepare('UPDATE Users SET _IsAdmin = 1 WHERE _UserID = ?');
+    $stmt->execute([$_UserID]);
+}
+
+
 function verify_user($dbh, $username, $password) {
     // Buscar o usuário no banco de dados
     $stmt = $dbh->prepare("SELECT * FROM Users WHERE _Username = ?");

@@ -8,6 +8,9 @@ require_once('../database/connection.db.php');
 require_once('../database/items.class.php');
 require_once('../Template/common.tpl.php');
 require_once('../Template/item.tpl.php');
+require_once('../database/Category.class.php');
+require_once('../database/Size.class.php');
+require_once('../database/Condition.class.php');
 
 $db = getDatabaseConnection();
 
@@ -25,7 +28,7 @@ if (isset($_SESSION['_Username'])) {
 } else {
     drawHeader();
 }
-drawfilter();
+drawfilter($db);
 $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
 if($filteredItems != null){
     drawItems($filteredItems);

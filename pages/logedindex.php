@@ -5,6 +5,9 @@
   require_once('../database/items.class.php');
   require_once('../Template/common.tpl.php');
   require_once('../Template/item.tpl.php');
+  require_once('../database/Category.class.php');
+  require_once('../database/Size.class.php');
+  require_once('../database/Condition.class.php');
 
   session_start();
   $db = getDatabaseConnection();
@@ -13,18 +16,18 @@
   $condition_filter = isset($_POST['condition']) ? $_POST['condition'] : '';
   
   $items = getItems($db, '-1', '', '');
+
   if (isset($_SESSION['_Username'])) {
-    if (isset($_SESSION['_IsAdmin']) && $_SESSION['_IsAdmin']) {
-        // User is an admin
-        drawAdminHeader();
-    } else {
-        // User is not an admin
-        drawHeaderwithoutLogin();
-    }
-} else {
-    drawHeader();
-}
-  drawfilter();
+      if (isset($_SESSION['_IsAdmin']) && $_SESSION['_IsAdmin']) {
+          drawAdminHeader();
+      } else {
+          drawHeaderwithoutLogin();
+      }
+  } else {
+      drawHeader();
+  }
+  
+  drawfilter($db);
   $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
   if($filteredItems != null){
       drawItems($filteredItems);

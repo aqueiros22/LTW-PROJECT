@@ -1,46 +1,37 @@
 <?php declare(strict_types = 1); ?>
 
-<?php function drawfilter(){ ?>
+<?php 
+function drawfilter(PDO $db){ 
+    $categories = get_all_Categories($db);
+    $conditions = get_all_Conditions($db);
+?>
     <form action="../actions/action_filter.php" method="POST" class="filter-form">
       <div class="filter-group">
         <label for="category">Category:</label>
         <select name="category" id="category">
-                    <option value="">Category</option>
-                    <option value="Men's Clothing">Men's Clothing</option>
-                    <option value="Women's Clothing"> Women's Clothing</option>
-                    <option value="Kid's Clothing">Kid's Clothing</option>
-                    <option value="Accessories">Accessories</option>
-                    <option value="Shoes">Shoes</option>
-                    <option value="Sportswear">Sportswear</option>
-                    <option value="Summer Wear">Summer Wear</option>
-                    <option value="Winter Wear">Winter Wear</option>
-                    <option value="Formal Wear">Formal Wear</option>
-                    <option value="Casual Wear">Casual Wear</option>
+            <option value="">Category</option>
+            <?php foreach($categories as $category): ?>
+                <option value="<?= $category['_CategoryName'] ?>"><?= $category['_CategoryName'] ?></option>
+            <?php endforeach; ?>
         </select>
-        </div>
-        <div class="filter-group">
-        <label for="category">Condition:</label>
+      </div>
+      <div class="filter-group">
+        <label for="condition">Condition:</label>
         <select name="condition" id="condition">
-                <option value="">Condition</option>
-                <option value="New">New</option>
-                <option value="Used">Used</option>
-                <option value="Like New">Like New</option>
-                <option value="Pre-owned">Pre-owned</option>
-                <option value="Vintage">Vintage</option>
-                <option value="Second-hand">Second-hand</option>
-                <option value="Excellent condition">Excellent condition</option>
-                <option value="Good condition">Good condition</option>
-                <option value="Fair condition">Fair condition</option>
-                <option value="Poor condition">Poor condition</option>
+            <option value="">Condition</option>
+            <?php foreach($conditions as $condition): ?>
+                <option value="<?= $condition['_ConditionName'] ?>"><?= $condition['_ConditionName'] ?></option>
+            <?php endforeach; ?>
         </select>
-        </div>
+      </div>
         <div class="filter-group">
         <label for="category">Price:</label>
         <select name="price" id="price">
             <option value="-1">Price</option>
             <option value="0-20">0-20</option>
             <option value="20-40">20-40</option>
-            <option value="40-80">40-80</option>
+            <option value="40-80">40-50</option>
+            <option value="80+">50-80</option>
             <option value="+80">+80</option>
         </select>
         </div>
@@ -52,7 +43,6 @@
   <h2>Items</h2>
   <section id="items">
   <link rel="stylesheet" href="/css/style.css">
-
     <?php foreach($items as $item) { ?> 
       <article>
         <img src="https://picsum.photos/200?<?=$item['id']?>">

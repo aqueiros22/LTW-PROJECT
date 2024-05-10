@@ -2,9 +2,16 @@
 
 declare(strict_types=1);
 
+function verify_if_size_exists(PDO $db, string $size): bool
+{
+    $stmt = $db->prepare('SELECT * FROM Size WHERE _SizeName = ?');
+    $stmt->execute([$size]);
+    return $stmt->fetch() !== false;
+}
+
 function addSize(PDO $db, string $size): void
 {
-    $stmt = $db->prepare('INSERT INTO Size (_Size) VALUES (?)');
+    $stmt = $db->prepare('INSERT INTO Size (_SizeName) VALUES (?)');
     $stmt->execute([$size]);
 }
 

@@ -6,6 +6,9 @@
   require_once('Template/common.tpl.php');
   require_once('Template/item.tpl.php');
   require_once('database/admin.class.php');
+    require_once('database/Category.class.php');
+    require_once('database/Size.class.php');
+    require_once('database/Condition.class.php');
   session_start();
 
   
@@ -18,14 +21,16 @@
   $items = getItems($db, '-1', '', '');
 
   if (isset($_SESSION['_Username'])) {
-    if ($isAmin) {
-    } else {
-        drawHeaderwithoutLogin();
-    }
-} else {
-    drawHeader();
-}
-  drawfilter();
+      if (isset($_SESSION['_IsAdmin']) && $_SESSION['_IsAdmin']) {
+          drawAdminHeader();
+      } else {
+          drawHeaderwithoutLogin();
+      }
+  } else {
+      drawHeader();
+  }
+  
+  drawfilter($db);
   $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
   if($filteredItems != null){
       drawItems($filteredItems);

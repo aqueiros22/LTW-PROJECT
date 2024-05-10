@@ -6,9 +6,13 @@
   require_once('../database/items.class.php');
   require_once('../Template/common.tpl.php');
   require('../Template/add_item.tpl.php');
+  require_once('../database/Category.class.php');
+  require_once('../database/Size.class.php');
+  require_once('../database/Condition.class.php');
 
+  $db = getDatabaseConnection();
   drawHeaderwithoutLogin();
-  drawAddItem();
+  drawAddItem($db);
   drawFooter();
 ?>
 

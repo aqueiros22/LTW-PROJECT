@@ -28,43 +28,38 @@ if(isset($_POST["submit"])){
     }
 
 ?>
-
-
-<?php function drawAddItem(){ ?>
+<?php 
+function drawAddItem(PDO $db){ 
+    $conditions = get_all_Conditions($db);
+    // Assuming you have similar functions for categories and sizes
+    $categories = get_all_Categories($db);
+    $sizes = get_all_Sizes($db);
+?>
     <link rel="stylesheet" href="../css/style.css">
     <section id ="additem">
         <h1>Add Item</h1>
         <form method="POST">
             <select name = "_Category" require>
                     <option value="">Select Category</option>
-                    <option value="Men's Clothing">Men's Clothing</option>
-                    <option value="Women's Clothing"> Women's Clothing</option>
-                    <option value="Kid's Clothing">Kid's Clothing</option>
-                    <option value="Accessories">Accessories</option>
-                    <option value="Shoes">Shoes</option>
-                    <option value="Sportswear">Sportswear</option>
-                    <option value="Summer Wear">Summer Wear</option>
-                    <option value="Winter Wear">Winter Wear</option>
-                    <option value="Formal Wear">Formal Wear</option>
-                    <option value="Casual Wear">Casual Wear</option>
+                    <?php foreach($categories as $category): ?>
+                        <option value="<?= $category['_CategoryName'] ?>"><?= $category['_CategoryName'] ?></option>
+                    <?php endforeach; ?>
             </select>
             <input type = "text" name = "_Brand" placeholder = "Brand" required>
             <input type = "text" name = "_Model" placeholder = "Model" required>
-            <input type = "text" name = "_Size" placeholder = "Size" required>
+            <select name = "_Size" required>
+                <option value="">Select Size</option>
+                <?php foreach($sizes as $size): ?>
+                    <option value="<?= $size['_SizeName'] ?>"><?= $size['_SizeName'] ?></option>
+                <?php endforeach; ?>
+            </select>
             <input type = "number" name = "_Price" placeholder = "Price" step="0.01" required>
             <input type = "text" name = "_Description" placeholder = "Description" required>
             <select name = "_Condition" required>
                 <option value="">Select Condition</option>
-                <option value="New">New</option>
-                <option value="Used">Used</option>
-                <option value="Like New">Like New</option>
-                <option value="Pre-owned">Pre-owned</option>
-                <option value="Vintage">Vintage</option>
-                <option value="Second-hand">Second-hand</option>
-                <option value="Excellent condition">Excellent condition</option>
-                <option value="Good condition">Good condition</option>
-                <option value="Fair condition">Fair condition</option>
-                <option value="Poor condition">Poor condition</option>
+                <?php foreach($conditions as $condition): ?>
+                    <option value="<?= $condition['_ConditionName'] ?>"><?= $condition['_ConditionName'] ?></option>
+                <?php endforeach; ?>
             </select>
             <button type = "submit" name = "submit">Add Item</button>
         </form>
