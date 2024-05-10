@@ -8,23 +8,24 @@ DROP TABLE IF EXISTS CartItems;
 DROP TABLE IF EXISTS Inquiries;
 DROP TABLE IF EXISTS ShippingForms;
 DROP TABLE IF EXISTS Sold_Items;
-
+DROP TABLE IF EXISTS Category;
+DROP TABLE IF EXISTS Size;
+DROP TABLE IF EXISTS Condition;
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
 
-CREATE TABLE Categories (
+CREATE TABLE Category(
     _CategoryName TEXT NOT NULL
 );
 
-CREATE TABLE Sizes (
+CREATE TABLE Size(
     _SizeName TEXT NOT NULL
 );
 
-CREATE TABLE Conditions (
+CREATE TABLE Condition(
     _ConditionName TEXT NOT NULL
 );
-
 
 CREATE TABLE Sold_Items(
     _ItemID INTEGER PRIMARY KEY,
@@ -32,19 +33,18 @@ CREATE TABLE Sold_Items(
     _BuyerID INTEGER NOT NULL,
     _Category TEXT NOT NULL,
     _Brand TEXT NOT NULL,
-    _Model TEXT,
+    _Model TEXT ,
     _Size TEXT NOT NULL,
     _Condition TEXT NOT NULL,
     _Price REAL NOT NULL,
     _Quantity INTEGER NOT NULL DEFAULT 1,
     _Description TEXT,
     _ImageURL TEXT,
-    FOREIGN KEY (_Category) REFERENCES Categories(_CategoryName),
-    FOREIGN KEY (_Size) REFERENCES Sizes(_SizeName),
-    FOREIGN KEY (_Condition) REFERENCES Conditions(_ConditionName),
+    FOREIGN KEY (_Category) REFERENCES Category(_CategoryName),
+    FOREIGN KEY (_Size) REFERENCES Size(_SizeName),
+    FOREIGN KEY (_Condition) REFERENCES Condition(_ConditionName),
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
-    FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID),
-    FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)
+    FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID)
 );
 
 -- Criação da tabela de Usuários
@@ -70,9 +70,9 @@ CREATE TABLE Items (
     _Quantity INTEGER NOT NULL DEFAULT 1,
     _Description TEXT,
     _ImageURL TEXT,
-    FOREIGN KEY (_Category) REFERENCES Categories(_CategoryName),
-    FOREIGN KEY (_Size) REFERENCES Sizes(_SizeName),
-    FOREIGN KEY (_Condition) REFERENCES Conditions(_ConditionName),
+    FOREIGN KEY (_Category) REFERENCES Category(_CategoryName),
+    FOREIGN KEY (_Size) REFERENCES Size(_SizeName),
+    FOREIGN KEY (_Condition) REFERENCES Condition(_ConditionName),
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID)
 );
 
@@ -141,3 +141,8 @@ CREATE TABLE ShippingForms (
 );
 
 
+INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin) 
+VALUES ('admin', '123', 'emaildoadmin@gmail.com', 'Admin', 1);
+
+INSERT INTO Users (_Username, _PasswordHash, _Email, _FullName, _IsAdmin) 
+VALUES ('user', '123', 'emaildonaoadimin@.com', 'User', 0);

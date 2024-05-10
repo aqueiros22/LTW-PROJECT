@@ -10,8 +10,8 @@ function register_user(PDO $dbh, string $_Username, string $_Password, string $_
     if ($_PasswordHash === false) {
         throw new Exception('Password hashing failed');
     }
-
-    $stmt = $dbh->prepare('INSERT INTO Users (_Username, _PasswordHash, _Email, _Fullname) VALUES (?, ?, ?, ?)');
+    
+    $stmt = $dbh->prepare('INSERT INTO Users (_Username, _PasswordHash, _Email, _Fullname, _IsAdmin) VALUES (?, ?, ?, ?, 1)');
     $stmt->execute([$_Username, $_PasswordHash, $_Email, $_Fullname]);
 }
 
@@ -61,4 +61,18 @@ function update_user_profile(PDO $dbh, int $_UserID, string $_Username, string $
     $stmt->execute([$_Email, $_Fullname, $_PasswordHash, $_Username, $_UserID]);
 
     
+}
+
+
+function get_user_admin_status(PDO $dbh, int $_UserID): bool
+{
+    $stmt = $dbh->prepare('SELECT _IsAdmin FROM Users WHERE _UserID = ?');
+    $stmt->execute([$_UserID]);
+    $user = $stmt->fetch();
+
+    if ($user === false) {
+        throw new Exception('User not found');
+    }
+
+    return (bool) $user['_IsAdmin'];
 }

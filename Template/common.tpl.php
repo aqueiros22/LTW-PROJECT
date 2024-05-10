@@ -252,6 +252,67 @@
 
 
 
+<?php function drawAdminHeader() { ?>
+  <!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+    <title>Hyper Style</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+
+    <header>
+        <a href="../index.php">
+        <img id="logo" src="/images/logo.png">
+        </a>
+        <p id ="lemma">Your style is in our products</p>
+        <button type="submit" onclick="RedirectToMyItems()">My Items</button>
+        <script>
+          function RedirectToMyItems(){
+            window.location.href = "../pages/my_items.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToAddItem()">Add Item</button>
+        <script>
+          function RedirectToAddItem(){
+            window.location.href = "../pages/add_item.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToMyInquiries()">My messages</button>
+        <script>
+          function RedirectToMyInquiries(){
+            window.location.href = "../pages/inquiries.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToSoldItems()">Sold Items</button>
+        <script>
+          function RedirectToSoldItems(){
+            window.location.href = "../pages/sold_items.php";
+          }
+        </script>
+        <button type="submit" onclick="RedirectToAdmin()">Admin</button>
+        <script>
+          function RedirectToAdmin(){
+            window.location.href = "../pages/admin.php";
+          }
+        </script>
+
+</form>
+    </header>  
+<?php } ?>
+
+
+
+
+
+
+
+
+
+
+
 <?php function drawFooter() { ?>
   <footer>
     <p>&copy; Hyper Style 2024</p>

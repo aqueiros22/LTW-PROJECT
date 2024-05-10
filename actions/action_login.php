@@ -13,6 +13,7 @@ $dbh = getDatabaseConnection();
 if (verify_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'])) {
     $id = get_userid($dbh, $_POST['_Username']);
     $_SESSION['_Username'] = $id ;
+    $_SESSION['_IsAdmin'] = get_user_admin_status($dbh, $id); 
     if(!verify_if_cart_exists($dbh, $id)){
         create_cart($dbh, $id);
     }
