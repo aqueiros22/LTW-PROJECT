@@ -17,7 +17,6 @@
 
     $db = getDatabaseConnection();
 
-    $items = getItems($db, -1);
     if (session_status() == PHP_SESSION_NONE) {
       session_start();
     }

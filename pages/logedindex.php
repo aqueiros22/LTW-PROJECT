@@ -7,42 +7,31 @@
   require_once('../Template/item.tpl.php');
 
 
-  
+
   $db = getDatabaseConnection();
-
-  $items = getItems($db, -1);
+  
+  $price_filter = isset($_POST['price']) ? $_POST['price'] : '-1';
+  $category_filter = isset($_POST['category']) ? $_POST['category'] : '';
+  $condition_filter = isset($_POST['condition']) ? $_POST['condition'] : '';
+  
+  $items = getItems($db, '-1', '', '');
   if (session_status() == PHP_SESSION_NONE) {
-    session_start();
+      session_start();
   }
-
+  
   if (isset($_SESSION['_Username'])) {
-    drawHeaderwithoutLogin();
-
+      drawHeaderwithoutLogin();
   } else {
-    drawHeader();
+      drawHeader();
   }
-  drawItems($items);
-?>
+  drawfilter();
+  $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
+  if($filteredItems != null){
+      drawItems($filteredItems);
+  }
+  else{
+    echo "No items match your filter criteria.";
+      drawItems($items);
+  }
+  ?>
 
-
-// consertarrrrrrrrrrrrr
-<script>
-window.onload = function() {
-    <?php if ($_SESSION['itemExistsW']): ?>
-        alert("The item is already in the wishlist.");
-        unset($_SESSION['itemExistsW']);
-    <?php elseif ($_SESSION['itemExists']): ?>
-        alert("The item is already in the cart.");
-        unset($_SESSION['itemExists']);
-    <?php elseif ($_SESSION['buyerIsOwnerW']): ?>
-        alert("You can't add your own item to the wishlist.");
-        unset($_SESSION['buyerIsOwnerW']);
-    <?php elseif ($_SESSION['buyerIsOwner']): ?>
-        alert("You can't buy your own item.");
-        unset($_SESSION['buyerIsOwner']);
-    <?php elseif ($_SESSION['messageToYourself']): ?>
-        alert("You can't send a message to yourself.");
-        unset($_SESSION['messageToYourself']);
-    <?php endif; ?>
-}
-</script>

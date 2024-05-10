@@ -15,8 +15,6 @@
       <th class="header">Transaction ID</th>
       <th class="header">Shipping Address</th>
       <th class="header">Shipping Date</th>
-      <th class="header">Item ID</th>
-      <th class="header">Seller ID</th>
       <th class="header">Category</th>
       <th class="header">Brand</th>
       <th class="header">Model</th>
@@ -31,8 +29,6 @@
         <td><?php echo $Item['TransactionID']; ?></td>
         <td><?php echo $Item['ShippingAddress']; ?></td>
         <td><?php echo $Item['ShippingDate']; ?></td>
-        <td><?php echo $Item['ItemID']; ?></td>
-        <td><?php echo $Item['SellerID']; ?></td>
         <td><?php echo $Item['Category']; ?></td>
         <td><?php echo $Item['Brand']; ?></td>
         <td><?php echo $Item['Model']; ?></td>

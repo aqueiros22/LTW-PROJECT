@@ -3,11 +3,29 @@
 declare(strict_types=1);
 
 
+function getItems(PDO $db, string $price, string $condition, string $category) {
+    $query = 'SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE 1=1';
+    $params = [];
 
-function getItems(PDO $db, int $count) {
-    $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items LIMIT ?');
-    $stmt->bindValue(1, $count, PDO::PARAM_INT);
-    $stmt->execute();
+    if ($price != "-1") {
+        $priceRange = explode('-', $price);
+        $query .= ' AND _Price >= ? AND _Price <= ?';
+        $params[] = $priceRange[0];
+        $params[] = $priceRange[1];
+    }
+
+    if ($condition != '') {
+        $query .= ' AND _Condition = ?';
+        $params[] = $condition;
+    }
+
+    if ($category != '') {
+        $query .= ' AND _Category = ?';
+        $params[] = $category;
+    }
+
+    $stmt = $db->prepare($query);
+    $stmt->execute($params);
 
     $items = array();
     while ($item = $stmt->fetch()) {
@@ -26,7 +44,7 @@ function getItems(PDO $db, int $count) {
     }
 
     return $items;
-  }
+}
 
   function getItem(PDO $db, int $id) {
       $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _ItemID = ?');
@@ -93,3 +111,4 @@ function getItems(PDO $db, int $count) {
     $stmt->execute([$id]);
     return $stmt->fetchColumn();
   }
+

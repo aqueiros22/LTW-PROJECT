@@ -9,7 +9,7 @@
 </head>
 <body>
     <div class="container">
-        <h2>Sended messages</h2>
+        <h2>Messages to buyer</h2>
         <table class="inquiries-table">
             <tr>
                 <th class="header">Inquiry ID</th>
@@ -53,7 +53,7 @@
 </head>
 <body>
     <div class="container">
-        <h2>Messages to me</h2>
+        <h2>Messages to Seller</h2>
         <table class="inquiries-table">
             <tr>
                 <th class="header">Inquiry ID</th>

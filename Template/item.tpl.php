@@ -1,6 +1,52 @@
 <?php declare(strict_types = 1); ?>
 
-
+<?php function drawfilter(){ ?>
+    <form action="../actions/action_filter.php" method="POST" class="filter-form">
+      <div class="filter-group">
+        <label for="category">Category:</label>
+        <select name="category" id="category">
+                    <option value="">Category</option>
+                    <option value="Men's Clothing">Men's Clothing</option>
+                    <option value="Women's Clothing"> Women's Clothing</option>
+                    <option value="Kid's Clothing">Kid's Clothing</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Shoes">Shoes</option>
+                    <option value="Sportswear">Sportswear</option>
+                    <option value="Summer Wear">Summer Wear</option>
+                    <option value="Winter Wear">Winter Wear</option>
+                    <option value="Formal Wear">Formal Wear</option>
+                    <option value="Casual Wear">Casual Wear</option>
+        </select>
+        </div>
+        <div class="filter-group">
+        <label for="category">Condition:</label>
+        <select name="condition" id="condition">
+                <option value="">Condition</option>
+                <option value="New">New</option>
+                <option value="Used">Used</option>
+                <option value="Like New">Like New</option>
+                <option value="Pre-owned">Pre-owned</option>
+                <option value="Vintage">Vintage</option>
+                <option value="Second-hand">Second-hand</option>
+                <option value="Excellent condition">Excellent condition</option>
+                <option value="Good condition">Good condition</option>
+                <option value="Fair condition">Fair condition</option>
+                <option value="Poor condition">Poor condition</option>
+        </select>
+        </div>
+        <div class="filter-group">
+        <label for="category">Price:</label>
+        <select name="price" id="price">
+            <option value="-1">Price</option>
+            <option value="0-20">0-20</option>
+            <option value="20-40">20-40</option>
+            <option value="40-80">40-80</option>
+            <option value="+80">+80</option>
+        </select>
+        </div>
+        <button type="submit" class="filter-button">Filter</button>
+    </form>
+<?php } ?>
 
 <?php function drawItems(array $items) { ?>
   <h2>Items</h2>

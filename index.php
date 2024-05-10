@@ -8,18 +8,27 @@
 
   
   $db = getDatabaseConnection();
-
-  $items = getItems($db, -1);
+  
+  $price_filter = isset($_POST['price']) ? $_POST['price'] : '-1';
+  $category_filter = isset($_POST['category']) ? $_POST['category'] : '';
+  $condition_filter = isset($_POST['condition']) ? $_POST['condition'] : '';
+  
+  $items = getItems($db, '-1', '', '');
   if (session_status() == PHP_SESSION_NONE) {
-    session_start();
+      session_start();
   }
-
+  
   if (isset($_SESSION['_Username'])) {
-    drawHeaderwithoutLogin();
-
+      drawHeaderwithoutLogin();
   } else {
-    drawHeader();
+      drawHeader();
   }
-
-  drawItems($items);
+  drawfilter();
+  $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
+  if($filteredItems != null){
+      drawItems($filteredItems);
+  }
+  else{
+    drawItems($items);
+  }
 ?>
