@@ -167,7 +167,7 @@ header button:hover {
     padding: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     background-color: #fff;
-    margin-top: 1em;
+    margin-top: 0.5em;
 }
 
 #editProfile h1 {
@@ -397,4 +397,88 @@ header button:hover {
 /* Estilize o botão de filtro quando passar o mouse */
 .filter-button:hover {
     background-color: #07580e;
+}
+
+
+
+/* Estilos para o formulário de adição de entidades */
+.add-entities {
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.add-entities label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+
+
+.add-entities select,
+.add-entities input[type="text"],
+.add-entities button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.add-entities .first-input {
+    width: calc(100% - 22px); /* Ajusta a largura considerando o padding e a borda */
+}
+
+.add-entities button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-entities button:hover {
+    background-color: #45a049;
+}
+
+/* Estilos para o formulário de remoção de entidades */
+.remove-entities {
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.remove-entities label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.remove-entities select,
+.remove-entities input[type="text"],
+.remove-entities button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.remove-entities button {
+    background-color: #f44336;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-entities button:hover {
+    background-color: #d32f2f;
 }

@@ -31,7 +31,6 @@ if(isset($_POST["submit"])){
 <?php 
 function drawAddItem(PDO $db){ 
     $conditions = get_all_Conditions($db);
-    // Assuming you have similar functions for categories and sizes
     $categories = get_all_Categories($db);
     $sizes = get_all_Sizes($db);
 ?>

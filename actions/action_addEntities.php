@@ -11,40 +11,33 @@ require_once('../database/users.class.php');
 $db = getDatabaseConnection();
 
 
-    if (isset($_POST['Select']) && isset($_POST['Name'])) {
-        $select = $_POST['Select'];
-        $name = $_POST['Name'];
+if (isset($_POST['Select']) && isset($_POST['Username'])) {
+    $select = $_POST['Select'];
+    $username = $_POST['Username'];
 
         switch ($select) {
             case 'Admin':
-                if (isset($_POST['UserId'])) {
-                    $userId = (int)$_POST['UserId'];
-                    promoteToAdmin($db, $userId);
-                } else {
-                    header("Location: add_entities.php?error=missing_user_id");
-                    exit;
-                }
-                break;
+                promoteToAdmin($db, $username);
             case 'Size':
-                if(verify_if_size_exists($db, $name)){
+                if(verify_if_size_exists($db, $username)){
                     header("Location: ../pages/admin.php");
                     exit;
                 }
-                addSize($db, $name);
+                addSize($db, $username);
                 break;
             case 'Condition':
-                if(verify_if_condition_exists($db, $name)){
+                if(verify_if_condition_exists($db, $username)){
                     header("Location: ../pages/admin.php");
                     exit;
                 }
-                addCondition($db, $name);
+                addCondition($db, $username);
                 break;
             case 'Category':
-                if(verify_if_category_exists($db, $name)){
+                if(verify_if_category_exists($db, $username)){
                     header("Location: ../pages/admin.php");
                     exit;
                 }
-                addCategory($db, $name);
+                addCategory($db, $username);
                 break;
             default:
                 header("Location: ../pages/admin.php");

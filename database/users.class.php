@@ -16,10 +16,16 @@ function register_user(PDO $dbh, string $_Username, string $_Password, string $_
 }
 
 
-function promoteToAdmin(PDO $dbh, int $_UserID): void
+function promoteToAdmin(PDO $dbh, string $_Username): void
 {
-    $stmt = $dbh->prepare('UPDATE Users SET _IsAdmin = 1 WHERE _UserID = ?');
-    $stmt->execute([$_UserID]);
+    $stmt = $dbh->prepare('UPDATE Users SET _IsAdmin = 1 WHERE _Username = ?');
+    $stmt->execute([$_Username]);
+}
+
+function demoteFromAdmin(PDO $dbh, string $_Username): void
+{
+    $stmt = $dbh->prepare('UPDATE Users SET _IsAdmin = 0 WHERE _Username = ?');
+    $stmt->execute([$_Username]);
 }
 
 
@@ -82,4 +88,19 @@ function get_user_admin_status(PDO $dbh, int $_UserID): bool
     }
 
     return (bool) $user['_IsAdmin'];
+}
+
+
+function removeUser(PDO $dbh, string $_Username): void
+{
+    $stmt = $dbh->prepare('DELETE FROM Users WHERE _Username = ?');
+    $stmt->execute([$_Username]);
+}
+
+
+function verify_if_user_exists(PDO $dbh, string $_Username): bool
+{
+    $stmt = $dbh->prepare('SELECT * FROM Users WHERE _Username = ?');
+    $stmt->execute([$_Username]);
+    return $stmt->fetch() !== false;
 }

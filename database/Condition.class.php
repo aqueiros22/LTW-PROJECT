@@ -21,3 +21,9 @@ function get_all_Conditions(PDO $db): array
     $stmt->execute();
     return $stmt->fetchAll();
 }
+
+function removeCondition(PDO $db, string $condition): void
+{
+    $stmt = $db->prepare('DELETE FROM Condition WHERE _ConditionName = ?');
+    $stmt->execute([$condition]);
+}

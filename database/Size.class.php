@@ -21,3 +21,9 @@ function get_all_Sizes(PDO $db): array
     $stmt->execute();
     return $stmt->fetchAll();
 }
+
+function removeSize(PDO $db, string $size): void
+{
+    $stmt = $db->prepare('DELETE FROM Size WHERE _SizeName = ?');
+    $stmt->execute([$size]);
+}

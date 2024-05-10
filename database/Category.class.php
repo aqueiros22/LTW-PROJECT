@@ -20,3 +20,9 @@ function get_all_Categories(PDO $db): array
     $stmt->execute();
     return $stmt->fetchAll();
 }
+
+function removeCategory(PDO $db, string $category): void
+{
+    $stmt = $db->prepare('DELETE FROM Category WHERE _CategoryName = ?');
+    $stmt->execute([$category]);
+}
