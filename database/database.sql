@@ -1,6 +1,3 @@
-DROP TABLE IF EXISTS Categories;
-DROP TABLE IF EXISTS Conditions;
-DROP TABLE IF EXISTS Sizes;
 
 ----------------------------------------------------
 --                 Create tables                  --
@@ -67,6 +64,7 @@ CREATE TABLE Items (
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID)
 );
 
+
 -- Criação da tabela de Transações
 CREATE TABLE Transactions (
     _TransactionID INTEGER PRIMARY KEY,
@@ -109,13 +107,15 @@ CREATE TABLE CartItems (
    FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
+DROP TABLE IF EXISTS Inquiries;
 -- Criação da tabela de Inquiries
 CREATE TABLE Inquiries (
     _InquiryID INTEGER PRIMARY KEY AUTOINCREMENT,
     _SellerID INTEGER NOT NULL,
     _BuyerID INTEGER NOT NULL,
     _ItemID INTEGER NOT NULL,
-    _Message TEXT NOT NULL,
+    _MessageSeller TEXT,
+    _MessageBuyer TEXT,
     _InquiryDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
     FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID),

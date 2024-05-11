@@ -11,41 +11,39 @@ require_once('../database/users.class.php');
 $db = getDatabaseConnection();
 
 
-if (isset($_POST['Select']) && isset($_POST['Username'])) {
+if (isset($_POST['Select'])) {
     $select = $_POST['Select'];
-    $username = $_POST['Username'];
+    $username = $_POST['Username'] ?? null;
+    $name = $_POST['Name'] ?? null;
 
-        switch ($select) {
-            case 'Admin':
+    switch ($select) {
+        case 'Admin':
+            if($username){
                 promoteToAdmin($db, $username);
-            case 'Size':
-                if(verify_if_size_exists($db, $username)){
-                    header("Location: ../pages/admin.php");
-                    exit;
-                }
-                addSize($db, $username);
-                break;
-            case 'Condition':
-                if(verify_if_condition_exists($db, $username)){
-                    header("Location: ../pages/admin.php");
-                    exit;
-                }
-                addCondition($db, $username);
-                break;
-            case 'Category':
-                if(verify_if_category_exists($db, $username)){
-                    header("Location: ../pages/admin.php");
-                    exit;
-                }
-                addCategory($db, $username);
-                break;
-            default:
-                header("Location: ../pages/admin.php");
-                exit;
-        }
+            }
+            break;
+        case 'Size':
+            if($name && !verify_if_size_exists($db, $name)){
+                addSize($db, $name);
+            }
+            break;
+        case 'Condition':
+            if($name && !verify_if_condition_exists($db, $name)){
+                addCondition($db, $name);
+            }
+            break;
+        case 'Category':
+            if($name && !verify_if_category_exists($db, $name)){
+                addCategory($db, $name);
+            }
+            break;
+        default:
+            header("Location: ../pages/admin.php");
+            exit;
+    }
 
-        header("Location: ../pages/admin.php");
-        exit;
-    } 
+    header("Location: ../pages/admin.php");
+    exit;
+} 
 
 ?>

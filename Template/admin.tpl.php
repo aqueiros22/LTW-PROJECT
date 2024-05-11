@@ -43,6 +43,14 @@ function handleSelectChange(selectElement) {
 }
 </script>
 <?php } ?>
+
+
+
+
+
+
+
+
 <?php function drawRemoveEntities($db) {
     $conditions = get_all_Conditions($db);
     $categories = get_all_Categories($db);

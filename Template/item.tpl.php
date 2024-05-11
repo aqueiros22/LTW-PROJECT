@@ -59,6 +59,7 @@ function drawItem(array $item) { ?>
     <link rel="stylesheet" href="../css/style.css">
         <article>
         <img src="<?=$item['image']?>">
+        <p><strong>Seller:</strong> <?=$item['seller'] ?> </p>
         <p><strong>Category:</strong> <?=$item['category']?></p>
         <p><strong>Brand:</strong> <?=$item['brand']?></p>
         <p><strong>Model:</strong> <?=$item['model']?></p>

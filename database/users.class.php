@@ -104,3 +104,17 @@ function verify_if_user_exists(PDO $dbh, string $_Username): bool
     $stmt->execute([$_Username]);
     return $stmt->fetch() !== false;
 }
+
+
+function get_user_name(PDO $dbh, int $_UserID): string
+{
+    $stmt = $dbh->prepare('SELECT _Username FROM Users WHERE _UserID = ?');
+    $stmt->execute([$_UserID]);
+    $user = $stmt->fetch();
+
+    if ($user === false) {
+        throw new Exception('User not found');
+    }
+
+    return $user['_Username'];
+}

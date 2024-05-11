@@ -1,9 +1,10 @@
 <?php
   declare(strict_types = 1);
 
-  function add_inquiry(PDO $db, int $_SellerID, int $_BuyerID, int $_ItemID, string $_Message): void {
-    $stmt = $db->prepare('INSERT INTO Inquiries (_SellerID, _BuyerID, _ItemID, _Message) VALUES (?, ?, ?, ?)');
-    $stmt->execute([$_SellerID, $_BuyerID, $_ItemID, $_Message]);
+  //envia uma mensagem para o vendedor (buyer -> seller )
+  function add_inquiry(PDO $db, int $_SellerID, int $_BuyerID, int $_ItemID, string $_MessageBuyer): void {
+    $stmt = $db->prepare('INSERT INTO Inquiries (_SellerID, _BuyerID, _ItemID, _MessageBuyer) VALUES (?, ?, ?, ?)');
+    $stmt->execute([$_SellerID, $_BuyerID, $_ItemID, $_MessageBuyer]);
   }
   
   function verify_message_to_yourself(PDO $db, int $_SellerID, int $_BuyerID): bool {
@@ -12,7 +13,7 @@
 
 // Inquiries são mensagens para o vendedor, ou seja, o userID tem que ser o vendedor
 function getMyInquiries(PDO $db, int $userID){
-    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _Message, _InquiryDate 
+    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _MessageBuyer,_MessageSeller , _InquiryDate 
                           FROM Inquiries 
                           INNER JOIN Users as Seller ON Inquiries._SellerID = Seller._UserID 
                           INNER JOIN Users as Buyer ON Inquiries._BuyerID = Buyer._UserID 
@@ -28,7 +29,8 @@ function getMyInquiries(PDO $db, int $userID){
         '_SellerUsername' => $inquiry['SellerUsername'],
         '_BuyerUsername' => $inquiry['BuyerUsername'],
         '_ItemBrand' => $inquiry['ItemBrand'],
-        '_Message' => $inquiry['_Message'],
+        '_MessageBuyer' => $inquiry['_MessageBuyer'],
+        '_MessageSeller' => $inquiry['_MessageSeller'],
         '_InquiryDate' => $inquiry['_InquiryDate']
         );
     }
@@ -36,8 +38,9 @@ function getMyInquiries(PDO $db, int $userID){
     return $inquiries;
 }
 
+
 function get_requirie(PDO $db, int $_InquiryID) {
-    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _Message, _InquiryDate FROM Inquiries WHERE _InquiryID = ?');
+    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _MessageBuyer, _MessageSeller, _InquiryDate FROM Inquiries WHERE _InquiryID = ? AND done = 0');
     $stmt->execute([$_InquiryID]);
 
     $inquiry = $stmt->fetch();
@@ -48,7 +51,9 @@ function get_requirie(PDO $db, int $_InquiryID) {
         '_BuyerID' => $inquiry['_BuyerID'],
         '_ItemID' => $inquiry['_ItemID'],
         '_Message' => $inquiry['_Message'],
-        '_InquiryDate' => $inquiry['_InquiryDate']
+        '_InquiryDate' => $inquiry['_InquiryDate'],
+        '_MessageBuyer' => $inquiry['_MessageBuyer'],
+        '_MessageSeller' => $inquiry['_MessageSeller']
       );
     }
     else {
@@ -57,17 +62,23 @@ function get_requirie(PDO $db, int $_InquiryID) {
 }
 
 
-
-function respond_inquiry(PDO $db, int $_InquiryID, string $_Response) {
-    $stmt = $db->prepare('UPDATE Inquiries SET _Message = ? WHERE _InquiryID = ?');
-    $stmt->execute([$_Response, $_InquiryID]);
+function respond_inquiry(PDO $db, int $_InquiryID, int $_UserID, string $_Message) {
+    $inquiry = get_requirie($db, $_InquiryID);
+    if ($inquiry['_BuyerID'] == $_UserID) {
+        $stmt = $db->prepare('UPDATE Inquiries SET _MessageBuyer = ? WHERE _InquiryID = ?');
+    } else if ($inquiry['_SellerID'] == $_UserID) {
+        $stmt = $db->prepare('UPDATE Inquiries SET _MessageSeller = ? WHERE _InquiryID = ?');
+    } else {
+        throw new Exception("User ID does not match buyer or seller in inquiry");
+    }
+    $stmt->execute([$_Message, $_InquiryID]);
 }
 
 
 
 function getRespondedInquiries(PDO $db, int $userID){
 
-    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _Message, _InquiryDate 
+    $stmt = $db->prepare('SELECT Inquiries._InquiryID, Seller._Username as SellerUsername, Buyer._Username as BuyerUsername, Item._Brand as ItemBrand , _MessageBuyer, _MessageSeller , _InquiryDate 
                           FROM Inquiries 
                           INNER JOIN Users as Seller ON Inquiries._SellerID = Seller._UserID 
                           INNER JOIN Users as Buyer ON Inquiries._BuyerID = Buyer._UserID 
@@ -84,12 +95,19 @@ function getRespondedInquiries(PDO $db, int $userID){
         '_BuyerUsername' => $inquiry['BuyerUsername'],
         '_ItemBrand' => $inquiry['ItemBrand'],
         '_Message' => $inquiry['_Message'],
-        '_InquiryDate' => $inquiry['_InquiryDate']
+        '_InquiryDate' => $inquiry['_InquiryDate'],
+        '_MessageBuyer' => $inquiry['_MessageBuyer'],
+        '_MessageSeller' => $inquiry['_MessageSeller']
         );
     }
 
     return $inquiries;
 }
   
+
+function delete_inquiry(PDO $db, int $_InquiryID) {
+    $stmt = $db->prepare('DELETE FROM Inquiries WHERE _InquiryID = ?');
+    $stmt->execute([$_InquiryID]);
+}
 ?>
 
