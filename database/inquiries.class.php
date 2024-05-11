@@ -40,7 +40,7 @@ function getMyInquiries(PDO $db, int $userID){
 
 
 function get_requirie(PDO $db, int $_InquiryID) {
-    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _MessageBuyer, _MessageSeller, _InquiryDate FROM Inquiries WHERE _InquiryID = ? AND done = 0');
+    $stmt = $db->prepare('SELECT _InquiryID, _SellerID, _BuyerID, _ItemID, _MessageBuyer, _MessageSeller, _InquiryDate FROM Inquiries WHERE _InquiryID = ?');
     $stmt->execute([$_InquiryID]);
 
     $inquiry = $stmt->fetch();

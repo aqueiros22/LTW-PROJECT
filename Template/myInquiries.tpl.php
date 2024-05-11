@@ -32,11 +32,10 @@
             </tr>
             <?php } ?>
             </table>
-        <form action="../actions/action_respond_inquiries.php" method="POST" class="inquiries-form">
+            <form action="../actions/action_respond_inquiries.php" method="POST" class="inquiries-form">
             <input type="number" name="inquiryID" class="inquiries-input" placeholder="Inquiry ID" required>
             <textarea id="messageBox-response" name="response" class="inquiries-textarea" placeholder="Write your response here" required></textarea>
             <button type="submit" name="respond" class="inquiries-button">Respond to Inquiry</button> 
-            <button type="submit" name="delete" class="inquiries-button-deleted">Delete Inquiry</button>
         </form>
 
     </div>

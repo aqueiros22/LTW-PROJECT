@@ -107,7 +107,6 @@ CREATE TABLE CartItems (
    FOREIGN KEY (_ItemID) REFERENCES Items(_ItemID)
 );
 
-DROP TABLE IF EXISTS Inquiries;
 -- Criação da tabela de Inquiries
 CREATE TABLE Inquiries (
     _InquiryID INTEGER PRIMARY KEY AUTOINCREMENT,

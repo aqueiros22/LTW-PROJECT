@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 
 function getItems(PDO $db, string $price, string $condition, string $category) {
-  $query = 'SELECT Items._ItemID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE 1=1';
+  $query = 'SELECT Items._ItemID, Items._SellerID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE 1=1';
   $params = [];
 
     if ($price != "-1") {
@@ -31,6 +31,7 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
     while ($item = $stmt->fetch()) {
       $items[] = array(
       'id' => $item['_ItemID'], 
+      'sellerid' => $item['_SellerID'], 
       'seller' => $item['_Username'],
       'category' => $item['_Category'],
       'brand' => $item['_Brand'],
@@ -48,14 +49,15 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
 }
 
   function getItem(PDO $db, int $id) {
-      $stmt = $db->prepare('SELECT Items._ItemID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE Items._ItemID = ?');
-      $stmt->execute(array($id));
+    $stmt = $db->prepare('SELECT Items._ItemID, Items._SellerID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE Items._ItemID = ?');
+    $stmt->execute(array($id));
   
       $item = $stmt->fetch();
   
       if ($item) {
           return array(
-              'id' => $item['_ItemID'], 
+              'id' => $item['_ItemID'],
+              'sellerid' => $item['_SellerID'], 
               'seller' => $item['_Username'],
               'category' => $item['_Category'],
               'brand' => $item['_Brand'],
