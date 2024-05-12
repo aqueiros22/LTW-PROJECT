@@ -4,6 +4,7 @@
 function drawfilter(PDO $db){ 
     $categories = get_all_Categories($db);
     $conditions = get_all_Conditions($db);
+    $sizes = get_all_Sizes($db);
 ?>
     <form action="../actions/action_filter.php" method="POST" class="filter-form">
       <div class="filter-group">
@@ -24,14 +25,23 @@ function drawfilter(PDO $db){
             <?php endforeach; ?>
         </select>
       </div>
+      <div class="filter-group">
+        <label for="size">Size:</label>
+        <select name="size" id="size">
+            <option value="">Size</option>
+            <?php foreach($sizes as $size): ?>
+                <option value="<?= $size['_SizeName'] ?>"><?= $size['_SizeName'] ?></option>
+            <?php endforeach; ?>
+        </select>
+      </div>
         <div class="filter-group">
         <label for="category">Price:</label>
         <select name="price" id="price">
             <option value="-1">Price</option>
-            <option value="0-20">0-20</option>
-            <option value="20-40">20-40</option>
-            <option value="40-80">40-50</option>
-            <option value="80+">50-80</option>
+            <option value="0-19.99">0-19.99</option>
+            <option value="20-39.99">20-39.99</option>
+            <option value="40-59.99">40-59.99</option>
+            <option value="60.79.99">60-79.99</option>
             <option value="+80">+80</option>
         </select>
         </div>
@@ -68,6 +78,7 @@ function drawItem(array $item) { ?>
         <p><strong>Price:</strong> <?=$item['price']?></p>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
+        <?php if(isset($_SESSION['_Username'])): ?>
         <form action="../actions/action_addtocart.php" method="POST">
             <input type="hidden" name="itemID" value=<?=$item['id']?>> 
             <button type="submit">Add to cart</button>
@@ -83,7 +94,7 @@ function drawItem(array $item) { ?>
             <textarea id="messageBox" name="message" placeholder="Any question?" required></textarea>
             <button type="submit">Send seller a message</button>
         </form>
+        <?php endif; ?>
         </article>
     </section>
 <?php } ?>
-

@@ -20,9 +20,7 @@ if(verify_if_item_exists_in_wishlist($dbh, $wishlistID, $itemID)) {
     if(verify_if_buyer_its_owner_of_the_item_W($dbh, $wishlistID, $itemID) ){
         $_SESSION['buyerIsOwnerW'] = true;
     } else {
-        $_SESSION['buyerIsOwnerW'] = false;
         add_item_to_wishlist($dbh, $wishlistID, $itemID);
-        $_SESSION['itemExistsW'] = false;
     }
 }
 

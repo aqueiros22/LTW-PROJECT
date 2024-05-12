@@ -38,3 +38,26 @@
   }
   ?>
 
+<script>
+window.onload = function() {
+    <?php if ($_SESSION['itemExists']): ?>
+        alert("Item already in cart");
+        <?php unset($_SESSION['itemExists']); ?>
+    <?php endif; ?>
+
+    <?php if ($_SESSION['itemExistsW']): ?>
+        alert("Item already in wishlist");
+        <?php unset($_SESSION['itemExistsW']); ?>
+    <?php endif; ?>
+
+    <?php if ($_SESSION['buyerIsOwnerW']): ?>
+        alert("You can't add your own item to wishlist");
+        <?php unset($_SESSION['buyerIsOwnerW']); ?>
+    <?php endif; ?>
+
+    <?php if ($_SESSION['buyerIsOwner']): ?>
+        alert("You can't add your own item to cart");
+        <?php unset($_SESSION['buyerIsOwner']); ?>
+    <?php endif; ?>
+}
+</script>

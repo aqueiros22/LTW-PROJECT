@@ -21,9 +21,7 @@ if(verify_if_item_exists_in_cart($dbh, $cartID, $itemID)) {
 if(verify_if_buyer_its_owner_of_the_item($dbh, $cartID, $itemID) ){
     $_SESSION['buyerIsOwner'] = true;
 } else {
-    $_SESSION['buyerIsOwner'] = false;
     add_item_to_cart($dbh, $cartID, $itemID, 1);
-    $_SESSION['itemExists'] = false;
     }
 }
 
