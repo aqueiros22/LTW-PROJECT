@@ -3,7 +3,7 @@
 require_once('../database/connection.db.php');
 require_once('../database/Size.class.php');
 require_once('../database/Category.class.php');
-require_once('../database/Items.class.php');
+require_once('../database/items.class.php');
 require_once('../database/Condition.class.php');
 require_once('../database/users.class.php');
 
