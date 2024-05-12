@@ -41,8 +41,8 @@ function drawfilter(PDO $db){
             <option value="0-19.99">0-19.99</option>
             <option value="20-39.99">20-39.99</option>
             <option value="40-59.99">40-59.99</option>
-            <option value="60.79.99">60-79.99</option>
-            <option value="+80">+80</option>
+            <option value="60-79.99">60-79.99</option>
+            <option value="80-1000000000000000000">80+</option>
         </select>
         </div>
         <button type="submit" class="filter-button">Filter</button>

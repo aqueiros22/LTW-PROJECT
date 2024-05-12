@@ -57,10 +57,10 @@ header button:hover {
   }
   
   #items article img, #item article img {
-    width: 100%;
-    height: auto;
+    width: 450px;  
+    height: 450px; 
+    object-fit: fill; 
   }
-  
   #items article a, #item article a {
     display: block;
     margin-top: 10px;
