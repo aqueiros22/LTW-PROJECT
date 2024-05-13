@@ -50,7 +50,6 @@ function get_requirie(PDO $db, int $_InquiryID) {
         '_SellerID' => $inquiry['_SellerID'],
         '_BuyerID' => $inquiry['_BuyerID'],
         '_ItemID' => $inquiry['_ItemID'],
-        '_Message' => $inquiry['_Message'],
         '_InquiryDate' => $inquiry['_InquiryDate'],
         '_MessageBuyer' => $inquiry['_MessageBuyer'],
         '_MessageSeller' => $inquiry['_MessageSeller']
@@ -94,7 +93,6 @@ function getRespondedInquiries(PDO $db, int $userID){
         '_SellerUsername' => $inquiry['SellerUsername'],
         '_BuyerUsername' => $inquiry['BuyerUsername'],
         '_ItemBrand' => $inquiry['ItemBrand'],
-        '_Message' => $inquiry['_Message'],
         '_InquiryDate' => $inquiry['_InquiryDate'],
         '_MessageBuyer' => $inquiry['_MessageBuyer'],
         '_MessageSeller' => $inquiry['_MessageSeller']

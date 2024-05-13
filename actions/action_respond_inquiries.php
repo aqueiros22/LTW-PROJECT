@@ -8,17 +8,25 @@ require_once('../database/users.class.php');
 require_once('../database/items.class.php');
 $dbh = getDatabaseConnection();
 
-
 $userID = intval($_SESSION['_Username']);
 $inquiryID = intval($_POST['inquiryID']);
 $response = $_POST['response'];
 
+header('Content-Type: application/json');
+
 if (isset($_POST['respond'])) {
     $response = $_POST['response'];
-    respond_inquiry($dbh, $inquiryID, $userID, $response);
+    $result = respond_inquiry($dbh, $inquiryID, $userID, $response);
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Inquiry responded successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to respond to inquiry']);
+    }
 } elseif (isset($_POST['delete'])) {
-    delete_inquiry($dbh, $inquiryID);
+    $result = delete_inquiry($dbh, $inquiryID);
+    if ($result) {
+        echo json_encode(['status' => 'success', 'message' => 'Inquiry deleted successfully']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Failed to delete inquiry']);
+    }
 }
-
-
-header('Location: ../pages/inquiries.php');

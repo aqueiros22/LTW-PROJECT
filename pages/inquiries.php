@@ -6,6 +6,7 @@ require_once('../database/connection.db.php');
 require_once('../database/inquiries.class.php');
 require_once('../Template/common.tpl.php');
 require_once('../Template/myInquiries.tpl.php');
+require_once('../Template/myRespondedInquiries.tpl.php');
 
 
 if (session_status() == PHP_SESSION_NONE) {
@@ -28,6 +29,6 @@ if (is_null($inquiries)) {
 }
 
 $responded_inquiries = getRespondedInquiries($db, $My_inquiries);
-drawMyInquiries($inquiries);
+drawMyInquiries();
 drawRespondedInquiries($responded_inquiries);
 ?>
