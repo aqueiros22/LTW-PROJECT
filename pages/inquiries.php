@@ -28,7 +28,6 @@ if (is_null($inquiries)) {
     echo "No inquiries found.";
 }
 
-$responded_inquiries = getRespondedInquiries($db, $My_inquiries);
 drawMyInquiries();
-drawRespondedInquiries($responded_inquiries);
+drawRespondedInquiries();
 ?>

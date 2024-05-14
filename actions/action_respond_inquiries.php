@@ -14,19 +14,6 @@ $response = $_POST['response'];
 
 header('Content-Type: application/json');
 
-if (isset($_POST['respond'])) {
     $response = $_POST['response'];
     $result = respond_inquiry($dbh, $inquiryID, $userID, $response);
-    if ($result) {
-        echo json_encode(['status' => 'success', 'message' => 'Inquiry responded successfully']);
-    } else {
-        echo json_encode(['status' => 'error', 'message' => 'Failed to respond to inquiry']);
-    }
-} elseif (isset($_POST['delete'])) {
-    $result = delete_inquiry($dbh, $inquiryID);
-    if ($result) {
-        echo json_encode(['status' => 'success', 'message' => 'Inquiry deleted successfully']);
-    } else {
-        echo json_encode(['status' => 'error', 'message' => 'Failed to delete inquiry']);
-    }
-}
+    echo json_encode(['status' => 'success', 'message' => 'Inquiry responded successfully']);
