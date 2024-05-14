@@ -76,7 +76,7 @@ $(document).ready(function(){
     <?php foreach($items as $item) { ?> 
       <article>
         <a href="../pages/item.php?id=<?=$item['id']?>">
-            <img src="<?=$item['image']?>">
+            <img src="<?=$item['image']?>"><br>
             <?=$item['brand']?><?=$item['']?>
         </a>
       </article>

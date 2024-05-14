@@ -15,7 +15,7 @@
   $category_filter = isset($_POST['category']) ? $_POST['category'] : '';
   $condition_filter = isset($_POST['condition']) ? $_POST['condition'] : '';
   
-  $items = getItems($db, '-1', '', '');
+  $items = getItems($db, '-1', '', '', '');
 
   if (isset($_SESSION['_Username'])) {
       if (isset($_SESSION['_IsAdmin']) && $_SESSION['_IsAdmin']) {
