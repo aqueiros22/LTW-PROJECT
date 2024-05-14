@@ -6,7 +6,7 @@ function drawfilter(PDO $db){
     $conditions = get_all_Conditions($db);
     $sizes = get_all_Sizes($db);
 ?>
-    <form action="../actions/action_filter.php" method="POST" class="filter-form">
+  <form id="filter-form" class="filter-form" method="POST">
       <div class="filter-group">
         <label for="category">Category:</label>
         <select name="category" id="category">
@@ -47,10 +47,30 @@ function drawfilter(PDO $db){
         </div>
         <button type="submit" class="filter-button">Filter</button>
     </form>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+$(document).ready(function(){
+    $('#filter-form').on('submit', function(e){
+        e.preventDefault();
+
+        $.ajax({
+            url: '../actions/action_filter.php',
+            method: 'POST',
+            data: $(this).serialize(),
+            success: function(response){
+                // Remove the old items
+                $('#items').empty();
+
+                // Add the new filtered items
+                $('#items').html(response);
+            }
+        });
+    });
+});
+</script>
 <?php } ?>
 
 <?php function drawItems(array $items) { ?>
-  <h2>Items</h2>
   <section id="items">
   <link rel="stylesheet" href="/css/style.css">
     <?php foreach($items as $item) { ?> 
@@ -64,7 +84,6 @@ function drawfilter(PDO $db){
 
 <?php 
 function drawItem(array $item) { ?>
-    
     <section id="item">
     <link rel="stylesheet" href="../css/style.css">
         <article>

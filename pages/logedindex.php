@@ -28,15 +28,11 @@
   }
   
   drawfilter($db);
-  $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
-  if($filteredItems != null){
-      drawItems($filteredItems);
-  }
-  else{
-    echo "No items match your filter criteria.";
-      drawItems($items);
-  }
+  drawItems($items);
+  
   ?>
+
+
 
 <script>
 window.onload = function() {

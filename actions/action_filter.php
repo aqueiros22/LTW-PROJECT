@@ -19,20 +19,13 @@ $category_filter = isset($_POST['category']) ? $_POST['category'] : '';
 $condition_filter = isset($_POST['condition']) ? $_POST['condition'] : '';
 $size_filter = isset($_POST['size']) ? $_POST['size'] : '';
 
-$items = getItems($db, '-1', '', '');
+$filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter, $size_filter);
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-if (isset($_SESSION['_Username'])) {
-    drawHeaderwithoutLogin();
-} else {
-    drawHeader();
-}
-drawfilter($db);
-$filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter, $size_filter);
 if($filteredItems != null){
-    drawItems($filteredItems);
+drawItems($filteredItems);
 }
 else{
     echo "No items match your filter criteria.";

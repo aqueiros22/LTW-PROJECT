@@ -31,11 +31,5 @@
   }
   
   drawfilter($db);
-  $filteredItems = getItems($db, $price_filter, $condition_filter, $category_filter);
-  if($filteredItems != null){
-      drawItems($filteredItems);
-  }
-  else{
-    drawItems($items);
-  }
+  drawItems($items);
 ?>

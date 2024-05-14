@@ -14,10 +14,8 @@ $itemID = intval($itemID);
 $cartID = $_SESSION['_Username'];
 
 if(verify_if_item_exists_in_cart($dbh, $cartID, $itemID)) {
-// Set a session variable to indicate that the item is already in the cart
     $_SESSION['itemExists'] = true;
 } else {
-// Add the item to the cart
 if(verify_if_buyer_its_owner_of_the_item($dbh, $cartID, $itemID) ){
     $_SESSION['buyerIsOwner'] = true;
 } else {
