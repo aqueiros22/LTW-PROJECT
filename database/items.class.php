@@ -3,6 +3,12 @@
 declare(strict_types=1);
 
 
+function verify_if_item_exist(PDO $db, string $brand, string $model, string $description, int $seller, string $image): bool {
+    $stmt = $db->prepare('SELECT * FROM Items WHERE  _Brand = ? AND _Model = ? AND _Description = ? AND _SellerID = ? AND _ImageURL = ?');
+    $stmt->execute([$brand, $model, $description, $seller, $image]);
+    return $stmt->fetch() !== false;
+}
+
 function getItems(PDO $db, string $price, string $condition, string $category, string $size) {
   $query = 'SELECT Items._ItemID, Items._SellerID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE 1=1';
   $params = [];
@@ -78,15 +84,6 @@ function getItems(PDO $db, string $price, string $condition, string $category, s
       }
   }
 
-  function add_item(PDO $db, string $_Category, string $_Brand, string $_Model, string $_Size, string $_Condition, float $_Price, int $_Quantity, string $_Description): void {
-    $stmt = $db->prepare('INSERT INTO Items (_Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-    $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description]);
-  }
-
-  function add_item_with_image(PDO $db, string $_Category, string $_Brand, string $_Model, string $_Size, string $_Condition, float $_Price, int $_Quantity, string $_Description, string $_Image): void {
-    $stmt = $db->prepare('INSERT INTO Items (_Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _Image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
-    $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description, $_Image]);
-  }
 
   function getMyItems(PDO $db, int $seller) {
     $stmt = $db->prepare('SELECT _ItemID, _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _ImageURL FROM Items WHERE _SellerID = ?');

@@ -20,7 +20,8 @@ if (verify_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'])) {
     if(!verify_if_wishlist_exists($dbh, $id)){
         create_wishlist($dbh, $id);
     }
-    header('Location: ../pages/logedindex.php');
+
+    header('Location: ../index.php');
     exit();
 }
 else {

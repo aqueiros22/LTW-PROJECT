@@ -1,34 +1,3 @@
-
-<?php 
-
-require_once('../database/connection.db.php');
-
-if(isset($_POST["submit"])){
-    $_Category = $_POST["_Category"];
-    $_Brand = $_POST["_Brand"];
-    $_Model = $_POST["_Model"];
-    $_Size = $_POST["_Size"];
-    $_Condition = $_POST["_Condition"];
-    $_Price = $_POST["_Price"];
-    $_Quantity = 1;
-    $_Description = $_POST["_Description"];
-    $_SellerID = $_SESSION['_Username']; // Obtenha o ID do usuário da sessão
-    $_ImgURL = $_POST["_Image"];
-
-    // Obtenha a conexão com o banco de dados
-    $db = getDatabaseConnection();
-
-    // Prepare a consulta SQL
-    $stmt = $db->prepare('INSERT INTO items ( _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description, _SellerID, _ImageURL) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-
-    // Execute a consulta com os valores dos campos do formulário
-    $result = $stmt->execute([$_Category, $_Brand, $_Model, $_Size, $_Condition, $_Price, $_Quantity, $_Description , $_SellerID, $_ImgURL]);
-
-    $_SESSION['itemAdded'] = true;
-    header('Location: ../pages/add_item.php');
-    }
-
-?>
 <?php 
 function drawAddItem(PDO $db){ 
     $conditions = get_all_Conditions($db);
@@ -36,10 +5,11 @@ function drawAddItem(PDO $db){
     $sizes = get_all_Sizes($db);
 ?>
     <link rel="stylesheet" href="../css/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <section id ="additem">
         <h1>Add Item</h1>
-        <form method="POST">
-            <select name = "_Category" require>
+        <form class="add-item" method="POST">
+            <select name = "_Category" required>
                     <option value="">Select Category</option>
                     <?php foreach($categories as $category): ?>
                         <option value="<?= $category['_CategoryName'] ?>"><?= $category['_CategoryName'] ?></option>
@@ -64,5 +34,32 @@ function drawAddItem(PDO $db){
             <input type = "text" name = "_Image" placeholder = "Image URL" required>
             <button type = "submit" name = "submit">Add Item</button>
         </form>
-    </section>
+    <script>
+        $(document).ready(function(){
+    $('.add-item').on('submit', function(e){
+        e.preventDefault();
+
+        var formData = $(this).serialize();
+
+        $.ajax({
+            url: '../actions/action_addItem.php',
+            method: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(response){
+                if(response.status === 'success') {
+                    alert('Item add successfully.');
+                } else {
+                    alert('Failed to add Item: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.log('Error adding Item:', error);
+            }
+        });
+    });
+});
+
+</script>
+</section>
 <?php } ?>
