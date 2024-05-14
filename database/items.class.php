@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 
-function getItems(PDO $db, string $price, string $condition, string $category) {
+function getItems(PDO $db, string $price, string $condition, string $category, string $size) {
   $query = 'SELECT Items._ItemID, Items._SellerID, Users._Username, Items._Category, Items._Brand, Items._Model, Items._Size, Items._Condition, Items._Price, Items._Quantity, Items._Description, Items._ImageURL FROM Items INNER JOIN Users ON Items._SellerID = Users._UserID WHERE 1=1';
   $params = [];
 
@@ -22,6 +22,10 @@ function getItems(PDO $db, string $price, string $condition, string $category) {
     if ($category != '') {
         $query .= ' AND _Category = ?';
         $params[] = $category;
+    }
+    if ($size != '') {
+        $query .= ' AND _Size = ?';
+        $params[] = $size;
     }
 
     $stmt = $db->prepare($query);

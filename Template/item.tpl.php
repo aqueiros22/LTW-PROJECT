@@ -75,8 +75,10 @@ $(document).ready(function(){
   <link rel="stylesheet" href="/css/style.css">
     <?php foreach($items as $item) { ?> 
       <article>
-      <img src="<?=$item['image']?>">
-        <a href="../pages/item.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['']?></a>
+        <a href="../pages/item.php?id=<?=$item['id']?>">
+            <img src="<?=$item['image']?>">
+            <?=$item['brand']?><?=$item['']?>
+        </a>
       </article>
     <?php } ?>
   </section>
@@ -98,8 +100,10 @@ function drawItem(array $item) { ?>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
         <?php if(isset($_SESSION['_Username'])): ?>
-        <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
-        <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
+            <div class="button-container">
+                <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
+                <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
+            </div>
         <form class="add-inquiry" method="POST">
             <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
             <input type="hidden" name="itemID" value="<?=$item['id']?>">

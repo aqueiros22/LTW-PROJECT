@@ -22,7 +22,9 @@
   $db = getDatabaseConnection();
   $wishlistID = $_SESSION['_Username'];
   $items = getWishlistItems($db, $wishlistID);
-
+  if(empty($items)){
+    echo "<p style='color: black; font-size: 20px; text-align: center; font-family: Arial; margin-top: 50px'>Your wishlist is empty.</p>";
+} else {
   drawItemsinWishlist($items);
-
+}
 ?>

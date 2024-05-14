@@ -22,6 +22,9 @@
   $db = getDatabaseConnection();
   $cartID = $_SESSION['_Username'];
   $items = getCartItems($db, $cartID);
-
-  drawItemsinCart($items);
+  if(empty($items)){
+      echo "<p style='color: black; font-size: 20px; text-align: center; font-family: Arial; margin-top: 50px'>Your cart is empty.</p>";
+  } else {
+      drawItemsinCart($items);
+  }
 ?>

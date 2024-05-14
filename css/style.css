@@ -28,10 +28,50 @@ header button {
     margin-left: 10px;
     cursor: pointer;
     transition: background-color 0.3s ease;
+    height: 45px;
+    width: 120px;
 }
 
 header button:hover {
     background-color: #555;
+}
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #logo {
+        height: 100px;
+    }
+
+    header p {
+        text-align: left;
+    }
+
+    header button {
+        margin: 10px 0;
+    }
+}
+
+/* Adjust styles for small screens */
+@media (max-width: 300px) {
+    header {
+        padding: 10px;
+    }
+
+    #logo {
+        height: 80px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    header button {
+        padding: 8px 16px;
+        height: 30px;
+    }
 }
 
 #lemma{
@@ -40,37 +80,47 @@ header button:hover {
 }
 
 
+
+
 #items, #item {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: center;
     margin: 20px;
-  }
+}
   
-  #items article, #item article {
-    flex-basis: calc(25% - 20px); /* 4 items per row */
+#items article, #item article {
+    flex-basis: calc(20% - 20px); 
     margin-bottom: 20px;
     background-color: #d1d1d1;
     padding: 20px;
     border-radius: 1em;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  }
+}
   
-  #items article img, #item article img {
-    width: 450px;  
-    height: 450px; 
+#items article img, #item article img {
+    width: 360px;  
+    height: 360px; 
     object-fit: fill; 
-  }
-  #items article a, #item article a {
+}
+  
+#items article a, #item article a {
     display: block;
     margin-top: 10px;
     text-align: center;
     color: #333;
     text-decoration: none;
-  }
+}
+@media screen and (min-width: 872px) {
+    #items, #item {
+        justify-content: space-between;
+    }
+}
 
 
-  #login, #register {
+
+
+#login, #register {
     width: 80%;
     margin: auto;
     padding: 20px;
@@ -127,12 +177,15 @@ header button:hover {
     align-items: center;
 }
 
-#additem input {
+#additem input, #additem select {
     margin: 10px 0;
     padding: 10px;
     width: 80%;
     border: 1px solid #ddd;
     border-radius: 5px;
+    background: #fff;
+    font-size: 16px;
+    box-sizing: border-box;
 }
 
 #additem button {
@@ -145,17 +198,7 @@ header button:hover {
     cursor: pointer;
 }
 
-#additem select {
-    margin: 10px 0;
-    padding: 10px;
-    width: 84%;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background: #fff;
-    font-size: 16px;
-}
-
-#additem select:focus {
+#additem input:focus, #additem select:focus {
     outline: none;
     border-color: #007BFF;
 }
@@ -201,14 +244,14 @@ header button:hover {
 #logotbutton {
     width: 100%;
     padding: 10px;
-    margin-top: 10px; /* Adicionando um espaço entre o botão de logout e os outros elementos */
+    margin-top: 10px; 
     border: none;
     border-radius: 5px;
     background-color: #ff0000;
     color: #fff;
     cursor: pointer;
     font-size: 16px;
-    text-align: center; /* Alinhando o texto para o centro */
+    text-align: center; 
 }
 
 
@@ -216,7 +259,6 @@ header button:hover {
     background-color: #0056b3;
 }
 
-/* Adicione este estilo ao seu arquivo style.css */
 
 .checkout-container {
     max-width: 800px;
@@ -262,6 +304,12 @@ header button:hover {
     cursor: pointer;
     margin-top: 10px;
 }
+@media screen and (max-width: 700px) {
+    .checkout-table td:nth-last-child(-n+2), 
+    .checkout-table th:nth-last-child(-n+2) {
+        display: none;
+    }
+}
 
 .checkout-button:hover {
     background-color: #45a049;
@@ -304,6 +352,39 @@ header button:hover {
 .inquiries-table tr:hover {
     background-color: #f1f1f1;
 }
+@media screen and (max-width: 830px) {
+    .inquiries-table td:last-child, 
+    .inquiries-table th:last-child {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 770px) {
+    .inquiries-table td:nth-last-child(2), 
+    .inquiries-table th:nth-last-child(2) {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .inquiries-table td:nth-last-child(4), 
+    .inquiries-table th:nth-last-child(4) {
+        display: none;
+    }
+}
+@media screen and (max-width: 650px) {
+    .inquiries-table td:nth-last-child(8), 
+    .inquiries-table th:nth-last-child(8) {
+        display: none;
+    }
+}
+@media screen and (max-width: 600px) {
+    .inquiries-table td:nth-last-child(9), 
+    .inquiries-table th:nth-last-child(9) {
+        display: none;
+    }
+}
+
 
 
 .inquiries-table1 {
@@ -329,7 +410,13 @@ header button:hover {
 .inquiries-table1 tr:hover {
     background-color: #f1f1f1;
 }
+@media screen and (max-width: 700px) {
 
+    .inquiries-table1 td:nth-child(-n+2), 
+    .inquiries-table1 th:nth-child(-n+2) {
+        display: none;
+    }
+}
 .inquiries-form {
     margin: 20px;
     padding: 20px;
@@ -357,7 +444,7 @@ header button:hover {
 }
 
 .inquiries-textarea {
-    height: 100px; /* Ajuste conforme necessário */
+    height: 100px; 
 }
 
 .inquiries-button {
@@ -377,36 +464,63 @@ header button:hover {
 }
 
 
-/* Estilos para o formulário de filtro */
 .filter-form {
     display: flex;
     align-items: center;
-    max-width: 500px;
-    margin: 1 auto;
+    justify-content: space-around;
+    margin: 1em auto;
     padding: 1em;
     background-color: #d7d7d7;
     border: 1px solid #ddd;
     border-radius: 5px;
-    margin-top: 1em;
 }
 
-/* Estilos para os grupos de filtros */
 .filter-group {
-    margin-right: 10px; /* Adiciona espaço entre os grupos */
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    width: 100%;
+    margin-bottom: 1em;
 }
 
-/* Estilos para os rótulos dos filtros */
 .filter-group label {
-    font-weight: bold;
-    margin-right: 5px; 
+    visibility: hidden;
 }
 
-/* Estilos para os selects dos filtros */
-.filter-select {
+.filter-group select {
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 4px;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: black;
+    background-color: #f8f8f8;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.filter-group select:hover {
+    border-color: #888;
+    background-color: #e8e8e8;
+}
+
+@media screen and (max-width: 600px) {
+    .filter-form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        
+    }
+
+    .filter-group {
+        margin-right: 1em;
+        margin-bottom: 1em;
+        width: calc(50% - 1em);
+        justify-content: center;
+    }
+
+    .filter-select {
+        width: auto;
+    }
 }
 
 /* Estilos para o botão de filtro */
@@ -420,14 +534,14 @@ header button:hover {
     font-size: 16px;
 }
 
-/* Estilize o botão de filtro quando passar o mouse */
+
 .filter-button:hover {
     background-color: #07580e;
 }
 
 
 
-/* Estilos para o formulário de adição de entidades */
+
 .add-entities {
     margin-bottom: 20px;
     background-color: #f9f9f9;
@@ -455,10 +569,11 @@ header button:hover {
 }
 
 .add-entities .first-input {
-    width: calc(100% - 22px); /* Ajusta a largura considerando o padding e a borda */
+    width: calc(100% - 22px); 
 }
 
 .add-entities button {
+
     background-color: #4CAF50;
     color: white;
     padding: 12px 20px;
@@ -471,7 +586,6 @@ header button:hover {
     background-color: #45a049;
 }
 
-/* Estilos para o formulário de remoção de entidades */
 .remove-entities {
     margin-bottom: 20px;
     background-color: #f9f9f9;
@@ -507,4 +621,116 @@ header button:hover {
 
 .remove-entities button:hover {
     background-color: #d32f2f;
+}
+
+
+#item article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#item img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+#item p {
+    text-align: left;
+    width: 100%;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif; 
+    font-size: 16px; 
+    color: #333; 
+}
+
+#item button {
+    margin: 20px 0;
+    padding: 10px 20px;
+    border: none;
+    background-color: #101111;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-inquiry {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.add-inquiry .messageBox {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    resize: none;
+    margin-top: 15px;
+    box-sizing: border-box;
+}
+
+.add-inquiry div button {
+    padding: 10px;
+    border: none;
+    background-color: #141414;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    
+}
+
+#item .button-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+#item .button-container button {
+    flex: 1;
+    margin: 0 10px;
+}
+.item-button {
+    width: 150px; 
+    height: 50px; 
+    box-sizing: border-box;
+}
+.button-2 {
+    display: flex;
+    justify-content: space-between;
+}
+.item-button:not(:first-child) {
+    margin-left: 20px !important;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+.inquiries-input::-webkit-inner-spin-button,
+.inquiries-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.inquiries-input {
+    -moz-appearance: textfield;
+}
+
+.inquiries-textarea {
+    resize: none;
 }

@@ -30,3 +30,5 @@
 
       $MysoldItems = get_my_sold_items($db, $_SESSION['_Username']);
       drawSoldItems($MysoldItems);
+?>
+

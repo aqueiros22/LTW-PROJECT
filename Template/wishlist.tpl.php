@@ -28,13 +28,16 @@ function drawIteminWishlist(array $item) { ?>
         <p><strong>Price:</strong> <?=$item['price']?></p>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
-        <form action="../actions/action_addtocart.php" method="POST">
-            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
-            <button type="submit">Add to cart</button>
-        </form>
-        <form action="../actions/action_removefromwishlist.php" method="POST">
-            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
-            <button type="submit">Remove from wishlist</button>
+        <div class= "button-2">
+          <form action="../actions/action_addtocart.php" method="POST">
+              <input type="hidden" name="itemID" value=<?=$item['id']?>> 
+              <button class="item-button" type="submit">Add to cart</button>
+          </form>
+          <form action="../actions/action_removefromwishlist.php" method="POST">
+              <input type="hidden" name="itemID" value=<?=$item['id']?>> 
+              <button class="item-button" type="submit">Remove from wishlist</button>
+          </form>
+        </div>
         </article>
     </section>
 <?php } ?>

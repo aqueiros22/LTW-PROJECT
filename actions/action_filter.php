@@ -28,5 +28,7 @@ if($filteredItems != null){
 drawItems($filteredItems);
 }
 else{
-    echo "No items match your filter criteria.";
+    echo "<p style='color: black; font-size: 30px; text-align: center; font-family: Arial;'>No items match your filter criteria.</p>";
 }
+
+?>
