@@ -710,26 +710,20 @@ input[type="number"]::-webkit-outer-spin-button {
     margin: 0;
 }
 
-input[type="number"] {
-    -moz-appearance: textfield;
-}
+
 input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-input[type="number"] {
-    -moz-appearance: textfield;
-}
+
 .inquiries-input::-webkit-inner-spin-button,
 .inquiries-input::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-.inquiries-input {
-    -moz-appearance: textfield;
-}
+
 
 .inquiries-textarea {
     resize: none;
