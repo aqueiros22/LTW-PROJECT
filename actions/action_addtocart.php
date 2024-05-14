@@ -4,9 +4,10 @@ declare(strict_types = 1);
 
 session_start();
 
-require_once('../database/users.class.php');
+require_once('../database/connection.db.php');
 require_once('../database/items.class.php');
 require_once('../database/shoppingcart.class.php');
+
 $dbh = getDatabaseConnection();
 
 $itemID = $_POST['itemID'];
@@ -14,17 +15,13 @@ $itemID = intval($itemID);
 $cartID = $_SESSION['_Username'];
 
 if(verify_if_item_exists_in_cart($dbh, $cartID, $itemID)) {
-    $_SESSION['itemExists'] = true;
+    echo json_encode(['status' => 'error', 'message' => 'Item already exists in cart']);
 } else {
-if(verify_if_buyer_its_owner_of_the_item($dbh, $cartID, $itemID) ){
-    $_SESSION['buyerIsOwner'] = true;
-} else {
-    add_item_to_cart($dbh, $cartID, $itemID, 1);
+    if(verify_if_buyer_its_owner_of_the_item($dbh, $cartID, $itemID)) {
+        echo json_encode(['status' => 'error', 'message' => 'Buyer is owner of the item']);
+    } else {
+        add_item_to_cart($dbh, $cartID, $itemID, 1);
+        echo json_encode(['status' => 'success', 'message' => 'Item added to cart']);
     }
 }
-
-
-header('Location: ../pages/logedindex.php');
-
 ?>
-

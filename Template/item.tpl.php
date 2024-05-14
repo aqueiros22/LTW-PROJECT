@@ -98,14 +98,8 @@ function drawItem(array $item) { ?>
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
         <?php if(isset($_SESSION['_Username'])): ?>
-        <form action="../actions/action_addtocart.php" method="POST">
-            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
-            <button type="submit">Add to cart</button>
-        </form>
-        <form action="../actions/action_addtowishlist.php" method="POST">
-            <input type="hidden" name="itemID" value=<?=$item['id']?>> 
-            <button type="submit">Add to wishlist</button>
-        </form>
+        <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
+        <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
         <form action="../actions/action_inquiries.php" method="POST">
             <input type="hidden" name="sellerID" value=<?=$item['sellerid']?>> 
             <input type="hidden" name="itemID" value=<?=$item['id']?>>
@@ -113,7 +107,56 @@ function drawItem(array $item) { ?>
             <textarea id="messageBox" name="message" placeholder="Any question?" required></textarea>
             <button type="submit">Send seller a message</button>
         </form>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+    $('.add-to-cart').on('click', function(){
+        var itemID = $(this).data('item-id');
+
+        $.ajax({
+            url: '../actions/action_addtocart.php',
+            method: 'POST',
+            data: { itemID: itemID },
+            dataType: 'json',
+            success: function(response){
+                if(response.status === 'success') {
+                    alert('Item added to cart successfully.');
+                } else {
+                    alert('Failed to add item to cart: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error('Error adding item to cart:', error);
+            }
+        });
+    });
+});
+$(document).ready(function(){
+    $('.add-to-wishlist').on('click', function(){
+        var itemID = $(this).data('item-id');
+
+        $.ajax({
+            url: '../actions/action_addtowishlist.php',
+            method: 'POST',
+            data: { itemID: itemID },
+            dataType: 'json',
+            success: function(response){
+                if(response.status === 'success') {
+                    alert('Item added to wishlist successfully.');
+                } else {
+                    alert('Failed to add item to wishlist: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error('Error adding item to wishlist:', error);
+            }
+        });
+    });
+});
+</script>
+
         <?php endif; ?>
         </article>
     </section>
+    
 <?php } ?>
