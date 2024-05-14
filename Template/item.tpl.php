@@ -100,13 +100,14 @@ function drawItem(array $item) { ?>
         <?php if(isset($_SESSION['_Username'])): ?>
         <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
         <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
-        <form action="../actions/action_inquiries.php" method="POST">
-            <input type="hidden" name="sellerID" value=<?=$item['sellerid']?>> 
-            <input type="hidden" name="itemID" value=<?=$item['id']?>>
-            <input type="hidden" name="buyerID" value=<?=$_SESSION['_Username']?>>
-            <textarea id="messageBox" name="message" placeholder="Any question?" required></textarea>
-            <button type="submit">Send seller a message</button>
-        </form>
+        <form class="add-inquiry" method="POST">
+            <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
+            <input type="hidden" name="itemID" value="<?=$item['id']?>">
+            <input type="hidden" name="buyerID" value="<?=$_SESSION['_Username']?>">
+            <textarea class="messageBox" name="message" placeholder="Any question?" required></textarea>
+        <button type="submit">Send seller a message</button>
+</form>
+
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script>
 $(document).ready(function(){
@@ -153,6 +154,31 @@ $(document).ready(function(){
         });
     });
 });
+$(document).ready(function(){
+    $('.add-inquiry').on('submit', function(e){
+        e.preventDefault();
+
+        var formData = $(this).serialize();
+
+        $.ajax({
+            url: '../actions/action_inquiries.php',
+            method: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(response){
+                if(response.status === 'success') {
+                    alert('Message sent successfully.');
+                } else {
+                    alert('Failed to send message: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error('Error sending message:', error);
+            }
+        });
+    });
+});
+
 </script>
 
         <?php endif; ?>
