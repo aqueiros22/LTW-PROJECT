@@ -7,6 +7,7 @@ require_once('../database/inquiries.class.php');
 require_once('../Template/common.tpl.php');
 require_once('../Template/myInquiries.tpl.php');
 require_once('../Template/myRespondedInquiries.tpl.php');
+require_once('../Template/inquiries_button.tpl.php');
 
 
 if (session_status() == PHP_SESSION_NONE) {
@@ -30,4 +31,5 @@ if (is_null($inquiries)) {
 
 drawMyInquiries();
 drawRespondedInquiries();
+drawbutton();
 ?>

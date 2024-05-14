@@ -12,8 +12,4 @@ $userID = intval($_SESSION['_Username']);
 $inquiryID = intval($_POST['inquiryID']);
 $response = $_POST['response'];
 
-header('Content-Type: application/json');
-
-    $response = $_POST['response'];
-    $result = respond_inquiry($dbh, $inquiryID, $userID, $response);
-    echo json_encode(['status' => 'success', 'message' => 'Inquiry responded successfully']);
+$fort = respond_inquiry($dbh, $inquiryID, $userID, $response);

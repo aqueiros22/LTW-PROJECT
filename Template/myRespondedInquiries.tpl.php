@@ -58,8 +58,6 @@ $(document).ready(function() {
     // Chame updateInquiries uma vez quando a página for carregada
     updateInquiries();
 
-    // Atualize as consultas a cada 5 segundos
-    setInterval(updateInquiries, 5000);
 });
     </script>
     </div>

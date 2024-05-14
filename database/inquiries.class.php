@@ -60,8 +60,7 @@ function get_requirie(PDO $db, int $_InquiryID) {
     }
 }
 
-
-function respond_inquiry(PDO $db, int $_InquiryID, int $_UserID, string $_Message): bool {
+function respond_inquiry(PDO $db, int $_InquiryID, int $_UserID, string $_Message) {
     $inquiry = get_requirie($db, $_InquiryID);
     if ($inquiry['_BuyerID'] == $_UserID) {
         $stmt = $db->prepare('UPDATE Inquiries SET _MessageBuyer = ? WHERE _InquiryID = ?');
@@ -72,7 +71,6 @@ function respond_inquiry(PDO $db, int $_InquiryID, int $_UserID, string $_Messag
     }
     $stmt->execute([$_Message, $_InquiryID]);
 }
-
 
 
 

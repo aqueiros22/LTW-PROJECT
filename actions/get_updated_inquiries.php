@@ -9,7 +9,9 @@ $dbh = getDatabaseConnection();
 
 $username = $_SESSION['_Username']; // Assume que o nome de usuário é uma string
 
+
 $inquiries = getMyInquiries($dbh, $username);
+
 
 header('Content-Type: application/json');
 echo json_encode($inquiries);
