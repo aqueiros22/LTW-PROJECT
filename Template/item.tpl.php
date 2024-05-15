@@ -243,7 +243,7 @@ $(document).ready(function(){
             dataType: 'json',
             success: function(response){
                 if(response.status === 'success') {
-                    alert('Message sent successfully.');
+                    $('.messageBox').val('');
                 } else {
                     alert('Failed to send message: ' + response.message);
                 }

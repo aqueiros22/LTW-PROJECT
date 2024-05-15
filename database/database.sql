@@ -2,6 +2,7 @@
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
+DROP TABLE IF EXISTS Inquiries;
 
 CREATE TABLE Category(
     _CategoryName TEXT NOT NULL
@@ -113,8 +114,8 @@ CREATE TABLE Inquiries (
     _SellerID INTEGER NOT NULL,
     _BuyerID INTEGER NOT NULL,
     _ItemID INTEGER NOT NULL,
-    _MessageSeller TEXT,
-    _MessageBuyer TEXT,
+    _MessageSeller TEXT DEFAULT 'Still no response',
+    _MessageBuyer TEXT DEFAULT 'Still no response',
     _InquiryDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (_SellerID) REFERENCES Users(_UserID),
     FOREIGN KEY (_BuyerID) REFERENCES Users(_UserID),
