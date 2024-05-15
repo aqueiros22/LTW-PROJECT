@@ -5,8 +5,10 @@
 
     <?php foreach($items as $item) { ?> 
       <article>
-      <img src="<?=$item['image']?>">
-        <a href="../pages/item_in_Myitems.php?id=<?=$item['id']?>"><?=$item['brand']?><?=$item['']?></a>
+          <a href="../pages/item_in_Myitems.php?id=<?=$item['id']?>">
+              <img src="<?=$item['image']?>">
+              <?=$item['brand']?><?=$item['']?>
+          </a>
       </article>
     <?php } ?>
   </section>

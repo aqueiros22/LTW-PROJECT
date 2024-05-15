@@ -96,7 +96,7 @@ header button:hover {
     color: #333;
     text-decoration: none;
 }
-@media screen and (min-width: 872px) {
+@media screen and (min-width: 954px) {
     #items, #item {
         justify-content: space-between;
     }
