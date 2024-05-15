@@ -1,7 +1,8 @@
 $(document).ready(function(){
-    $('.add-to-cart').on('click', function(){
+    // Delegação de evento para adicionar ao carrinho
+    $(document).on('click', '.add-to-cart', function(){
         var itemID = $(this).data('item-id');
-        console.log('Adding item to cart:', itemID); // Log
+        var button = $(this); // Armazena uma referência ao botão clicado
 
         $.ajax({
             url: '../actions/action_addtocart.php',
@@ -11,26 +12,11 @@ $(document).ready(function(){
             success: function(response){
                 console.log('Add to cart response:', response); // Log
                 if(response.status === 'success') {
-                    location.reload();
+                    // Atualiza o botão para "Remover do carrinho"
+                    button.removeClass('add-to-cart').addClass('remove-from-cart').text('Remove from cart');
                 } else {
-                    var errorModal = document.createElement('div');
-                                errorModal.id = 'errorModal';
-                                errorModal.style.display = 'block';
-                                errorModal.style.position = 'fixed';
-                                errorModal.style.zIndex = '1';
-                                errorModal.style.left = '0';
-                                errorModal.style.top = '0';
-                                errorModal.style.width = '100%';
-                                errorModal.style.height = '100%';
-                                errorModal.style.overflow = 'auto';
-                                errorModal.style.backgroundColor = 'rgba(0,0,0,0.4)';
-                                errorModal.innerHTML = `
-                                    <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <p style="font-family: 'Bungee Spice', cursive;">Failed to add the item to cart: ${response.message}</p>
-                                        <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-left: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('errorModal').remove()">OK</button>
-                                    </div>
-                                `;
-                                document.body.appendChild(errorModal);
+                    // Exibe uma mensagem de erro
+                    alert('Failed to add item to cart: ' + response.message);
                 }
             },
             error: function(xhr, status, error){
@@ -39,9 +25,10 @@ $(document).ready(function(){
         });
     });
 
-    $('.remove-from-cart').on('click', function(){
+    // Delegação de evento para remover do carrinho
+    $(document).on('click', '.remove-from-cart', function(){
         var itemID = $(this).data('item-id');
-        console.log('Removing item from cart:', itemID); // Log
+        var button = $(this); // Armazena uma referência ao botão clicado
 
         $.ajax({
             url: '../actions/action_addtocart.php',
@@ -51,26 +38,11 @@ $(document).ready(function(){
             success: function(response){
                 console.log('Remove from cart response:', response); // Log
                 if(response.status === 'success') {
-                    location.reload(); // Reload the page to update the button
+                    // Atualiza o botão para "Adicionar ao carrinho"
+                    button.removeClass('remove-from-cart').addClass('add-to-cart').text('Add to cart');
                 } else {
-                    var errorModal = document.createElement('div');
-                                errorModal.id = 'errorModal';
-                                errorModal.style.display = 'block';
-                                errorModal.style.position = 'fixed';
-                                errorModal.style.zIndex = '1';
-                                errorModal.style.left = '0';
-                                errorModal.style.top = '0';
-                                errorModal.style.width = '100%';
-                                errorModal.style.height = '100%';
-                                errorModal.style.overflow = 'auto';
-                                errorModal.style.backgroundColor = 'rgba(0,0,0,0.4)';
-                                errorModal.innerHTML = `
-                                    <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <p style="font-family: 'Bungee Spice', cursive;">Failed to remove item from cart: ${response.message}</p>
-                                        <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-left: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('errorModal').remove()">OK</button>
-                                    </div>
-                                `;
-                                document.body.appendChild(errorModal);
+                    // Exibe uma mensagem de erro
+                    alert('Failed to remove item from cart: ' + response.message);
                 }
             },
             error: function(xhr, status, error){
@@ -83,9 +55,9 @@ $(document).ready(function(){
 
 
 $(document).ready(function(){
-    $('.add-to-wishlist').on('click', function(){
+    $(document).on('click', '.add-to-wishlist', function(){
         var itemID = $(this).data('item-id');
-        console.log('Adding item to wishlist:', itemID); // Log
+        var button = $(this); // Armazena uma referência ao botão clicado
 
         $.ajax({
             url: '../actions/action_addtowishlist.php',
@@ -93,28 +65,11 @@ $(document).ready(function(){
             data: { itemID: itemID },
             dataType: 'json',
             success: function(response){
-                console.log('Add to wishlist response:', response); // Log
                 if(response.status === 'success') {
-                    location.reload();
+                    console.log('Add to wishlist response:', response); // Log
+                    button.removeClass('add-to-wishlist').addClass('remove-from-wishlist').text('Remove from wishlist');
                 } else {
-                    var errorModal = document.createElement('div');
-                                errorModal.id = 'errorModal';
-                                errorModal.style.display = 'block';
-                                errorModal.style.position = 'fixed';
-                                errorModal.style.zIndex = '1';
-                                errorModal.style.left = '0';
-                                errorModal.style.top = '0';
-                                errorModal.style.width = '100%';
-                                errorModal.style.height = '100%';
-                                errorModal.style.overflow = 'auto';
-                                errorModal.style.backgroundColor = 'rgba(0,0,0,0.4)';
-                                errorModal.innerHTML = `
-                                    <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <p style="font-family: 'Bungee Spice', cursive;">Failed to add item to wishlist: ${response.message}</p>
-                                        <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-left: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('errorModal').remove()">OK</button>
-                                    </div>
-                                `;
-                                document.body.appendChild(errorModal);
+                    alert('Failed to add item to wishlist: ' + response.message);
                 }
             },
             error: function(xhr, status, error){
@@ -123,9 +78,9 @@ $(document).ready(function(){
         });
     });
 
-    $('.remove-from-wishlist').on('click', function(){
+    $(document).on('click', '.remove-from-wishlist', function(){
         var itemID = $(this).data('item-id');
-        console.log('Removing item from wishlist:', itemID);
+        var button = $(this); // Armazena uma referência ao botão clicado
 
         $.ajax({
             url: '../actions/action_addtowishlist.php',
@@ -133,28 +88,11 @@ $(document).ready(function(){
             data: { itemID: itemID },
             dataType: 'json',
             success: function(response){
-                console.log('Remove from wishlist response:', response);
                 if(response.status === 'success') {
-                    location.reload();
+                    console.log('Remove from wishlist response:', response); // Log
+                    button.removeClass('remove-from-wishlist').addClass('add-to-wishlist').text('Add to wishlist');
                 } else {
-                    var errorModal = document.createElement('div');
-                                errorModal.id = 'errorModal';
-                                errorModal.style.display = 'block';
-                                errorModal.style.position = 'fixed';
-                                errorModal.style.zIndex = '1';
-                                errorModal.style.left = '0';
-                                errorModal.style.top = '0';
-                                errorModal.style.width = '100%';
-                                errorModal.style.height = '100%';
-                                errorModal.style.overflow = 'auto';
-                                errorModal.style.backgroundColor = 'rgba(0,0,0,0.4)';
-                                errorModal.innerHTML = `
-                                    <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                        <p style="font-family: 'Bungee Spice', cursive;">Failed to remove item from wishlist: ${response.message}</p>
-                                        <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-left: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('errorModal').remove()">OK</button>
-                                    </div>
-                                `;
-                                document.body.appendChild(errorModal);
+                    alert('Failed to remove item from wishlist: ' + response.message);
                 }
             },
             error: function(xhr, status, error){
@@ -163,6 +101,8 @@ $(document).ready(function(){
         });
     });
 });
+
+
 $(document).ready(function(){
     $('.add-inquiry').on('submit', function(e){
         e.preventDefault();
@@ -175,6 +115,7 @@ $(document).ready(function(){
             data: formData,
             dataType: 'json',
             success: function(response){
+                console.log('Send inquiry response:', response); // Log
                 if(response.status === 'success') {
                     $('.messageBox').val('');
                 } else {

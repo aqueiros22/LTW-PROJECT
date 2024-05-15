@@ -93,17 +93,17 @@ function drawItem(array $item) {
     <p><strong>Description:</strong> <?=$item['description']?></p>
     <?php if(isset($_SESSION['_Username'])): ?>
         <div class="button-container">
-            <?php if($itemInCart): ?>
-                <button class="remove-from-cart" data-item-id="<?=$item['id']?>">Remove from cart</button>
-            <?php else: ?>
-                <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
-            <?php endif; ?>
-            <?php if($itemInWishlist): ?>
-                <button class="remove-from-wishlist" data-item-id="<?=$item['id']?>">Remove from wishlist</button>
-            <?php else: ?>
-                <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
-            <?php endif; ?>
-        </div>
+                <?php if($itemInCart): ?>
+                    <button class="remove-from-cart" data-item-id="<?=$item['id']?>">Remove from cart</button>
+                <?php else: ?>
+                    <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
+                <?php endif; ?>
+                <?php if($itemInWishlist): ?>
+                    <button class="remove-from-wishlist" data-item-id="<?=$item['id']?>">Remove from wishlist</button>
+                <?php else: ?>
+                    <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
+                <?php endif; ?>
+            </div>
     <form class="add-inquiry" method="POST">
         <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
         <input type="hidden" name="itemID" value="<?=$item['id']?>">
