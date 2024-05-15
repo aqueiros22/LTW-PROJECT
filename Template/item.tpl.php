@@ -73,11 +73,13 @@ $(document).ready(function(){
 <?php function drawItems(array $items) { ?>
   <section id="items">
   <link rel="stylesheet" href="/css/style.css">
-    <?php foreach($items as $item) { ?> 
+    <?php foreach($items as $item) { 
+        if ($item['seller'] == $_SESSION['_Username']) continue; // Adicione esta linha
+    ?> 
       <article>
         <a href="../pages/item.php?id=<?=$item['id']?>">
             <img src="<?=$item['image']?>"><br>
-            <?=$item['brand']?><?=$item['']?>
+            <strong>  <?=$item['brand']?><?=$item['']?> </strong>
         </a>
       </article>
     <?php } ?>

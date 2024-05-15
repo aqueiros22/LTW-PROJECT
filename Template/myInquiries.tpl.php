@@ -10,6 +10,10 @@
 </head>
 <body>
     <div class="container">
+    <style>
+h2 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
         <h2>Messages from Buyer</h2>
         <table class="inquiries-table1">
             <tr>

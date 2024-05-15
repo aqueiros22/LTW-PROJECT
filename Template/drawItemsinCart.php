@@ -1,4 +1,8 @@
 <?php function drawItemsinCart(array $items) { ?>
+  <style>
+h2 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
   <h2>Shopping Cart</h2>
   <section id="items">
   <link rel="stylesheet" href="/css/style.css">
@@ -17,6 +21,10 @@
 
 <?php 
 function drawIteminCart(array $item) { ?>
+  <style>
+h2 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
     <h2>Shopping Cart</h2>
     <section id="item">
     <link rel="stylesheet" href="../css/style.css">

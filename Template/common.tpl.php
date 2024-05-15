@@ -58,6 +58,10 @@
 
 <?php function drawLoginForm() { ?>
   <section id="login">
+  <style>
+h1 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
     <h1>Login</h1>
     <form action="../actions/action_login.php" method="POST">
       <input type="text" name="_Username" placeholder="Username" required>
@@ -70,6 +74,10 @@
 
 <?php function drawRegisterForm() { ?>
   <section id="register">
+  <style>
+h1 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
     <h1>Register</h1>
     <form action="../actions/action_register.php" method="POST">
       <input type="text" name="_Username" placeholder="Username" required>
@@ -92,7 +100,11 @@
     }
 ?>
   <section id="editProfile">
-    <h1>Edit Profile</h1>
+  <style>
+h1 {font-family: 'Bungee Spice', cursive;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&display=swap" rel="stylesheet">
+<h1>Edit Profile</h1>
     <form action="../actions/action_edit_profile.php" method="POST">
       <input type="text" name="_Username" placeholder="Username" value="<?php echo $user["_Username"]; ?>" required>
       <input type="email" name="_Email" placeholder="Email" value="<?php echo $user['_Email']; ?>" required>
