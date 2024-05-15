@@ -24,7 +24,7 @@ $My_inquiries = $_SESSION['_Username'];
 $inquiries = getMyInquiries($db, $My_inquiries);
 
 if (is_null($inquiries)) {
-    // Handle the case where $inquiries is null
+
     echo "No inquiries found.";
 }
 

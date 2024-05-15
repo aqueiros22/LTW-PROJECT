@@ -29,19 +29,7 @@
 </div>
 <button type="submit" id="addEntitiesbutton">Add</button>
 </form>
-<script>
-function handleSelectChange(selectElement) {
-    var nameDiv = document.getElementById('NameDiv');
-    var usernameDiv = document.getElementById('UsernameDiv');
-    if (selectElement.value === 'Admin') {
-        nameDiv.style.display = 'none';
-        usernameDiv.style.display = 'block';
-    } else {
-        nameDiv.style.display = 'block';
-        usernameDiv.style.display = 'none';
-    }
-}
-</script>
+<script src="../javascript/adminselectchange.js"></script>
 <?php } ?>
 
 
@@ -100,27 +88,7 @@ function handleSelectChange(selectElement) {
 </div>
 <button type="submit"  id="removeEntitiesbutton">Remove</button>
 </form>
-<script>
-function handleRemoveSelectChange(selectElement) {
-    var categoryDiv = document.getElementById('RemoveCategory');
-    var conditionDiv = document.getElementById('RemoveCondition');
-    var sizeDiv = document.getElementById('RemoveSize');
-    var usernameDiv = document.getElementById('RemoveUsernameDiv');
-    categoryDiv.style.display = 'none';
-    conditionDiv.style.display = 'none';
-    sizeDiv.style.display = 'none';
-    usernameDiv.style.display = 'none';
-    if (selectElement.value === 'Admin' || selectElement.value === 'User') {
-        usernameDiv.style.display = 'block';
-    } else if (selectElement.value === 'Category') {
-        categoryDiv.style.display = 'block';
-    } else if (selectElement.value === 'Condition') {
-        conditionDiv.style.display = 'block';
-    } else if (selectElement.value === 'Size') {
-        sizeDiv.style.display = 'block';
-    }
-}
-</script>
+<script src="../javascript/adminremove.js"></script>
 <?php } ?>
 </body>
 </html>

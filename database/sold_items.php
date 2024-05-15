@@ -3,12 +3,11 @@ declare(strict_types = 1);
 
 
 function add_sold_item(PDO $db, $itemID, $buyerID) {
-    // Primeiro, obtenha os detalhes do item da tabela Items
+
     $stmt = $db->prepare('SELECT _SellerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description FROM Items WHERE _ItemID = ?');
     $stmt->execute([$itemID]);
     $item = $stmt->fetch();
 
-    // Em seguida, insira os detalhes do item na tabela Sold_Items
     $stmt = $db->prepare('INSERT INTO Sold_Items (_ItemID, _SellerID, _BuyerID, _Category, _Brand, _Model, _Size, _Condition, _Price, _Quantity, _Description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
     $stmt->execute([$itemID, $item['_SellerID'], $buyerID, $item['_Category'], $item['_Brand'], $item['_Model'], $item['_Size'], $item['_Condition'], $item['_Price'], $item['_Quantity'], $item['_Description']]);
 
