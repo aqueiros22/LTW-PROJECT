@@ -27,7 +27,7 @@ if (!verify_user_byID($dbh, $UserID, $_CurrentPassword)) {
 }
 else{
     update_user_profile($dbh, $UserID, $_Username, $_Email, $_Fullname, $_Password);
-    header('Location: ../pages/logedindex.php');
+    header('Location: ../index.php');
     exit();
 }
 
