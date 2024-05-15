@@ -70,7 +70,6 @@ header button:hover {
 }
   
 #items article, #item article {
-    flex-basis: calc(20% - 20px); 
     margin-bottom: 20px;
     background-color: #d1d1d1;
     margin-right: 40px; 
@@ -88,6 +87,7 @@ header button:hover {
     height: 360px; 
     object-fit: fill; 
 }
+
   
 #items article a, #item article a {
     display: block;

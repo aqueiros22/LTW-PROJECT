@@ -22,11 +22,12 @@
 
   if (isset($_SESSION['_Username'])) {
     drawHeaderwithoutLogin();
+    drawItem($item);
 
   } else {
     drawHeader();
+    drawItemWithoutButtons($item);
+    
   }
 
-
-  drawItem($item);
 ?>
