@@ -38,7 +38,7 @@ function drawAddItem(PDO $db){
         $(document).ready(function(){
     $('.add-item').on('submit', function(e){
         e.preventDefault();
-
+        var form = this;
         var formData = $(this).serialize();
 
         $.ajax({
@@ -48,7 +48,7 @@ function drawAddItem(PDO $db){
             dataType: 'json',
             success: function(response){
                 if(response.status === 'success') {
-                    alert('Item add successfully.');
+                    $(form)[0].reset();
                 } else {
                     alert('Failed to add Item: ' + response.message);
                 }

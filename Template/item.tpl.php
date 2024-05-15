@@ -86,39 +86,56 @@ $(document).ready(function(){
   </section>
 <?php } ?>
 
-<?php 
-function drawItem(array $item) { ?>
-    <section id="item">
-    <link rel="stylesheet" href="../css/style.css">
-        <article>
-        <img src="<?=$item['image']?>">
-        <p><strong>Seller:</strong> <?=$item['seller'] ?> </p>
-        <p><strong>Category:</strong> <?=$item['category']?></p>
-        <p><strong>Brand:</strong> <?=$item['brand']?></p>
-        <p><strong>Model:</strong> <?=$item['model']?></p>
-        <p><strong>Size:</strong> <?=$item['size']?></p>
-        <p><strong>Condition:</strong> <?=$item['condition']?></p>
-        <p><strong>Price:</strong> <?=$item['price']?></p>
-        <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
-        <p><strong>Description:</strong> <?=$item['description']?></p>
-        <?php if(isset($_SESSION['_Username'])): ?>
-            <div class="button-container">
+<?php
+function drawItem(array $item) {
+    require_once('../database/connection.db.php');
+    require_once('../database/items.class.php');
+    require_once('../database/shoppingcart.class.php');
+    require_once('../database/wishlist.class.php');
+    $dbh = getDatabaseConnection();
+    $cartID = $_SESSION['_Username'];
+    $itemInCart = verify_if_item_exists_in_cart($dbh, $cartID, $item['id']);
+    $itemInWishlist = verify_if_item_exists_in_wishlist($dbh, $cartID, $item['id']);
+?>
+<section id="item">
+<link rel="stylesheet" href="../css/style.css">
+    <article>
+    <img src="<?=$item['image']?>">
+    <p><strong>Seller:</strong> <?=$item['seller'] ?> </p>
+    <p><strong>Category:</strong> <?=$item['category']?></p>
+    <p><strong>Brand:</strong> <?=$item['brand']?></p>
+    <p><strong>Model:</strong> <?=$item['model']?></p>
+    <p><strong>Size:</strong> <?=$item['size']?></p>
+    <p><strong>Condition:</strong> <?=$item['condition']?></p>
+    <p><strong>Price:</strong> <?=$item['price']?></p>
+    <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
+    <p><strong>Description:</strong> <?=$item['description']?></p>
+    <?php if(isset($_SESSION['_Username'])): ?>
+        <div class="button-container">
+            <?php if($itemInCart): ?>
+                <button class="remove-from-cart" data-item-id="<?=$item['id']?>">Remove from cart</button>
+            <?php else: ?>
                 <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
+            <?php endif; ?>
+            <?php if($itemInWishlist): ?>
+                <button class="remove-from-wishlist" data-item-id="<?=$item['id']?>">Remove from wishlist</button>
+            <?php else: ?>
                 <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
-            </div>
-        <form class="add-inquiry" method="POST">
-            <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
-            <input type="hidden" name="itemID" value="<?=$item['id']?>">
-            <input type="hidden" name="buyerID" value="<?=$_SESSION['_Username']?>">
-            <textarea class="messageBox" name="message" placeholder="Any question?" required></textarea>
-        <button type="submit">Send seller a message</button>
+            <?php endif; ?>
+        </div>
+    <form class="add-inquiry" method="POST">
+        <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
+        <input type="hidden" name="itemID" value="<?=$item['id']?>">
+        <input type="hidden" name="buyerID" value="<?=$_SESSION['_Username']?>">
+        <textarea class="messageBox" name="message" placeholder="Any question?" required></textarea>
+    <button type="submit">Send seller a message</button>
 </form>
-
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script>
 $(document).ready(function(){
     $('.add-to-cart').on('click', function(){
         var itemID = $(this).data('item-id');
+        console.log('Adding item to cart:', itemID); // Log
 
         $.ajax({
             url: '../actions/action_addtocart.php',
@@ -126,8 +143,9 @@ $(document).ready(function(){
             data: { itemID: itemID },
             dataType: 'json',
             success: function(response){
+                console.log('Add to cart response:', response); // Log
                 if(response.status === 'success') {
-                    alert('Item added to cart successfully.');
+                    location.reload();
                 } else {
                     alert('Failed to add item to cart: ' + response.message);
                 }
@@ -137,10 +155,38 @@ $(document).ready(function(){
             }
         });
     });
+
+    $('.remove-from-cart').on('click', function(){
+        var itemID = $(this).data('item-id');
+        console.log('Removing item from cart:', itemID); // Log
+
+        $.ajax({
+            url: '../actions/action_addtocart.php',
+            method: 'POST',
+            data: { itemID: itemID },
+            dataType: 'json',
+            success: function(response){
+                console.log('Remove from cart response:', response); // Log
+                if(response.status === 'success') {
+                    location.reload(); // Reload the page to update the button
+                } else {
+                    alert('Failed to remove item from cart: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error('Error removing item from cart:', error);
+            }
+        });
+    });
 });
+
+
+
+
 $(document).ready(function(){
     $('.add-to-wishlist').on('click', function(){
         var itemID = $(this).data('item-id');
+        console.log('Adding item to wishlist:', itemID); // Log
 
         $.ajax({
             url: '../actions/action_addtowishlist.php',
@@ -148,14 +194,38 @@ $(document).ready(function(){
             data: { itemID: itemID },
             dataType: 'json',
             success: function(response){
+                console.log('Add to wishlist response:', response); // Log
                 if(response.status === 'success') {
-                    alert('Item added to wishlist successfully.');
+                    location.reload();
                 } else {
                     alert('Failed to add item to wishlist: ' + response.message);
                 }
             },
             error: function(xhr, status, error){
                 console.error('Error adding item to wishlist:', error);
+            }
+        });
+    });
+
+    $('.remove-from-wishlist').on('click', function(){
+        var itemID = $(this).data('item-id');
+        console.log('Removing item from wishlist:', itemID);
+
+        $.ajax({
+            url: '../actions/action_addtowishlist.php',
+            method: 'POST',
+            data: { itemID: itemID },
+            dataType: 'json',
+            success: function(response){
+                console.log('Remove from wishlist response:', response);
+                if(response.status === 'success') {
+                    location.reload();
+                } else {
+                    alert('Failed to remove item from wishlist: ' + response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error('Error removing item from wishlist:', error);
             }
         });
     });

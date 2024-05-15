@@ -6,6 +6,7 @@ session_start();
 
 require_once('../database/users.class.php');
 require_once('../database/shoppingcart.class.php');
+require_once('../database/connection.db.php');
 $dbh = getDatabaseConnection();
 
 $itemID = $_POST['itemID'];
