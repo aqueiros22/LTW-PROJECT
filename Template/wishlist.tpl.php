@@ -20,7 +20,15 @@ h2 {font-family: 'Bungee Spice', cursive;}
 
 
 <?php
-function drawIteminWishlist(array $item) { ?>
+function drawIteminWishlist(array $item) {
+  require_once('../database/connection.db.php');
+  require_once('../database/items.class.php');
+  require_once('../database/shoppingcart.class.php');
+  require_once('../database/wishlist.class.php');
+  $dbh = getDatabaseConnection();
+  $cartID = $_SESSION['_Username'];
+  $itemInCart = verify_if_item_exists_in_cart($dbh, $cartID, $item['id']);
+  $itemInWishlist = verify_if_item_exists_in_wishlist($dbh, $cartID, $item['id']); ?>
   <style>
 h2 {font-family: 'Bungee Spice', cursive;}
 </style>
@@ -39,14 +47,16 @@ h2 {font-family: 'Bungee Spice', cursive;}
         <p><strong>Quantity:</strong> <?=$item['quantity']?></p>
         <p><strong>Description:</strong> <?=$item['description']?></p>
         <div class= "button-2">
-          <form action="../actions/action_addtocart.php" method="POST">
-              <input type="hidden" name="itemID" value=<?=$item['id']?>> 
-              <button class="item-button" type="submit">Add to cart</button>
-          </form>
-          <form action="../actions/action_removefromwishlist.php" method="POST">
+        <?php if($itemInCart): ?>
+                    <button class="remove-from-cart" data-item-id="<?=$item['id']?>">Remove from cart</button>
+                <?php else: ?>
+                    <button class="add-to-cart" data-item-id="<?=$item['id']?>">Add to cart</button>
+                <?php endif; ?>          <form action="../actions/action_removefromwishlist.php" method="POST">
               <input type="hidden" name="itemID" value=<?=$item['id']?>> 
               <button class="item-button" type="submit">Remove from wishlist</button>
           </form>
+          <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="../javascript/item.js"></script>
         </div>
         </article>
     </section>
