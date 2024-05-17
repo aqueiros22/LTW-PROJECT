@@ -30,12 +30,14 @@ h2 {font-family: 'Bungee Spice', cursive;}
         <!-- As consultas serão adicionadas aqui -->
     </tbody>
             </table>
-                <form id="inquiries-form" class="inquiries-form">
-                    <input type="number" name="inquiryID" class="inquiries-input" placeholder="Inquiry ID" required>
-                    <textarea id="messageBox-response" name="response" class="inquiries-textarea" placeholder="Write your response here" required></textarea>
-                    <button type="submit" name="respond" class="inquiries-button">Respond to Inquiry</button> 
-                </form>
-                <script src="../javascript/inquiries.js"></script>
+            <form id="inquiries-form" class="inquiries-form">
+    <input type="number" name="inquiryID" class="inquiries-input" placeholder="Inquiry ID" required>
+    <textarea id="messageBox-response" name="response" class="inquiries-textarea" placeholder="Write your response here" required></textarea>
+    <button type="submit" name="respond" class="inquiries-button">Respond to Inquiry</button> 
+    <button type="submit" name="remove" class="inquiries-button">Remove Inquiry</button>
+</form>
+<script src="../javascript/inquiries.js"></script>
+
     </div>
 </body>
 </html>

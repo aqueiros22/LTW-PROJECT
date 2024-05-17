@@ -102,9 +102,8 @@ function getRespondedInquiries(PDO $db, int $userID){
 }
   
 
-function delete_inquiry(PDO $db, int $_InquiryID) {
+function delete_inquiry(PDO $db, int $_InquiryID) : bool {
     $stmt = $db->prepare('DELETE FROM Inquiries WHERE _InquiryID = ?');
-    $stmt->execute([$_InquiryID]);
+    return $stmt->execute([$_InquiryID]);
 }
-?>
 

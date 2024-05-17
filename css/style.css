@@ -108,15 +108,17 @@ header button:hover {
 #login, #register {
     width: 80%;
     margin: auto;
+    margin-top: 20px;
     padding: 20px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 0px 10px ;
+    background-color: #d1d1d1;
+    ;
 }
 
 #login h1, #register h1 {
     text-align: center;
-    color: #333;
+    color: #555;
     font-family: 'Bungee Spice', cursive;
-
 }
 
 h2  {
@@ -133,7 +135,7 @@ h2  {
     margin: 10px 0;
     padding: 10px;
     width: 80%;
-    border: 1px solid #ddd;
+    border: 1px solid #555;
     border-radius: 5px;
 }
 
@@ -150,8 +152,10 @@ h2  {
 #additem {
     width: 80%;
     margin: auto;
+    margin-top: 20px;
     padding: 20px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 0px 10px ;
+    background-color: #d1d1d1;
 }
 
 #additem h1 {
@@ -170,7 +174,7 @@ h2  {
     margin: 10px 0;
     padding: 10px;
     width: 80%;
-    border: 1px solid #ddd;
+    border: 1px solid #000000;
     border-radius: 5px;
     background: #fff;
     font-size: 16px;
@@ -181,7 +185,7 @@ h2  {
     margin: 20px 0;
     padding: 10px 20px;
     border: none;
-    background-color: #007BFF;
+    background-color: #101111;
     color: white;
     border-radius: 5px;
     cursor: pointer;
@@ -192,13 +196,14 @@ h2  {
     border-color: #007BFF;
 }
 
+/* Estilos para #editProfile */
 #editProfile {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
     padding: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    background-color: #ddd;
+    background-color: #d1d1d1;
     margin-top: 0.5em;
 }
 
@@ -206,30 +211,55 @@ h2  {
     margin-bottom: 20px;
     text-align: center;
     color: #333;
+    font-family: 'Bungee Spice', cursive;
 }
 
 #editProfile form {
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
-#editProfile form input {
-    margin-bottom: 10px;
+#editProfile form input, #editProfile form select {
+    margin: 10px 0;
     padding: 10px;
-    border: 1px solid #ddd;
+    width: 80%;
+    border: 1px solid #000;
     border-radius: 5px;
+    background: #fff;
     font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
 }
 
 #editProfile form button {
-    padding: 10px;
+    margin: 20px 0;
+    padding: 10px 20px;
     border: none;
+    background-color: #101111;
+    color: white;
     border-radius: 5px;
-    background-color: #007BFF;
-    color: #fff;
     cursor: pointer;
     font-size: 16px;
+    transition: background-color 0.3s ease;
 }
+
+#editProfile form input:focus, #editProfile form select:focus {
+    outline: none;
+    border-color: #007BFF;
+}
+
+/* Ajustes de Responsividade */
+@media screen and (max-width: 700px) {
+    #editProfile form input, #editProfile form select {
+        width: 100%;
+    }
+
+    #editProfile form button {
+        width: 100%;
+    }
+}
+
 #logotbutton {
     width: 100%;
     padding: 10px;
@@ -248,65 +278,106 @@ h2  {
     background-color: #0056b3;
 }
 
-
 .checkout-container {
-    max-width: 800px;
-    margin: 0 auto;
+    width: 80%;
+    margin: auto;
+    margin-top: 20px;
     padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    background-color: #d1d1d1;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    color: #333;
 }
 
 .checkout-title {
     text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
 }
 
 .checkout-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
 .checkout-table th, .checkout-table td {
-    padding: 8px;
+    padding: 12px;
     border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.checkout-table th {
+    background-color: #f4f4f4;
 }
 
 .checkout-total-label {
     text-align: right;
     font-weight: bold;
+    padding-right: 20px;
 }
 
 .checkout-total-price {
     font-weight: bold;
+    padding-left: 20px;
 }
 
 .checkout-input {
-    padding: 8px;
-    width: 100%;
+    padding: 10px;
+    width: calc(100% - 20px);
     margin-top: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
 }
 
 .checkout-button {
-    padding: 10px 20px;
-    background-color: #4CAF50;
-    color: white;
+    margin: 20px 0;
+    padding: 12px 24px;
     border: none;
+    background-color: #101111;
+    color: white;
+    border-radius: 5px;
     cursor: pointer;
-    margin-top: 10px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
 }
+
+.checkout-button:hover {
+    background-color: #202122;
+}
+
+.checkout-button:focus {
+    outline: 3px solid #007BFF;
+}
+
 @media screen and (max-width: 700px) {
+    .checkout-container {
+        width: 95%;
+        padding: 10px;
+    }
+    
     .checkout-table td:nth-last-child(-n+2), 
     .checkout-table th:nth-last-child(-n+2) {
         display: none;
     }
+
+    .checkout-title {
+        font-size: 20px;
+    }
+
+    .checkout-button {
+        width: 100%;
+        padding: 10px 0;
+    }
 }
 
-.checkout-button:hover {
-    background-color: #45a049;
-}
-
-.checkout-button:active {
-    background-color: #3e8e41;
-}
 
 #messageBox {
     width: 200px;
@@ -406,20 +477,14 @@ h2  {
         display: none;
     }
 }
-.inquiries-form {
-    margin: 20px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-}
+
 
 .inquiries-form {
     margin: 20px;
     padding: 20px;
-    border: 1px solid #ddd;
+    border: 1px solid ;
     border-radius: 5px;
-    background-color: #f9f9f9;
+    background-color: #d1d1d1;
 }
 
 .inquiries-input,
@@ -427,7 +492,7 @@ h2  {
     width: 100%;
     padding: 10px;
     margin-bottom: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid;
     border-radius: 4px;
     box-sizing: border-box;
 }
@@ -436,9 +501,109 @@ h2  {
     height: 100px; 
 }
 
+
 .inquiries-button {
-    background-color: #4CAF50;
+    background-color: #101111;
+    color: white;.checkout-container {
+    width: 80%;
+    margin: auto;
+    margin-top: 20px;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    background-color: #d1d1d1;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.checkout-title {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.checkout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.checkout-table th, .checkout-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.checkout-table th {
+    background-color: #f4f4f4;
+}
+
+.checkout-total-label {
+    text-align: right;
+    font-weight: bold;
+    padding-right: 20px;
+}
+
+.checkout-total-price {
+    font-weight: bold;
+    padding-left: 20px;
+}
+
+.checkout-input {
+    padding: 10px;
+    width: calc(100% - 20px);
+    margin-top: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.checkout-button {
+    margin: 20px 0;
+    padding: 12px 24px;
+    border: none;
+    background-color: #101111;
     color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-button:hover {
+    background-color: #202122;
+}
+
+.checkout-button:focus {
+    outline: 3px solid #007BFF;
+}
+
+@media screen and (max-width: 700px) {
+    .checkout-container {
+        width: 95%;
+        padding: 10px;
+    }
+    
+    .checkout-table td:nth-last-child(-n+2), 
+    .checkout-table th:nth-last-child(-n+2) {
+        display: none;
+    }
+
+    .checkout-title {
+        font-size: 20px;
+    }
+
+    .checkout-button {
+        width: 100%;
+        padding: 10px 0;
+    }
+}
+
     padding: 12px 20px;
     border: none;
     border-radius: 4px;
@@ -529,11 +694,11 @@ h2  {
 }
 
 
-
-
 .add-entities {
+    margin: auto;
+    margin-top: 20px;
     margin-bottom: 20px;
-    background-color: #f9f9f9;
+    background-color: #d1d1d1;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -546,13 +711,12 @@ h2  {
 }
 
 
-
 .add-entities select,
 .add-entities input[type="text"],
 .add-entities button {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid;
     border-radius: 5px;
     margin-bottom: 15px;
 }
@@ -562,22 +726,20 @@ h2  {
 }
 
 .add-entities button {
-
-    background-color: #4CAF50;
-    color: white;
-    padding: 12px 20px;
+    margin: 20px 0;
+    padding: 12px 24px;
     border: none;
+    background-color: #101111;
+    color: white;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.add-entities button:hover {
-    background-color: #45a049;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
 }
 
 .remove-entities {
     margin-bottom: 20px;
-    background-color: #f9f9f9;
+    background-color: #d1d1d1;
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -594,22 +756,21 @@ h2  {
 .remove-entities button {
     width: 100%;
     padding: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid ;
     border-radius: 5px;
     margin-bottom: 15px;
 }
 
 .remove-entities button {
-    background-color: #f44336;
-    color: white;
-    padding: 12px 20px;
+    margin: 20px 0;
+    padding: 12px 24px;
     border: none;
+    background-color: #101111;
+    color: white;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.remove-entities button:hover {
-    background-color: #d32f2f;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
 }
 
 
@@ -669,7 +830,6 @@ h2  {
     color: white;
     border-radius: 5px;
     cursor: pointer;
-    
 }
 
 #item .button-container {

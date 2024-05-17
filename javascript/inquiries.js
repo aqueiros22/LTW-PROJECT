@@ -30,18 +30,39 @@ $(document).ready(function() {
 
     setInterval(updateInquiries, 5000);
 
-    document.getElementById('inquiries-form').addEventListener('submit', function(event) {
+    $('#inquiries-form').on('submit', function(event) {
         event.preventDefault();
+        
+        var buttonName = $(document.activeElement).attr('name');
+        
+        
+        if (buttonName === 'respond') {
+            var data = {
+                inquiryID: $('input[name="inquiryID"]').val(),
+                response: $('textarea[name="response"]').val(),
+                respond: true
+            };
+            sendPostRequest('../actions/action_respond_inquiries.php', data, updateInquiries);
+        } else  {
+            var data = {
+                inquiryID: $('input[name="inquiryID"]').val(),
+                response: $('textarea[name="response"]').val(),
+                respond: false
+            };
+            sendPostRequest('../actions/action_removeinquiry.php', data, updateInquiries);
+        }
+    });
 
+    function sendPostRequest(url, data, successCallback) {
         var request = new XMLHttpRequest();
-        request.open('POST', '../actions/action_respond_inquiries.php', true);
+        request.open('POST', url, true);
         request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-
+    
         request.onload = function() {
             if (request.status >= 200 && request.status < 400) {
                 var response = JSON.parse(request.responseText);
                 if (response.status === 'success') {
-                    updateInquiries();
+                    successCallback();
                 } else {
                     console.error(response.message);
                 }
@@ -49,15 +70,9 @@ $(document).ready(function() {
                 console.error('Server responded with an error.');
             }
         };
-
-        var data = {
-            inquiryID: document.querySelector('input[name="inquiryID"]').value,
-            response: document.querySelector('textarea[name="response"]').value,
-            respond: true
-        };
-
+    
         request.send(encodeForAjax(data));
-    });
+    }
 
     function encodeForAjax(data) {
         return Object.keys(data).map(function(key) {
