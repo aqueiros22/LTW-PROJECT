@@ -28,7 +28,6 @@ $(document).ready(function() {
 
     updateInquiries();
 
-    setInterval(updateInquiries, 5000);
 
     $('#inquiries-form').on('submit', function(event) {
         event.preventDefault();
@@ -43,6 +42,9 @@ $(document).ready(function() {
                 respond: true
             };
             sendPostRequest('../actions/action_respond_inquiries.php', data, updateInquiries);
+            $.getScript('../javascript/respondinquiries.js', function() {
+                updateInquiries2();
+            });
         } else  {
             var data = {
                 inquiryID: $('input[name="inquiryID"]').val(),
@@ -50,6 +52,9 @@ $(document).ready(function() {
                 respond: false
             };
             sendPostRequest('../actions/action_removeinquiry.php', data, updateInquiries);
+            $.getScript('../javascript/respondinquiries.js', function() {
+                updateInquiries2();
+            });
         }
     });
 

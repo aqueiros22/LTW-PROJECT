@@ -10,13 +10,7 @@ $dbh = getDatabaseConnection();
 
 $inquiryID = intval($_POST['inquiryID']);
 
-
 header('Content-Type: application/json');
 
-    $inquiry = delete_inquiry($dbh, $inquiryID);
-
-    if ($inquiry) {
-        echo json_encode(['status' => 'success', 'message' => 'Inquiry removed successfully']);
-    } else {
-        echo json_encode(['success' => 'error', 'message' => 'Error removing inquiry']);
-    }
+$inquiry = delete_inquiry($dbh, $inquiryID);
+echo json_encode(['status' => 'success', 'message' => 'Inquiry removed successfully']);

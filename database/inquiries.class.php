@@ -107,3 +107,10 @@ function delete_inquiry(PDO $db, int $_InquiryID) : bool {
     return $stmt->execute([$_InquiryID]);
 }
 
+
+function verify_if_i_am_buyer(PDO $db, int $_InquiryID, int $_UserID): bool {
+    $stmt = $db->prepare('SELECT _BuyerID FROM Inquiries WHERE _InquiryID = ?');
+    $stmt->execute([$_InquiryID]);
+    $buyerID = $stmt->fetch();
+    return $buyerID['_BuyerID'] == $_UserID;
+}
