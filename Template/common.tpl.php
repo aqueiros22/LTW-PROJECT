@@ -111,9 +111,11 @@ h1 {font-family: 'Bungee Spice', cursive;}
       <input type="text" name="_Fullname" placeholder="Full Name" value="<?php echo $user['_FullName']; ?>" required>
       <input type="password" name="_PasswordHash" placeholder="New Password" required>
       <input type="password" name="_CurrentPassword" placeholder="Current Password" required>
-      <button type="submit">Save Changes</button>
-    </form>
+      <div id="buttonsedit">
+      <button id="savechangesbutton" type="submit">Save Changes</button>
       <button id="logotbutton" type="submit" onclick="RedirectToLogin()">Logout</button>
+      </div> 
+    </form>
         <script>
           function RedirectToLogin(){
             window.location.href = "../actions/action_logout.php";

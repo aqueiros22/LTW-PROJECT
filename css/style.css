@@ -232,51 +232,42 @@ h2  {
     transition: border-color 0.3s ease;
 }
 
-#editProfile form button {
-    margin: 20px 0;
-    padding: 10px 20px;
-    border: none;
-    background-color: #101111;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s ease;
+#buttonsedit {
+    text-align: center; /* Centraliza os botões */
 }
 
-#editProfile form input:focus, #editProfile form select:focus {
-    outline: none;
-    border-color: #007BFF;
+#savechangesbutton,
+#logotbutton {
+    display: inline-block; /* Faz os botões se comportarem como elementos inline */
+    vertical-align: middle; /* Alinha os botões verticalmente */
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px; /* Adiciona espaço entre os botões */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    height: 45px;
+    width: 120px;
+}
+
+#savechangesbutton:hover{
+    background-color: #235c26;
+}
+#logotbutton:hover {
+    background-color: #5c2323;
 }
 
 /* Ajustes de Responsividade */
 @media screen and (max-width: 700px) {
-    #editProfile form input, #editProfile form select {
-        width: 100%;
+    #savechangesbutton,
+    #logotbutton {
+        width: 100%; /* Ajusta a largura dos botões para ocupar toda a largura */
+        margin-left: 0; /* Remove a margem à esquerda para evitar quebras de linha */
+        margin-top: 10px; /* Adiciona espaço entre os botões em dispositivos móveis */
     }
-
-    #editProfile form button {
-        width: 100%;
-    }
 }
 
-#logotbutton {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px; 
-    border: none;
-    border-radius: 5px;
-    background-color: #ff0000;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-    text-align: center; 
-}
-
-
-#editProfile form button:hover {
-    background-color: #0056b3;
-}
 
 .checkout-container {
     width: 80%;
@@ -699,23 +690,19 @@ h2  {
     font-weight: bold;
 }
 
-
 .add-entities select,
-.add-entities input[type="text"],
-.add-entities button {
-    width: 100%;
+.add-entities button,
+.add-entities input[type="text"] {
+    width: calc(100% - 22px); /* Considera a largura do padding e da borda */
     padding: 10px;
     border: 1px solid;
     border-radius: 5px;
     margin-bottom: 15px;
-}
-
-.add-entities .first-input {
-    width: calc(100% - 22px); 
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total do elemento */
 }
 
 .add-entities button {
-    margin: 20px 0;
+    margin-top: 20px; /* Move o botão para baixo */
     padding: 12px 24px;
     border: none;
     background-color: #101111;
@@ -726,6 +713,13 @@ h2  {
     transition: background-color 0.3s ease;
 }
 
+.add-entities button:hover {
+    background-color: #235c26;
+}
+
+.remove-entities button:hover {
+    background-color: #5c2323;
+}
 .remove-entities {
     margin-bottom: 20px;
     background-color: #d1d1d1;
@@ -741,17 +735,18 @@ h2  {
 }
 
 .remove-entities select,
-.remove-entities input[type="text"],
-.remove-entities button {
-    width: 100%;
+.remove-entities button,
+.remove-entities input[type="text"]{
+    width: calc(100% - 22px); /* Considera a largura do padding e da borda */
     padding: 10px;
-    border: 1px solid ;
+    border: 1px solid;
     border-radius: 5px;
     margin-bottom: 15px;
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total do elemento */
 }
 
 .remove-entities button {
-    margin: 20px 0;
+    margin-top: 20px; /* Move o botão para baixo */
     padding: 12px 24px;
     border: none;
     background-color: #101111;
@@ -761,6 +756,8 @@ h2  {
     font-size: 16px;
     transition: background-color 0.3s ease;
 }
+
+
 
 
 #item article {
@@ -866,3 +863,6 @@ input[type="number"]::-webkit-outer-spin-button {
 .inquiries-textarea {
     resize: none;
 }
+
+
+
