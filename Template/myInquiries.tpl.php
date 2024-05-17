@@ -32,7 +32,7 @@ h2 {font-family: 'Bungee Spice', cursive;}
             </table>
             <form id="inquiries-form" class="inquiries-form">
     <input type="number" name="inquiryID" class="inquiries-input" placeholder="Inquiry ID" required>
-    <textarea id="messageBox-response" name="response" class="inquiries-textarea" placeholder="Write your response here" required></textarea>
+    <textarea id="messageBox-response" name="response" class="inquiries-textarea" placeholder="Write your response here" ></textarea>
     <button type="submit" name="respond" class="inquiries-button">Respond to Inquiry</button> 
     <button type="submit" name="remove" class="inquiries-button">Remove Inquiry</button>
 </form>

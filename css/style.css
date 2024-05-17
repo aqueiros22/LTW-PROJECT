@@ -503,17 +503,14 @@ h2  {
 
 
 .inquiries-button {
+    display: inline-block;
     background-color: #101111;
-    color: white;.checkout-container {
-    width: 80%;
-    margin: auto;
-    margin-top: 20px;
-    padding: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-    background-color: #d1d1d1;
-    border-radius: 8px;
-    font-family: Arial, sans-serif;
-    color: #333;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
 }
 
 .checkout-title {
@@ -602,14 +599,6 @@ h2  {
         width: 100%;
         padding: 10px 0;
     }
-}
-
-    padding: 12px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    width: 100%;
-    font-size: 16px;
 }
 
 
