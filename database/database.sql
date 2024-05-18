@@ -2,7 +2,7 @@
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
-DROP TABLE IF EXISTS Inquiries;
+
 
 CREATE TABLE Category(
     _CategoryName TEXT NOT NULL
@@ -129,4 +129,17 @@ CREATE TABLE ShippingForms (
     _ShippingAddress TEXT NOT NULL,
     _ShippingDate DATE,
     FOREIGN KEY (_TransactionID) REFERENCES Transactions(_TransactionID)
+);
+-- Criação da tabela de Trades
+CREATE TABLE Trades (
+    _TradeID INTEGER PRIMARY KEY AUTOINCREMENT,
+    _ProposerID INTEGER NOT NULL,
+    _ReceiverID INTEGER NOT NULL,
+    _OfferedItemID INTEGER NOT NULL,
+    _RequestedItemID INTEGER NOT NULL,
+    _TradeStatus TEXT NOT NULL DEFAULT 'Pending',
+    FOREIGN KEY (_ProposerID) REFERENCES Users(_UserID),
+    FOREIGN KEY (_ReceiverID) REFERENCES Users(_UserID),
+    FOREIGN KEY (_OfferedItemID) REFERENCES Items(_ItemID),
+    FOREIGN KEY (_RequestedItemID) REFERENCES Items(_ItemID)
 );

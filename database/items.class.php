@@ -122,3 +122,58 @@ function getItems(PDO $db, string $price, string $condition, string $category, s
     return $stmt->fetchColumn();
   }
 
+
+  function proposeTrade(PDO $db, int $proposerId, int $receiverId, int $offeredItemId, int $requestedItemId) {
+      $stmt = $db->prepare("INSERT INTO Trades (_ProposerID, _ReceiverID, _OfferedItemID, _RequestedItemID) VALUES (?, ?, ?, ?)");
+  
+      $stmt->execute([$proposerId, $receiverId, $offeredItemId, $requestedItemId]);
+ 
+  
+      if ($stmt->rowCount() > 0) {
+          return true;
+      } else {
+          return false;
+      }
+  }
+
+
+
+function getItemImage(PDO $db, int $id): string {
+    $stmt = $db->prepare('SELECT _ImageURL FROM Items WHERE _ItemID = ?');
+    $stmt->execute([$id]);
+    return $stmt->fetchColumn();
+}
+
+function getReceivedTrades(PDO $db, int $userId) {
+    $stmt = $db->prepare("SELECT * FROM Trades WHERE _ReceiverID = ?");
+    $stmt->execute([$userId]);
+
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function drawTrades(PDO $db, array $trades) {
+    echo '<table class="trades-table">';
+    echo '<tr>
+            <th class="header">Proposer ID</th>
+            <th class="header">Receiver ID</th>
+            <th class="header">Offered Item</th>
+            <th class="header">Requested Item</th>
+            <th class="header">Trade Status</th>
+          </tr>';
+
+    foreach ($trades as $trade) {
+
+        $offeredItemImage = getItemImage($db, $trade['_OfferedItemID']);
+        $requestedItemImage = getItemImage($db, $trade['_RequestedItemID']);
+        echo '<tr>';
+        echo '<td>' . $trade['_ProposerID'] . '</td>';
+        echo '<td>' . $trade['_ReceiverID'] . '</td>';
+        echo '<td><img src="' . $offeredItemImage . '" alt="Offered Item Image"></td>';
+        echo '<td><img src="' . $requestedItemImage . '" alt="Requested Item Image"></td>';
+        echo '<td>' . $trade['_TradeStatus'] . '</td>';
+        echo '</tr>';
+    }
+
+    echo '</table>';
+}
+?>
