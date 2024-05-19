@@ -2,7 +2,7 @@
 ----------------------------------------------------
 --                 Create tables                  --
 ----------------------------------------------------
-
+DROP TABLE IF EXISTS Trades;
 
 CREATE TABLE Category(
     _CategoryName TEXT NOT NULL
@@ -14,7 +14,7 @@ CREATE TABLE Size(
 
 CREATE TABLE Condition(
     _ConditionName TEXT NOT NULL
-);
+);x
 
 CREATE TABLE Sold_Items(
     _ItemID INTEGER PRIMARY KEY,

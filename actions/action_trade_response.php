@@ -10,6 +10,9 @@ $tradeId = $_POST['trade_id'];
 $tradeResponse = $_POST['response_message'];
 $tradeId = intval($tradeId);
 $address2 = $_POST['address'];
+$user = $_SESSION['_Username'];
+
+
 
 if ($tradeResponse == 'accept') {
     $trade = getTrade($dbh, $tradeId); 

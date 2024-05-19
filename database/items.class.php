@@ -152,12 +152,13 @@ function getReceivedTrades(PDO $db, int $userId) {
 }
 
 
+
 function drawTrades(PDO $db, array $trades) {
     echo '<table class="trades-table">';
     echo '<tr>
             <th class="header">Trade ID</th>
-            <th class="header">Proposer ID</th>
-            <th class="header">Receiver ID</th>
+            <th class="header">Proposer username</th>
+            <th class="header">Receiver username</th>
             <th class="header">Offered Item</th>
             <th class="header">Requested Item</th>
             <th class="header">Trade Status</th>
@@ -169,10 +170,10 @@ function drawTrades(PDO $db, array $trades) {
         }
         echo '<tr>';
         echo '<td>' . $trade['_TradeID'] . '</td>';
-        echo '<td>' . $trade['_ProposerID'] . '</td>';
-        echo '<td>' . $trade['_ReceiverID'] . '</td>';
-        echo '<td><img src="' . $trade['_OfferedItemID'] . '" alt="Offered Item Image"></td>';
-        echo '<td><img src="' . $trade['_RequestedItemID'] . '" alt="Requested Item Image"></td>';
+        echo '<td>' . getUsernameFromId($db, $trade['_ProposerID']) . '</td>';
+        echo '<td>' . getUsernameFromId($db, $trade['_ReceiverID']) . '</td>';
+        echo '<td><img src="' . getItemImageUrl($db, $trade['_OfferedItemID']) . '" alt="Offered Item Image"></td>';
+        echo '<td><img src="' . getItemImageUrl($db, $trade['_RequestedItemID']) . '" alt="Requested Item Image"></td>';
         echo '<td>' . $trade['_TradeStatus'] . '</td>';
         echo '</tr>';
     }
@@ -214,4 +215,22 @@ function drawProposedTrades(PDO $db, int $userId) {
 
     echo '</table>';
 }
+
+function getItemImageURL(PDO $db, int $id): string {
+    $stmt = $db->prepare('SELECT _ImageURL FROM Items WHERE _ItemID = ?');
+    $stmt->execute([$id]);
+    $result = $stmt->fetchColumn();
+    return $result !== false ? $result : '';
+}
+
+
+
+function getUsernameFromId(PDO $db, int $userId): string {
+    $stmt = $db->prepare('SELECT _Username FROM Users WHERE _UserID = ?');
+    $stmt->execute([$userId]);
+    $result = $stmt->fetchColumn();
+    return $result !== false ? $result : '';
+}
+
+
 ?>

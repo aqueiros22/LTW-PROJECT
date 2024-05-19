@@ -65,7 +65,7 @@ function drawfilter(PDO $db){
             <div class="item">
             <p>Seller: <strong><?=$item['seller']?></strong></p>
             <p>Size: <strong><?=$item['size']?></strong></p>
-            <p><strong><?=$item['price']?>€</strong></p>
+            <p>Price: <strong><?=$item['price']?>€</strong></p>
             </div>
         </a>
       </article>
@@ -176,12 +176,11 @@ function drawTradeForm(PDO $db, array $item, int $userId) {
 }
 ?>
 <?php
-function drawTradeResponseForm(PDO $db, int $userId) {
+function drawTradeResponseForm(PDO $db, int $userId, array $trade) {
     ?>
     <form id="trade-response-form" method="post" action="../actions/action_trade_response.php">
         <label for="trade_id">Trade ID:</label>
         <input type="number" id="trade_id" name="trade_id" value="<?=$trade['id']?>">
-
         <label for="response_message">Your response:</label>
         <select id="response_message" name="response_message">
         <option value="reject">Reject</option>
