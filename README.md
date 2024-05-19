@@ -11,7 +11,7 @@ Up201606507 - João Nogueira 10%
 
 
     git clone <git@github.com:FEUP-LTW-2024/ltw-project-2024-ltw14g01.git>
-    git checkout final-delivery-v1
+    git checkout final-delivery-v3
     php -S localhost:9000
 
 
