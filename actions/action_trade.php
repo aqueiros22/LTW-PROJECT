@@ -17,6 +17,7 @@ $requestedItemId = intval($requestedItemId);
 $offeredItemId = intval($offeredItemId);
 $sellerId = get_userid($dbh, $sellerId);
 $sellerId = intval($sellerId);
+$adress = $_POST['address'];
 
 
 if ($offeredItemId == 'Select an item to offer:') { ?>
@@ -33,7 +34,7 @@ if ($offeredItemId == 'Select an item to offer:') { ?>
     </script>
 <?php
 } else {
-    $result = proposeTrade($dbh, $userId, $sellerId, $offeredItemId, $requestedItemId);
+    $result = proposeTrade($dbh, $userId, $sellerId, $offeredItemId, $requestedItemId, $adress);
 
 }
 header('Location: ../pages/my_trades.php');

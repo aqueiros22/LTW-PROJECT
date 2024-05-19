@@ -137,6 +137,7 @@ CREATE TABLE Trades (
     _ReceiverID INTEGER NOT NULL,
     _OfferedItemID INTEGER NOT NULL,
     _RequestedItemID INTEGER NOT NULL,
+    _Adress TEXT NOT NULL,
     _TradeStatus TEXT NOT NULL DEFAULT 'Pending',
     FOREIGN KEY (_ProposerID) REFERENCES Users(_UserID),
     FOREIGN KEY (_ReceiverID) REFERENCES Users(_UserID),

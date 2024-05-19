@@ -17,5 +17,6 @@
   $trades = getReceivedTrades($db, $userId);
   drawTrades($db, $trades);
   drawTradeResponseForm($db, $userId);
+  drawProposedTrades($db, $userId);
   drawFooter();
   ?>

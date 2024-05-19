@@ -123,10 +123,10 @@ function getItems(PDO $db, string $price, string $condition, string $category, s
   }
 
 
-  function proposeTrade(PDO $db, int $proposerId, int $receiverId, int $offeredItemId, int $requestedItemId) {
-      $stmt = $db->prepare("INSERT INTO Trades (_ProposerID, _ReceiverID, _OfferedItemID, _RequestedItemID) VALUES (?, ?, ?, ?)");
+  function proposeTrade(PDO $db, int $proposerId, int $receiverId, int $offeredItemId, int $requestedItemId, string $address): bool {
+      $stmt = $db->prepare("INSERT INTO Trades (_ProposerID, _ReceiverID, _OfferedItemID, _RequestedItemID, _Adress) VALUES (?, ?, ?, ?, ?)");
   
-      $stmt->execute([$proposerId, $receiverId, $offeredItemId, $requestedItemId]);
+      $stmt->execute([$proposerId, $receiverId, $offeredItemId, $requestedItemId, $address]);
  
   
       if ($stmt->rowCount() > 0) {
@@ -167,15 +167,12 @@ function drawTrades(PDO $db, array $trades) {
         if ($trade['_TradeStatus'] != 'Pending') {
             continue;
         }
-
-        $offeredItemImage = getItemImage($db, $trade['_OfferedItemID']);
-        $requestedItemImage = getItemImage($db, $trade['_RequestedItemID']);
         echo '<tr>';
         echo '<td>' . $trade['_TradeID'] . '</td>';
         echo '<td>' . $trade['_ProposerID'] . '</td>';
         echo '<td>' . $trade['_ReceiverID'] . '</td>';
-        echo '<td><img src="' . $offeredItemImage . '" alt="Offered Item Image"></td>';
-        echo '<td><img src="' . $requestedItemImage . '" alt="Requested Item Image"></td>';
+        echo '<td><img src="' . $trade['_OfferedItemID'] . '" alt="Offered Item Image"></td>';
+        echo '<td><img src="' . $trade['_RequestedItemID'] . '" alt="Requested Item Image"></td>';
         echo '<td>' . $trade['_TradeStatus'] . '</td>';
         echo '</tr>';
     }
@@ -195,5 +192,26 @@ function updateTradeStatus(PDO $db, int $tradeId, string $status): bool {
     $stmt = $db->prepare('UPDATE Trades SET _TradeStatus = ? WHERE _TradeID = ?');
     $stmt->execute([$status, $tradeId]);
     return $stmt->rowCount() > 0;
+}
+
+
+function drawProposedTrades(PDO $db, int $userId) {
+
+    $stmt = $db->prepare('SELECT * FROM Trades WHERE _ProposerID = ?');
+    $stmt->execute([$userId]);
+    $proposedTrades = $stmt->fetchAll();
+
+
+    echo '<table>';
+    echo '<tr><th>Trade ID</th><th>Proposed to</th><th>Status</th></tr>';
+    foreach ($proposedTrades as $trade) {
+        echo '<tr>';
+        echo '<td>' . htmlspecialchars(strval($trade['_TradeID'])) . '</td>';
+        echo '<td>' . htmlspecialchars(strval($trade['_ReceiverID'])) . '</td>';
+        echo '<td>' . htmlspecialchars(strval($trade['_TradeStatus'])) . '</td>';
+        echo '</tr>';
+    }
+
+    echo '</table>';
 }
 ?>

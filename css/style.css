@@ -917,7 +917,15 @@ input[type="number"]::-webkit-outer-spin-button {
     transition: background-color 0.3s ease;
     font-size: 1.2em;
 }
-
+#trade-proposal-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
 #trade-proposal-form input[type="submit"]:hover {
     background-color: #000000;
 }
@@ -983,6 +991,15 @@ input[type="number"]::-webkit-outer-spin-button {
     border: none;
     border-radius: 4px;
     cursor: pointer;
+    font-size: 16px;
+}
+#trade-response-form input[type="text"]{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
     font-size: 16px;
 }
 

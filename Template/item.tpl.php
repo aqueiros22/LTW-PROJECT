@@ -160,10 +160,8 @@ function drawTradeForm(PDO $db, array $item, int $userId) {
     <form id="trade-proposal-form" method="post" action="../actions/action_trade.php">
         <input type="hidden" name="requested_item_id" value="<?=$item['id']?>">
         <input type="hidden" name="seller_id" value="<?=$item['seller']?>">
-        <div id="address-field" style="display: none;">
-            <label for="address">Enter your address:</label>
-            <input type="text" id="address" name="address">
-        </div>
+        <label for="address">Address to send the item:</label>
+        <input type="text" id="address" name="address">
         <label for="offered_item_id">Select an item to offer:</label>
         <select id="offered_item_id" name="offered_item_id">
             <option value="">Select your item</option>
@@ -189,6 +187,8 @@ function drawTradeResponseForm(PDO $db, int $userId) {
         <option value="reject">Reject</option>
         <option value="accept">Accept</option>
         </select>
+        <label for="address">Address to send the item:</label>
+        <input type="text" id="address" name="address">
         <input type="submit" value="Submit Response">
     </form>
     <?php
