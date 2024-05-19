@@ -15,8 +15,14 @@
   drawHeaderwithoutLogin();
   $userId = $_SESSION['_Username'];
   $trades = getReceivedTrades($db, $userId);
+  ?>
+  <h2>Trades Received</h2>
+  <?php
   drawTrades($db, $trades);
   drawTradeResponseForm($db, $userId, $trades);
+  ?>
+  <h2>Trades Proposed</h2>
+  <?php
   drawProposedTrades($db, $userId);
   drawFooter();
   ?>
