@@ -151,9 +151,11 @@ function getReceivedTrades(PDO $db, int $userId) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+
 function drawTrades(PDO $db, array $trades) {
     echo '<table class="trades-table">';
     echo '<tr>
+            <th class="header">Trade ID</th>
             <th class="header">Proposer ID</th>
             <th class="header">Receiver ID</th>
             <th class="header">Offered Item</th>
@@ -162,10 +164,14 @@ function drawTrades(PDO $db, array $trades) {
           </tr>';
 
     foreach ($trades as $trade) {
+        if ($trade['_TradeStatus'] != 'Pending') {
+            continue;
+        }
 
         $offeredItemImage = getItemImage($db, $trade['_OfferedItemID']);
         $requestedItemImage = getItemImage($db, $trade['_RequestedItemID']);
         echo '<tr>';
+        echo '<td>' . $trade['_TradeID'] . '</td>';
         echo '<td>' . $trade['_ProposerID'] . '</td>';
         echo '<td>' . $trade['_ReceiverID'] . '</td>';
         echo '<td><img src="' . $offeredItemImage . '" alt="Offered Item Image"></td>';
@@ -175,5 +181,19 @@ function drawTrades(PDO $db, array $trades) {
     }
 
     echo '</table>';
+}
+
+
+
+function getTrade(PDO $db, int $tradeId): array {
+    $stmt = $db->prepare('SELECT * FROM Trades WHERE _TradeID = ?');
+    $stmt->execute([$tradeId]);
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+function updateTradeStatus(PDO $db, int $tradeId, string $status): bool {
+    $stmt = $db->prepare('UPDATE Trades SET _TradeStatus = ? WHERE _TradeID = ?');
+    $stmt->execute([$status, $tradeId]);
+    return $stmt->rowCount() > 0;
 }
 ?>

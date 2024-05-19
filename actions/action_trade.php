@@ -35,10 +35,6 @@ if ($offeredItemId == 'Select an item to offer:') { ?>
 } else {
     $result = proposeTrade($dbh, $userId, $sellerId, $offeredItemId, $requestedItemId);
 
-    if ($result) {
-        echo "Trade proposal submitted successfully.";
-    } else {
-        echo "Failed to submit trade proposal.";
-    }
 }
+header('Location: ../pages/my_trades.php');
 ?>

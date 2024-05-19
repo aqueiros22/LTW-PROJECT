@@ -707,16 +707,16 @@ h2  {
 .add-entities select,
 .add-entities button,
 .add-entities input[type="text"] {
-    width: calc(100% - 22px); /* Considera a largura do padding e da borda */
+    width: calc(100% - 22px); 
     padding: 10px;
     border: 1px solid;
     border-radius: 5px;
     margin-bottom: 15px;
-    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total do elemento */
+    box-sizing: border-box; 
 }
 
 .add-entities button {
-    margin-top: 20px; /* Move o botão para baixo */
+    margin-top: 20px;
     padding: 12px 24px;
     border: none;
     background-color: #101111;
@@ -751,16 +751,16 @@ h2  {
 .remove-entities select,
 .remove-entities button,
 .remove-entities input[type="text"]{
-    width: calc(100% - 22px); /* Considera a largura do padding e da borda */
+    width: calc(100% - 22px); 
     padding: 10px;
     border: 1px solid;
     border-radius: 5px;
     margin-bottom: 15px;
-    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total do elemento */
+    box-sizing: border-box; 
 }
 
 .remove-entities button {
-    margin-top: 20px; /* Move o botão para baixo */
+    margin-top: 20px; 
     padding: 12px 24px;
     border: none;
     background-color: #101111;
@@ -888,22 +888,25 @@ input[type="number"]::-webkit-outer-spin-button {
     border-radius: 5px;
     background-color: #f9f9f9;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    font-size: 1.2em; /* Increase font size */
+    font-size: 1.2em;
 }
 
-#trade-proposal-form label {
+#trade-proposal-form label,
+#address-field label {
     font-weight: bold;
     color: #333;
 }
 
 #trade-proposal-form select {
-    padding: 15px; /* Increase padding */
+    padding: 15px; 
     border-radius: 5px;
     border: 1px solid #d1d1d1;
     background-color: #fff;
     color: #333;
 }
-
+#trade-proposal-form select option {
+    font-size: 1.2em; 
+}
 #trade-proposal-form input[type="submit"] {
     padding: 15px;
     border: none;
@@ -946,4 +949,51 @@ input[type="number"]::-webkit-outer-spin-button {
 .trades-table img {
     width: 100px;
     height: 100px;
+}
+
+#trade-response-form {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 5px;
+    width: 100vw;
+    box-sizing: border-box;
+}
+
+#trade-response-form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+#trade-response-form input[type="number"],
+#trade-response-form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+#trade-response-form input[type="submit"] {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#trade-response-form input[type="submit"]:hover {
+    background-color: #000000;
+}
+
+#no-items-message {
+    margin-top: 100px;
+    text-align: center;
+    font-size: 3em; 
+    font-family: Arial, sans-serif; 
+    color: #333; 
 }

@@ -5,7 +5,7 @@ declare(strict_types = 1);
 session_start();
 
 require_once('../database/users.class.php');
-require_once('../database/wishlist.class.php'); // Make sure this file contains the wishlist functions
+require_once('../database/wishlist.class.php'); 
 $dbh = getDatabaseConnection();
 
 $itemID = $_POST['itemID'];

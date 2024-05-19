@@ -16,5 +16,6 @@
   $userId = $_SESSION['_Username'];
   $trades = getReceivedTrades($db, $userId);
   drawTrades($db, $trades);
+  drawTradeResponseForm($db, $userId);
   drawFooter();
   ?>
