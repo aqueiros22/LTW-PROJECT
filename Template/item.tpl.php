@@ -79,6 +79,7 @@ function drawItem(array $item) {
     require_once('../database/items.class.php');
     require_once('../database/shoppingcart.class.php');
     require_once('../database/wishlist.class.php');
+    require_once('../database/users.class.php');
     $dbh = getDatabaseConnection();
     $cartID = $_SESSION['_Username'];
     $itemInCart = verify_if_item_exists_in_cart($dbh, $cartID, $item['id']);
@@ -109,8 +110,25 @@ function drawItem(array $item) {
                 <?php else: ?>
                     <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
                 <?php endif; ?>
+                <?php if($_SESSION['_Username'] != get_userid($dbh, $item['seller'])): ?>
+                <button class="propose-trade" onclick="window.location.href='trade-item.php?item_id=<?=$item['id']?>'">Propose trade</button>
+                <?php else: ?>
+                    <button class="propose-trade" onclick="document.getElementById('tradeErrorModal').style.display='block'">Propose trade</button>
+                <?php endif; ?>
             </div>
-            <button class="propose-trade" onclick="window.location.href='trade-item.php?item_id=<?=$item['id']?>'">Propose trade</button>
+            <div id="tradeErrorModal" style="display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgb(0,0,0); background-color: rgba(0,0,0,0.4);">
+            <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <p style="font-family: 'Bungee Spice', cursive;">You cannot propose a trade for your own item.</p>
+                <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-top: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('tradeErrorModal').style.display='none'">OK</button>
+            </div>
+        </div>
+        <div id="errorModal" style="display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgb(0,0,0); background-color: rgba(0,0,0,0.4);">
+        <div style="background-color: #fefefe; margin: auto; position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: fit-content; height: fit-content; padding: 20px; border: 1px solid #888; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <p id="errorMessage" style="font-family: 'Bungee Spice', cursive;"></p>
+        <button style="background-color: #333; color: #fff; border: none; padding: 10px 20px; margin-top: 10px; cursor: pointer; transition: background-color 0.3s ease; height: 45px; width: 120px;" onclick="document.getElementById('errorModal').style.display='none'">OK</button>
+        </div>
+        </div>
+            
     <form class="add-inquiry" method="POST">
         <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
         <input type="hidden" name="itemID" value="<?=$item['id']?>">

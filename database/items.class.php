@@ -202,18 +202,26 @@ function drawProposedTrades(PDO $db, int $userId) {
     $stmt->execute([$userId]);
     $proposedTrades = $stmt->fetchAll();
 
-
-    echo '<table>';
-    echo '<tr><th>Trade ID</th><th>Proposed to</th><th>Status</th></tr>';
-    foreach ($proposedTrades as $trade) {
-        echo '<tr>';
-        echo '<td>' . htmlspecialchars(strval($trade['_TradeID'])) . '</td>';
-        echo '<td>' . htmlspecialchars(strval($trade['_ReceiverID'])) . '</td>';
-        echo '<td>' . htmlspecialchars(strval($trade['_TradeStatus'])) . '</td>';
-        echo '</tr>';
-    }
-
-    echo '</table>';
+?>
+    <table class="styled-table">
+    <tr>
+        <th>Trade ID</th>
+        <th>Proposed to</th>
+        <th>Status</th>
+        <th>Offered Item</th>
+        <th>Requested Item</th>
+    </tr>
+    <?php foreach ($proposedTrades as $trade): ?>
+        <tr>
+            <td><?= htmlspecialchars(strval($trade['_TradeID'])) ?></td>
+            <td><?= htmlspecialchars(strval($trade['_ReceiverID'])) ?></td>
+            <td><?= htmlspecialchars(strval($trade['_TradeStatus'])) ?></td>
+            <td><img src="<?= htmlspecialchars(getItemImage($db, $trade['_OfferedItemID'])) ?>" alt="Offered Item Image"></td>
+            <td><img src="<?= htmlspecialchars(getItemImage($db, $trade['_RequestedItemID'])) ?>" alt="Requested Item Image"></td>
+        </tr>
+    <?php endforeach; ?>
+</table>
+<?php
 }
 
 function getItemImageURL(PDO $db, int $id): string {

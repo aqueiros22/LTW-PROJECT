@@ -1014,3 +1014,28 @@ input[type="number"]::-webkit-outer-spin-button {
     font-family: Arial, sans-serif; 
     color: #333; 
 }
+
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.styled-table th, 
+.styled-table td {
+    border: 1px solid #555;
+    padding: 8px;
+    text-align: left;
+}
+.styled-table th {
+    background-color: #f2f2f2;
+}
+.styled-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+.styled-table tr:hover {
+    background-color: #f1f1f1;
+}
+.styled-table img {
+    width: 100px;
+    height: 100px;
+}

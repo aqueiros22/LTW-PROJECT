@@ -1,8 +1,9 @@
 $(document).ready(function(){
-    // Delegação de evento para adicionar ao carrinho
+
     $(document).on('click', '.add-to-cart', function(){
         var itemID = $(this).data('item-id');
-        var button = $(this); // Armazena uma referência ao botão clicado
+        var button = $(this);
+   
 
         $.ajax({
             url: '../actions/action_addtocart.php',
@@ -12,11 +13,12 @@ $(document).ready(function(){
             success: function(response){
                 console.log('Add to cart response:', response); // Log
                 if(response.status === 'success') {
-                    // Atualiza o botão para "Remover do carrinho"
+     
                     button.removeClass('add-to-cart').addClass('remove-from-cart').text('Remove from cart');
                 } else {
-                    // Exibe uma mensagem de erro
-                    alert('Failed to add item to cart: ' + response.message);
+        
+                    document.getElementById('errorMessage').textContent = 'Failed to add item to cart: ' + response.message;
+                    document.getElementById('errorModal').style.display = 'block';
                 }
             },
             error: function(xhr, status, error){
@@ -25,11 +27,11 @@ $(document).ready(function(){
         });
     });
 
-    // Delegação de evento para remover do carrinho
+  
     $(document).on('click', '.remove-from-cart', function(){
         var itemID = $(this).data('item-id');
-        var button = $(this); // Armazena uma referência ao botão clicado
-
+        var button = $(this); 
+        
         $.ajax({
             url: '../actions/action_addtocart.php',
             method: 'POST',
@@ -38,10 +40,10 @@ $(document).ready(function(){
             success: function(response){
                 console.log('Remove from cart response:', response); // Log
                 if(response.status === 'success') {
-                    // Atualiza o botão para "Adicionar ao carrinho"
+    
                     button.removeClass('remove-from-cart').addClass('add-to-cart').text('Add to cart');
                 } else {
-                    // Exibe uma mensagem de erro
+ 
                     alert('Failed to remove item from cart: ' + response.message);
                 }
             },
@@ -69,7 +71,8 @@ $(document).ready(function(){
                     console.log('Add to wishlist response:', response); // Log
                     button.removeClass('add-to-wishlist').addClass('remove-from-wishlist').text('Remove from wishlist');
                 } else {
-                    alert('Failed to add item to wishlist: ' + response.message);
+                    document.getElementById('errorMessage').textContent = 'Failed to add item to wishlist: ' + response.message;
+                    document.getElementById('errorModal').style.display = 'block';
                 }
             },
             error: function(xhr, status, error){
