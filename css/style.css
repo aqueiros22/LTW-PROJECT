@@ -87,6 +87,18 @@ header button:hover {
     height: 360px; 
     object-fit: fill; 
 }
+#items article{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+.item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
 
   
 #items article a, #item article a {
@@ -101,7 +113,9 @@ header button:hover {
         justify-content: space-between;
     }
 }
-
+#items article p {
+    font-family: Arial, sans-serif;
+}
 
 
 
@@ -864,5 +878,72 @@ input[type="number"]::-webkit-outer-spin-button {
     resize: none;
 }
 
+#trade-proposal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    font-size: 1.2em; /* Increase font size */
+}
 
+#trade-proposal-form label {
+    font-weight: bold;
+    color: #333;
+}
 
+#trade-proposal-form select {
+    padding: 15px; /* Increase padding */
+    border-radius: 5px;
+    border: 1px solid #d1d1d1;
+    background-color: #fff;
+    color: #333;
+}
+
+#trade-proposal-form input[type="submit"] {
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 1.2em;
+}
+
+#trade-proposal-form input[type="submit"]:hover {
+    background-color: #000000;
+}
+
+.trades-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.trades-table th,
+.trades-table td {
+    border: 1px solid #555;
+    padding: 8px;
+    text-align: left;
+}
+
+.trades-table th {
+    background-color: #f2f2f2;
+}
+
+.trades-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.trades-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.trades-table img {
+    width: 100px;
+    height: 100px;
+}

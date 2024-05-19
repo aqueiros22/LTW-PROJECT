@@ -61,6 +61,12 @@ function drawfilter(PDO $db){
         <a href="../pages/item.php?id=<?=$item['id']?>">
             <img src="<?=$item['image']?>"><br>
             <strong>  <?=$item['brand']?><?=$item['']?> </strong>
+            <strong>  <?=$item['model']?><?=$item['']?> </strong>
+            <div class="item">
+            <p>Seller: <strong><?=$item['seller']?></strong></p>
+            <p>Size: <strong><?=$item['size']?></strong></p>
+            <p><strong><?=$item['price']?>€</strong></p>
+            </div>
         </a>
       </article>
     <?php } ?>
@@ -104,6 +110,7 @@ function drawItem(array $item) {
                     <button class="add-to-wishlist" data-item-id="<?=$item['id']?>">Add to wishlist</button>
                 <?php endif; ?>
             </div>
+            <button class="propose-trade" onclick="window.location.href='trade-item.php?item_id=<?=$item['id']?>'">Propose trade</button>
     <form class="add-inquiry" method="POST">
         <input type="hidden" name="sellerID" value="<?=$item['sellerid']?>"> 
         <input type="hidden" name="itemID" value="<?=$item['id']?>">
@@ -140,5 +147,26 @@ function drawItemWithoutButtons(array $item) {
     </article>
 </section>
 <?php
+}
+?>
+<?php
+function drawTradeForm(PDO $db, array $item, int $userId) {
+    $userItems = getMyItems($db, $userId);
+    ?>
+    <form id="trade-proposal-form" method="post" action="../actions/action_trade.php">
+        <input type="hidden" name="requested_item_id" value="<?=$item['id']?>">
+        <input type="hidden" name="seller_id" value="<?=$item['seller']?>">
+
+        <label for="offered_item_id">Select an item to offer:</label>
+        <select id="offered_item_id" name="offered_item_id">
+            <option value="">Select your item</option>
+            <?php foreach ($userItems as $userItem): ?>
+                <option value="<?=$userItem['id']?>"><?=$userItem['brand']?> <?=$userItem['model']?></option>
+            <?php endforeach; ?>
+        </select>
+
+        <input type="submit" value="Submit Proposal">
+    </form>
+    <?php
 }
 ?>

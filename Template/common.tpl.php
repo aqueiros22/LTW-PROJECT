@@ -231,6 +231,12 @@ h1 {font-family: 'Bungee Spice', cursive;}
             window.location.href = "../pages/sold_items.php";
           }
         </script>
+        <button type="submit" onclick="RedirectToItemsTrade()">My trades</button>
+        <script>
+          function RedirectToItemsTrade(){
+            window.location.href = "../pages/my_trades.php";
+          }
+        </script>
 
 </form>
     </header>  
