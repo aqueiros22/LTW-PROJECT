@@ -15,6 +15,6 @@ if(verify_if_user_exists($dbh, $_POST['_Username'], $_POST['_Email'])) {
 else{
 register_user($dbh, $_POST['_Username'], $_POST['_PasswordHash'], $_POST['_Email'], $_POST['_Fullname']);
 }
-header('Location: ../login.php');
+header('Location: ../pages/login.php');
 
 ?>
